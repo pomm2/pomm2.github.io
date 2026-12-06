@@ -586,7 +586,18 @@ body,button,input,.bubble,.reply,.context,.dock,.v5-p,.v5-desc dd,.v5-traits li{
 .v5-h-q{color:#6b6458;font-size:22px;width:28px;text-align:center}
 .v5-legend{font-size:12px;color:#968c79;margin:-8px 0 4px}.v5-legend .v5-h{font-size:13px;margin:0 2px 0 8px}
 .v5-map svg{width:100%;max-width:300px;display:block;margin:0 auto}
-</style></head><body><div id="app"></div><script>const NO_REPORT=true,APP_VER='v5.6';
+/* D36 시각화 다시 그리기 — 카드 톤 */
+.v5-kw{font-family:var(--kserif5);font-size:14px;color:#cdbf98;letter-spacing:.04em;margin:10px 0 2px;text-align:center}
+.v5-kw i{font-style:normal;color:#6b6250;margin:0 8px}
+.v5-line{position:relative;display:flex;justify-content:space-between;padding-top:6px}
+.v5-line::before{content:"";position:absolute;left:8%;right:8%;top:12px;height:1px;background:linear-gradient(90deg,transparent,#8a7a52 10%,#8a7a52 90%,transparent)}
+.v5-st{position:relative;display:flex;flex-direction:column;align-items:center;width:20%;text-align:center}
+.v5-dot{width:9px;height:9px;border-radius:50%;background:#14141a;border:1.5px solid #b9a671;margin-bottom:8px}
+.v5-st-ch .v5-dot{width:13px;height:13px;margin-top:-2px;background:#d8c27a;border-color:#d8c27a;box-shadow:0 0 8px #d8c27a66}
+.v5-st b{font-size:12px;font-weight:500;color:#d9d0bd}.v5-st em{font-style:normal;font-size:11px;color:#9a8f78;margin-top:2px}
+.v5-dms{display:flex;align-items:center;gap:10px}.v5-dm{color:#d8c27a;font-size:16px}.v5-dm-o{color:#8a7a52}.v5-dm-q{color:#5a5446}
+.v5-dmt{margin-left:auto;font-size:13px;color:#cfc6b6}
+</style></head><body><div id="app"></div><script>const NO_REPORT=true,APP_VER='v5.7';
 /* ===== WOODCUT TAROT ART v3.10 =====
    하나의 원형 메달리온(판화 액자) + 카드마다 다른 장면 10종.
    180도로 뒤집어도(역방향) 액자가 깨지지 않도록 틀은 원형·회전대칭만 쓴다. */
@@ -1235,18 +1246,19 @@ const TYPE_TAGS={ // 1차안(D34) — 유형 설명(D27)에서 뽑은 키워드
  T09:['마음 확인','관계에 진심','불안은 말로'],T10:['진심 배려','조율도 함','내 몫도 챙기기'],T12:['상황 따라','유연함','편한 방식 찾기']};
 const STYLE_VIZ={care:['🤲','챙김','#9fc98a'],assert:['💬','말로 꺼냄','#e0b85c'],withdraw:['🌙','물러섬','#8fa6d6'],indirect:['🌀','돌려 말함','#c98bb0']};
 const SIT_SHORT={1:'연락',2:'약속',3:'스토리',4:'농담',5:'다음 날'};
-function tagsHtml(main){const t=TYPE_TAGS[main];return t?'<div class="v5-tags v5-wait">'+t.map(function(x){return '<span>#'+esc(x.split(' ').join(''))+'</span>'}).join('')+'</div>':''}
+/* D36: 이모지·하트·#태그를 빼고 카드와 같은 톤(금색 선·마름모·글자)으로 */
+function tagsHtml(main){const t=TYPE_TAGS[main];return t?'<p class="v5-kw v5-wait">'+t.map(esc).join('<i>·</i>')+'</p>':''}
 function flowHtml(evs){
- const nodes=evs.map(function(e,i){const s=STYLE_VIZ[evStyle(e)],ch=i>0&&evStyle(e)!==evStyle(evs[i-1]);
-  return '<div class="v5-node'+(ch?' v5-ch':'')+'" style="--c:'+s[2]+'"><i>'+s[0]+'</i><b>R'+e.rnd+'</b><small>'+SIT_SHORT[e.rnd]+'</small><em>'+s[1]+'</em></div>'}).join('<span class="v5-link-line"></span>');
+ const nodes=evs.map(function(e,i){const st=evStyle(e),ch=i>0&&st!==evStyle(evs[i-1]);
+  return '<div class="v5-st'+(ch?' v5-st-ch':'')+'"><span class="v5-dot"></span><b>'+SIT_SHORT[e.rnd]+'</b><em>'+STYLE_VIZ[st][1]+'</em></div>'}).join('');
  const used={};evs.forEach(function(e){used[evStyle(e)]=1});
- return '<p class="v5-vt">다섯 장면 흐름</p><div class="v5-flow">'+nodes+'</div>'+
-  '<p class="v5-vcap">'+(Object.keys(used).length===1?'다섯 장면 모두 같은 방식이었어.':'색이 바뀐 곳이 네 방식이 달라진 장면이야.')+'</p>'}
-function heartsHtml(evs){let same=0,known=0;
- const hs=evs.map(function(e){if(e.d07===null||e.d07===undefined)return '<span class="v5-h v5-h-q" title="속마음 정리 중">?</span>';
-  known++;if(e.d07===100){same++;return '<span class="v5-h v5-h-full">♥</span>'}return '<span class="v5-h v5-h-half">♥</span>'}).join('');
- const line=known?'다섯 번 중 '+same+'번은 말한 게 곧 마음이었어.'+(known<5?' (속마음을 고르기 어려워한 장면은 빼고 셌어)':''):'이번 판은 속마음을 정리하기 어려운 장면이 많았어.';
- return '<p class="v5-vt">겉말 vs 속마음</p><div class="v5-hearts">'+hs+'</div><p class="v5-vcap">'+line+'</p><p class="v5-legend"><span class="v5-h v5-h-full">♥</span> 말과 마음이 같음 <span class="v5-h v5-h-half">♥</span> 틈이 있음</p>'}
+ return '<p class="v5-vt">다섯 장면의 흐름</p><div class="v5-line">'+nodes+'</div>'+
+  '<p class="v5-vcap">'+(Object.keys(used).length===1?'다섯 장면 내내 같은 방식이었어.':'큰 점이 네 방식이 달라진 장면이야.')+'</p>'}
+function heartsHtml(evs){let same=0,gap=0;
+ const ds=evs.map(function(e){if(e.d07===null||e.d07===undefined)return '<span class="v5-dm v5-dm-q">·</span>';
+  if(e.d07===100){same++;return '<span class="v5-dm">◆</span>'}gap++;return '<span class="v5-dm v5-dm-o">◇</span>'}).join('');
+ return '<p class="v5-vt">말과 마음</p><div class="v5-dms">'+ds+'<span class="v5-dmt">같음 '+same+' · 틈 '+gap+'</span></div>'+
+  '<p class="v5-vcap">'+(same+gap?(same>=gap?'말한 게 곧 마음인 순간이 더 많았어.':'말보다 속에 남겨둔 게 더 많았어.'):'이번 판은 속마음을 정리하기 어려운 장면이 많았어.')+'</p>'}
 function glanceHtml(evs){return '<section class="v5-block v5-wait v5-glance"><p class="v5-label">한눈에 보기</p>'+flowHtml(evs)+heartsHtml(evs)+'</section>'}
 /* 4 마음 지도: 가로 = 솔직한 표현(속에 둠 ↔ 말로 꺼냄), 세로 = 상대 배려 − 자기 보호(나를 챙김 ↔ 상대를 챙김). 근거 2번 미만이면 그리지 않음 */
 function mapHtml(ms){const get=function(d){const m=ms.filter(function(x){return x.d===d})[0];return m?m.value:null};
