@@ -597,7 +597,13 @@ body,button,input,.bubble,.reply,.context,.dock,.v5-p,.v5-desc dd,.v5-traits li{
 .v5-st b{font-size:12px;font-weight:500;color:#d9d0bd}.v5-st em{font-style:normal;font-size:11px;color:#9a8f78;margin-top:2px}
 .v5-dms{display:flex;align-items:center;gap:10px}.v5-dm{color:#d8c27a;font-size:16px}.v5-dm-o{color:#8a7a52}.v5-dm-q{color:#5a5446}
 .v5-dmt{margin-left:auto;font-size:13px;color:#cfc6b6}
-</style></head><body><div id="app"></div><script>const NO_REPORT=true,APP_VER='v5.7';
+/* D37 무료 통찰 3개 · 리포트 유도 */
+.v5-ins{display:flex;gap:12px;padding:10px 0;border-top:1px solid #262626}.v5-ins:first-of-type{border-top:0}
+.v5-ins span{font-family:"Cormorant Garamond",serif;font-size:20px;color:#b9a671;min-width:26px}
+.v5-ins b{display:block;font-size:13px;color:#a99f8e;font-weight:500;margin-bottom:3px}.v5-ins p{margin:0;font-size:15.5px;line-height:1.65;color:#efe7d8}
+.v5-hint{margin:-6px 0 6px;font-size:13px}.v5-hint a{color:#d8c27a;text-decoration:none;border-bottom:1px solid #6b5f3f}
+.v5-q{font-family:var(--kserif5);font-size:17px;color:#f1e6c8;margin:4px 0 10px}
+</style></head><body><div id="app"></div><script>const NO_REPORT=true,APP_VER='v5.8';
 /* ===== WOODCUT TAROT ART v3.10 =====
    하나의 원형 메달리온(판화 액자) + 카드마다 다른 장면 10종.
    180도로 뒤집어도(역방향) 액자가 깨지지 않도록 틀은 원형·회전대칭만 쓴다. */
@@ -1047,8 +1053,8 @@ function cardOf(evs,pt){pt=pt||patterns(evs);const n=evs.length,out=[];
 
 /* ---- 결과 문장 (plan_result_v1.py) ---- */
 const SIT={1:'연락이 늦게 왔을 때',2:'약속이 당일에 바뀌었을 때',3:'스토리에서 처음 보는 사람을 봤을 때',4:'친구들 앞에서 그 농담을 들었을 때',5:'다음 날 다시 얘기가 나왔을 때'};
-const PAT_SAY={PT01:'상대를 챙기면서 네 서운함은 뒤로 미뤘어',PT02:'괜히 쪼잔해 보일까 봐 양보했어',PT03:'말로 꺼내진 않았지만 상대가 알아주길 바랐어',PT04:'보낸 말과 속으로 바란 것이 달랐어',PT05:'모호할 땐 혼자 짐작하지 않고 직접 물었어',PT06:'존중이나 약속에 대한 네 기준이 드러났어',PT07:'누가 잘못했는지보다 어떻게 풀지를 먼저 봤어',PT08:'대화를 잠시 멈추고 마음을 가라앉혔어',PT09:'싸움이 될까 봐 마음을 꺼내지 않았어',PT10:'상대에게 네가 여전히 중요한지 확인하고 싶었어',PT11:'사과 한마디보다 다음에 달라지는 걸 원했어',PT12:'혼자 시간이 필요하다는 말이 핑계가 아니라 진짜였어',PT13:'갈등 뒤에 관계를 다시 이어가려 했어',PT15:'기대한 반응과 실제 반응이 달랐어'};
-const TRAIT={PT01:'상대를 챙기느라 내 서운함은 뒤로 미루는 편이야',PT02:'괜히 쪼잔해 보일까 봐 먼저 양보하는 편이야',PT03:'말로 꺼내기보다 상대가 알아주길 기다리는 편이야',PT04:'보낸 말보다 속으로 바라는 게 더 많은 편이야',PT05:'모호하면 혼자 짐작하지 않고 바로 묻는 편이야',PT06:'좋아해도 존중받아야 할 선은 분명히 말하는 편이야',PT07:'누가 잘못했는지보다 어떻게 풀지를 먼저 보는 편이야',PT08:'마음이 복잡하면 대화를 잠깐 멈추고 가라앉히는 편이야',PT09:'싸움이 될까 봐 마음을 꺼내지 않는 편이야',PT10:'내가 여전히 중요한지 확인하고 싶어지는 편이야',PT11:'사과 한마디보다 다음에 달라지는 행동을 보는 편이야',PT12:'혼자만의 시간이 진짜로 필요한 편이야',PT13:'다툰 뒤에도 관계를 다시 이어가려는 편이야',PT15:'기대한 반응과 실제 반응이 엇갈릴 때가 있는 편이야'};
+const PAT_SAY={PT01:'상대부터 챙기고 네 서운함은 뒤로 미뤘어',PT02:'괜히 쪼잔해 보일까 봐 양보했어',PT03:'말로 꺼내진 않았지만 상대가 알아주길 바랐어',PT04:'보낸 말이랑 속으로 바란 게 달랐어',PT05:'애매할 땐 혼자 짐작하지 않고 바로 물어봤어',PT06:'존중받고 싶은 선이 분명하게 있었어',PT07:'누가 잘못했는지보다 어떻게 풀지를 먼저 봤어',PT08:'일단 대화를 멈추고 마음부터 가라앉혔어',PT09:'싸움이 될까 봐 마음을 꺼내지 않았어',PT10:'내가 아직 중요한 사람인지 확인하고 싶었어',PT11:'사과 한마디보다 다음에 달라지는 걸 원했어',PT12:'혼자 있고 싶다는 말이 핑계가 아니라 진심이었어',PT13:'다툰 뒤에도 관계를 다시 이어가려고 했어',PT15:'기대한 반응이랑 실제 반응이 달랐어'};
+const TRAIT={PT01:'상대부터 챙기느라 네 서운함은 뒤로 미루는 편이야',PT02:'괜히 쪼잔해 보일까 봐 먼저 양보하는 편이야',PT03:'말로 꺼내기보다 상대가 알아주길 기다리는 편이야',PT04:'보낸 말보다 속으로 바라는 게 더 많은 편이야',PT05:'애매하면 혼자 짐작하지 않고 바로 묻는 편이야',PT06:'좋아해도 존중받아야 할 선은 분명히 말하는 편이야',PT07:'누가 잘못했는지보다 어떻게 풀지를 먼저 보는 편이야',PT08:'마음이 복잡하면 대화를 잠깐 멈추고 가라앉히는 편이야',PT09:'싸움이 될까 봐 마음을 꺼내지 않는 편이야',PT10:'내가 아직 중요한 사람인지 확인하고 싶어지는 편이야',PT11:'사과 한마디보다 다음에 달라지는 행동을 보는 편이야',PT12:'혼자만의 시간이 진짜로 필요한 편이야',PT13:'다툰 뒤에도 관계를 다시 이어가려는 편이야',PT15:'기대한 반응이 안 와서 서운해질 때가 있는 편이야'};
 const OPPOSE=[['PT05','PT03'],['PT05','PT09'],['PT06','PT01'],['PT06','PT09'],['PT12','PT03'],['PT07','PT09']];
 const TYPE_NAME={T01:'괜찮다고 했지만',T02:'말 안 해도 알아줬으면',T03:'모르면 그냥 물어볼래',T04:'좋아해도 내 기준은 있어',T05:'좋아하니까 같이 풀어보자',T06:'사랑해도 내 시간은 필요해',T07:'말보다 행동을 믿어',T08:'마음이 복잡할 땐 잠시 멈춰',T09:'아직 나를 좋아하는 거 맞지?',T10:'우리 둘 다 괜찮았으면',T12:'그때그때 마음이 달라'};
 const HEAD={T01:'괜찮다고 한 말 뒤에, 아직 꺼내지 않은 마음이 있었어.',T02:'말하지 않아도 알아주길 바라는 마음이, 보낸 말보다 컸어.',T03:'혼자 상상하는 것보다, 그냥 물어보는 쪽이 너한텐 더 편했어.',T04:'네가 원하는 건 무조건적인 우선순위가 아니라 서로에 대한 존중에 가까워.',T05:'누가 맞는지보다, 어떻게 같이 풀지가 너한텐 더 중요했어.',T06:'좋아하는 사람이 생겨도 네 하루가 전부 연애로 채워질 필요는 없어.',T07:'미안하다는 말보다, 다음에 달라지는 걸 보고 싶었어.',T08:'마음이 엉켰을 땐 바로 답하기보다 잠깐 멈추는 쪽을 골랐어.',T09:'괜찮냐는 말 안에, 내가 아직 중요하냐는 질문이 들어 있었어.',T10:'상대를 챙기는 말이 겉치레가 아니라 진짜 마음이었어.',T12:'네 마음을 한 가지 연애 방식으로 설명하기는 어려워.'};
@@ -1069,12 +1075,12 @@ function buildResult(path,end,dk){ // path: [[rid,mid]×5], end: 'END-0x', dk: '
  const para=[],reasons=[],traits=[],core=PLAN.types[main]?PLAN.types[main][1]:[];
  if(main==='T10'){const care=evs.filter(function(e){return hasAny(e.ac,['AC01','AC07','AC08','AC15','AC16','AC19'])&&e.d07===100&&hasAny(e.mt,['MT06','MT20','MT01','MT05'])});
   if(care.length){const a=care[0],b=care[1];let s=SIT[a.rnd]+' 너는 "'+clip(R_TXT(a.rid))+'"라고 했고, 속으로도 "'+clip(M_TXT(a.mid))+'"라고 생각했어.';
-   if(b)s+=' '+SIT[b.rnd]+'도 마찬가지였어.';traits.push({t:'상대를 챙기는 말이 겉치레가 아니라 진심인 편이야',contrast:false});care.slice(0,2).forEach(function(e){reasons.push({rnd:e.rnd,rid:e.rid,mid:e.mid,say:'챙기는 말과 속마음이 같은 쪽이었어'})});para.push(s+' 챙기는 말과 속마음이 같은 쪽을 보고 있었던 거야.');care.slice(0,2).forEach(function(e){used[e.rnd]=1})}}
+   if(b)s+=' '+SIT[b.rnd]+'도 마찬가지였어.';traits.push({t:'상대를 챙기는 말이 겉치레가 아니라 진심인 편이야',contrast:false});care.slice(0,2).forEach(function(e){reasons.push({rnd:e.rnd,rid:e.rid,mid:e.mid,say:'챙기는 말과 속마음이 같은 쪽이었어'})});para.push(s+' 챙기는 말이 겉치레가 아니라 진심이었다는 거야.');care.slice(0,2).forEach(function(e){used[e.rnd]=1})}}
  const cand=PATS.filter(function(p){return p!=='PT14'&&pt[p].S>0}).map(function(p,i){return [p,i]})
   .sort(function(a,b){const ca=core.indexOf(a[0])<0?1:0,cb=core.indexOf(b[0])<0?1:0;return ca-cb||pt[b[0]].P-pt[a[0]].P||a[1]-b[1]}).map(function(x){return x[0]});
  cand.slice(0,2).forEach(function(p){const sup=evs.filter(function(e){return e.j[p]&&e.j[p][0]==='S'&&!used[e.rnd]});if(!sup.length)return;
   const a=sup[0];let s=SIT[a.rnd]+' "'+clip(R_TXT(a.rid))+'"라고 보내면서 속으로는 "'+clip(M_TXT(a.mid))+'"라고 생각했지.';
-  if(sup.length>1){const b=sup[1];s+=' '+SIT[b.rnd]+'도 "'+clip(M_TXT(b.mid))+'" 하는 마음이었어. 두 번 다 '+PAT_SAY[p]+'.'}else s+=' 이때 '+PAT_SAY[p]+'.';
+  if(sup.length>1){const b=sup[1];s+=' '+SIT[b.rnd]+'도 "'+clip(M_TXT(b.mid))+'" 하는 마음이었어. 두 번 다 '+PAT_SAY[p]+'.'}else s+=' 그때 넌 '+PAT_SAY[p]+'.';
   para.push(s);traits.push({t:TRAIT[p],contrast:traits.length>0&&OPPOSE.some(function(o){return o.indexOf(p)>=0&&cand.slice(0,2).some(function(q){return q!==p&&o.indexOf(q)>=0})})});sup.slice(0,2).forEach(function(e){used[e.rnd]=1;reasons.push({rnd:e.rnd,rid:e.rid,mid:e.mid,say:PAT_SAY[p]})})});
  if(!para.length)para.push('다섯 번의 대화에서 같은 마음이 반복해서 보이진 않았어. 그래서 유형 이름보다 아래의 순간들이 더 정확한 너의 모습이야.');
  out.body=para.join(' ');out.traits=traits;out.reasons=reasons.sort(function(a,b){return a.rnd-b.rnd});out.headPlain=HEAD[main];
@@ -1082,25 +1088,25 @@ function buildResult(path,end,dk){ // path: [[rid,mid]×5], end: 'END-0x', dk: '
  if(dk>=2)sec='이번 판에서는 속마음을 고르기 어려워한 순간이 두 번 있었어. 그래서 마음과 표현 사이는 단정하지 않고, 보낸 말만 놓고 읽었어.';
  else if(gaps.length>=2){const rest=gaps.filter(function(e){return !used[e.rnd]}),pool=rest.length?rest:gaps,seen={},ms=[];
   pool.forEach(function(e){const t=M_TXT(e.mid);if(!seen[t]){seen[t]=1;ms.push(e)}});
-  sec='보낸 말보다 속에 더 많은 게 있었던 순간이 여러 번 있었어.';
+  sec='말로 한 것보다 속에 담아둔 게 더 많은 순간이 여러 번 있었어.';
   if(ms.length>=2&&ms[0].mid!==ms[1].mid)sec+=' 그렇다고 이유가 매번 같았던 건 아니야. '+SIT[ms[0].rnd]+'는 "'+clip(M_TXT(ms[0].mid))+'", '+SIT[ms[1].rnd]+'는 "'+clip(M_TXT(ms[1].mid))+'" 하는 마음이었어.';
   const k25=gaps.filter(function(e){return e.d07===25}).length,k50=gaps.filter(function(e){return e.d07===50}).length,k75=gaps.length-k25-k50;
-  sec+=' '+(k25>=k50&&k25>=k75?'전체로 보면 마음을 그대로 말하기보다 돌려 말하거나, 상대가 알아주길 기다린 쪽이었어.':k50>=k75?'전체로 보면 마음을 바로 꺼내기보다 때를 보며 미뤄둔 쪽이었어.':'전체로 보면 말은 했지만 속에 있는 걸 다 꺼내진 않은 쪽이었어.')}
- else if(same.length>=4)sec='이번 다섯 번은 보낸 말과 속마음이 대체로 같은 방향이었어. 네가 한 말이 곧 네 마음이었고, 상대가 오해할 틈이 크지 않았어.';
- else if(gaps.length){const e=gaps[0];sec='대부분은 말한 만큼이 네 마음이었어. 다만 '+SIT[e.rnd]+'는 "'+clip(R_TXT(e.rid))+'"라고 보내면서 속으로는 "'+clip(M_TXT(e.mid))+'" 하는 마음이 따로 있었어.'}
- else sec='이번 판에서는 보낸 말과 속마음이 크게 어긋난 순간이 없었어.';
+  sec+=' '+(k25>=k50&&k25>=k75?'정리하면 넌 마음을 그대로 말하기보다, 돌려 말하거나 상대가 알아채 주길 기다리는 쪽이었어.':k50>=k75?'정리하면 넌 마음을 바로 꺼내기보다, 때를 보면서 미뤄두는 쪽이었어.':'정리하면 넌 말은 하는데, 속에 있는 걸 다 꺼내진 않는 쪽이었어.')}
+ else if(same.length>=4)sec='다섯 번 대부분, 보낸 말이 곧 네 속마음이었어. 그래서 상대가 오해할 틈이 별로 없었어.';
+ else if(gaps.length){const e=gaps[0];sec='대부분은 말한 게 곧 네 마음이었어. 다만 '+SIT[e.rnd]+'는 "'+clip(R_TXT(e.rid))+'"라고 보내면서 속으로는 "'+clip(M_TXT(e.mid))+'" 하는 마음이 따로 있었어.'}
+ else sec='이번 판엔 말과 속마음이 어긋난 순간이 거의 없었어.';
  out.second=sec;
  const e5=evs[evs.length-1],rtxt=PLAN.replies[e5.rid].react.join(' ');
  const lead='마지막에 너는 "'+clip(R_TXT(e5.rid),34)+'"라고 했고, 상대는 "'+clip(rtxt,34)+'"라고 답했어.';
- if(e5.d07===25)out.third=lead+' 네 말은 들어줬지만, 속으로 바란 "'+clip(M_TXT(e5.mid))+'"까지는 닿지 않았어. 상대가 몰라준 순간과 네가 알려주지 않은 순간이 겹친 거야.';
- else if([0,50,75].indexOf(e5.d07)>=0)out.third=lead+' 상대는 네가 보낸 말만 알 수 있어서, 속에 남아 있던 "'+clip(M_TXT(e5.mid))+'"까지는 몰랐을 거야.';
- else if(hasAny(e5.rp,DEFENSIVE))out.third=lead+' 네 말은 분명했는데 상대는 먼저 자기 쪽 사정을 설명했어. 이번 어긋남은 네가 말을 못 해서가 아니라 받아들이는 쪽에서 생긴 거야.';
- else out.third=lead+' 이 장면에서는 네가 전한 마음과 상대의 반응이 크게 어긋나지 않았어.';
+ if(e5.d07===25)out.third=lead+' 상대는 네 말을 그대로 들어준 거야. 근데 네가 속으로 바란 "'+clip(M_TXT(e5.mid))+'"까지는 몰랐어. 상대가 몰라준 것도 있지만, 네가 말 안 한 것도 있었던 거야.';
+ else if([0,50,75].indexOf(e5.d07)>=0)out.third=lead+' 상대는 네가 보낸 말만 볼 수 있으니까, 속에 남아 있던 "'+clip(M_TXT(e5.mid))+'"까지는 몰랐을 거야.';
+ else if(hasAny(e5.rp,DEFENSIVE))out.third=lead+' 넌 분명하게 말했는데, 상대는 자기 사정부터 설명했어. 이번엔 네 말이 부족했던 게 아니라, 받는 쪽이 먼저 자기 입장을 챙긴 거야.';
+ else out.third=lead+' 이 장면은 네 마음이 상대한테 거의 그대로 전해졌어.';
  const unsure=e5.mt.indexOf('MT31')>=0;
  out.thirdParts={mine:R_TXT(e5.rid),theirs:PLAN.replies[e5.rid].react,
-  note:unsure?'네 마음은 아직 정리 중이었고, 그 사이 상대는 이렇게 답했어. 상대도 네가 보낸 말만 보고 반응한 거야.':out.third.slice(lead.length+1)};
+  note:unsure?'넌 아직 속마음을 정리하는 중이었고, 상대는 네가 보낸 말만 보고 이렇게 답했어.':out.third.slice(lead.length+1)};
  if(sel.reap)out.reap='마지막에 관계 자체를 다시 생각해보고 싶다고 했지. 이건 네 성격이라기보다, 지금 이 관계에 대한 너의 판단이야.';
- if(card){const theme=CARDS[card][0];out.cardTitle=card+' · '+theme;out.cardName=card;out.theme=theme;out.tarot=CARD_MSG[card];out.cardWhy='이번 판에서 가장 많이 보인 주제가 \''+theme+'\''+(josa(theme,'{은}')==='은'?'이라':'라')+' 이 카드가 나왔어.';out.endMsg=fillEnd(END_MSG[end],theme)}
+ if(card){const theme=CARDS[card][0];out.cardTitle=card+' · '+theme;out.cardName=card;out.theme=theme;out.tarot=CARD_MSG[card];out.cardWhy='이번 판에서 제일 많이 보인 마음이 \''+theme+'\''+(josa(theme,'{은}')==='은'?'이라서':'라서')+' 이 카드가 나왔어.';out.endMsg=fillEnd(END_MSG[end],theme)}
  else{out.cardTitle='카드 보류';out.tarot='이번 선택만으로 하나의 카드를 고르기는 어려워.';out.endMsg=''}
  return out}
 
@@ -1291,14 +1297,25 @@ function contrast5(evs){const st=evs.map(evStyle);
   if(st[i]!==st[j]&&REPORT.contrast[key])return REPORT.contrast[key].split('{장면A}').join(SIT[evs[i].rnd]).split('{장면B}').join(SIT[evs[j].rnd])}
  const cnt={};st.forEach(function(s){cnt[s]=(cnt[s]||0)+1});const most=Math.max.apply(null,Object.values(cnt));
  return most>=3?REPORT.contrast['같은 방식 반복'].split('{횟수}').join(most):REPORT.contrast['모두 다름']}
+/* 무료 통찰 3개(원문 04-C §07): 중요하게 여기는 것 / 마음과 표현 / 상대와 엇갈린 순간 — 각 한두 줄 */
+function firstSentence(t){t=String(t||'');const i=t.search(/[.!?](\s|$)/);return i>=0?t.slice(0,i+1):t}
+function insights5(r){const P=personalize,t=r.traits&&r.traits[0];
+ const items=[['네가 중요하게 여기는 것',t?'너는 '+t.t:firstSentence(r.headPlain)],['마음과 표현',firstSentence(P(r.second))],[who().partner+'과 엇갈린 순간',firstSentence(P(r.thirdParts.note))]];
+ return '<section class="v5-block v5-wait"><p class="v5-label">핵심 통찰 3개</p>'+items.map(function(x,i){return '<div class="v5-ins"><span>0'+(i+1)+'</span><div><b>'+esc(x[0])+'</b><p>'+esc(x[1])+'</p></div></div>'}).join('')+'</section>'}
+function flowHint5(){const evs=S.path.map(function(p){return mkEvent(p[0],p[1])});let ch=null;
+ for(let i=1;i<evs.length;i++)if(evStyle(evs[i])!==evStyle(evs[i-1])){ch=evs[i];break}
+ return ch?'<p class="v5-hint v5-wait"><a href="#lock">'+SIT_SHORT[ch.rnd]+' 장면에서 왜 방식이 바뀌었는지 → 심층 리포트에서</a></p>':''}
 function report5Html(r){if(typeof NO_REPORT!=='undefined'&&NO_REPORT)return '';   // 공개판(--public): 결제·리포트 없음
  const P=personalize,evs=S.path.map(function(p){return mkEvent(p[0],p[1])}),name=S.name||'너';
  const used={};(r.reasons||[]).forEach(function(x){used[x.rnd]=1});
- const t=evs.filter(function(e){return !used[e.rnd]&&e.mid.slice(-3)!=='M00'})[0]||evs[0];
+ const rank={0:0,25:1,75:2,50:3};const gaps=evs.filter(function(e){return e.d07 in rank}).sort(function(a,b){return rank[a.d07]-rank[b.d07]});
+ const t=gaps[0]||evs.filter(function(e){return !used[e.rnd]&&e.mid.slice(-3)!=='M00'})[0]||evs[0];
+ const nAlt=evs.filter(function(e){return REPORT.alt[e.mid]}).length,nMet=metrics5(evs).length;
  if(!S.paid)return '<section class="v5-block v5-wait v5-lock" id="lock"><p class="v5-lock-t">🔒 '+esc(name)+'의 심층 리포트</p>'+
-  '<p class="v5-p">'+esc(SIT[t.rnd])+' 네가 보낸 “'+esc(P(PLAN.replies[t.rid].text))+'”에는…</p>'+
-  '<p class="v5-p v5-blur" aria-hidden="true">'+esc(seenLine(t))+'. 그리고 '+esc(P(REPORT.seen[t.rid]||''))+'</p>'+
-  '<ul class="v5-lock-list"><li>다섯 장면 다시 보기</li><li>마음 지표 8개</li><li>상황마다 달라진 내 방식</li><li>'+who().partner+'이 알 수 있었던 것</li><li>다음엔 이렇게 보내볼 수도</li><li>조언 카드 한 장 더</li></ul>'+
+  (gaps.length?'<p class="v5-p">'+esc(SIT[t.rnd])+' 네가 “'+esc(P(PLAN.replies[t.rid].text))+'”라고 보냈을 때, 속마음은 “'+esc(P(PLAN.motives[t.mid]))+'”였어.</p><p class="v5-q">'+who().partner+' 눈에는 이 답장이 어떻게 보였을까?</p>'
+   :'<p class="v5-p">'+esc(SIT[t.rnd])+' 네가 보낸 “'+esc(P(PLAN.replies[t.rid].text))+'”, '+who().partner+' 눈에는 어떻게 보였을까?</p>')+
+  '<p class="v5-p v5-blur" aria-hidden="true">'+esc(P(REPORT.seen[t.rid]||''))+'</p>'+
+  '<ul class="v5-lock-list"><li>다섯 장면 전체 해설</li>'+(nAlt?'<li>너한테 맞춘 다시 보낼 문장 '+nAlt+'개</li>':'')+(nMet?'<li>마음 지표 '+nMet+'개 + 마음 지도</li>':'')+'<li>'+who().partner+' 시선으로 본 5장면</li><li>상황마다 달라진 내 방식</li><li>조언 카드 한 장 더</li></ul>'+
   '<button class="next v5-pay" id="pay">심층 리포트 결제하기</button><p class="v5-paynote">미리보기라 누르면 결제된 것으로 처리돼요. 실제 결제는 없어요.</p></section>';
  const sec=function(label,html){return '<section class="v5-block v5-rep"><p class="v5-label v5-label-rep">'+label+'</p>'+html+'</section>'};
  const scenes=evs.map(function(e){const unsure=e.mid.slice(-3)==='M00';return '<div class="v5-reason"><p class="v5-sit">R'+e.rnd+' · '+esc(SIT[e.rnd])+'</p><p class="v5-said">“'+esc(P(PLAN.replies[e.rid].text))+'”</p>'+
@@ -1310,7 +1327,7 @@ function report5Html(r){if(typeof NO_REPORT!=='undefined'&&NO_REPORT)return ''; 
  const alts=evs.filter(function(e){return REPORT.alt[e.mid]}).map(function(e){return '<div class="v5-reason"><p class="v5-sit">'+esc(SIT[e.rnd])+'</p><p class="v5-mind">보낸 말 · “'+esc(P(PLAN.replies[e.rid].text))+'”</p><p class="v5-mind">속마음 · '+esc(P(PLAN.motives[e.mid]))+'</p><p class="v5-say">이렇게 보내볼 수도 → “'+esc(P(REPORT.alt[e.mid]))+'”</p></div>'}).join('');
  cardOf(evs);const adv=(cardOf.ranked||[])[1];
  return '<div class="v5-report" id="report"><p class="v5-rep-title">'+esc(name)+'의 심층 리포트</p>'+
-  sec('다섯 장면 다시 보기',scenes)+sec('마음 지표',mapHtml(ms)+metricHtml)+sec('상황마다 달라진 내 방식','<p class="v5-p">'+esc(contrast5(evs))+'</p>')+
+  sec('다섯 장면 다시 보기',scenes)+sec('마음과 표현','<p class="v5-p">'+esc(P(r.second))+'</p>')+(r.reap?sec('관계를 다시 생각해본 순간','<p class="v5-p">'+esc(r.reap)+'</p>'):'')+sec('마음 지표',mapHtml(ms)+metricHtml)+sec('상황마다 달라진 내 방식','<p class="v5-p">'+esc(contrast5(evs))+'</p>')+
   sec(who().partner+'이 알 수 있었던 것','<p class="v5-paynote">'+who().partner+'은 네가 보낸 말만 볼 수 있어. 속마음은 보이지 않아.</p>'+seen)+
   sec('다음엔 이렇게 보내볼 수도',alts||'<p class="v5-p">이번 판은 보낸 말과 속마음이 대체로 같아서, 따로 바꿔볼 문장이 없어.</p>')+
   (adv?sec('조언 카드','<div class="v5-adv"><img src="'+cardImg(adv)+'" alt="'+esc(adv)+'"><div><p class="v5-cardname">'+esc(adv+' · '+CARDS[adv][0])+'</p><p class="v5-p">'+esc(REPORT.advice[adv])+'</p></div></div>'):'')+'</div>'}
@@ -1435,7 +1452,7 @@ const CARD_BACK='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xml
 function cardImg(card){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(artSvg5(CARD_ART[card]))}
 /* 결과: 카드 → 유형 → 라벨 붙은 설명 (D21) */
 function result5(){S.phase='result';const r=buildResult(S.path,S.end,S.dk),P=personalize;
- interp5(r);
+ interp5(r);const RM=typeof NO_REPORT==='undefined'||!NO_REPORT;   // 리포트 모드(D37): 무료는 통찰 3개까지, 상세는 리포트로
  const block=function(label,html){return '<section class="v5-block v5-wait"><p class="v5-label">'+label+'</p>'+html+'</section>'};
  const fold=function(label,html){return '<details class="v5-block v5-fold v5-wait"><summary><span class="v5-label">'+label+'</span><i>펼쳐보기</i></summary>'+html+'</details>'};
  const reason=function(x){return '<div class="v5-reason"><p class="v5-sit">'+esc(SIT[x.rnd])+'</p><p class="v5-said">“'+esc(P(PLAN.replies[x.rid].text))+'”</p><p class="v5-mind">속마음 · '+esc(P(PLAN.motives[x.mid]))+'</p><p class="v5-say">→ '+esc(x.say)+'</p></div>'};
@@ -1446,18 +1463,18 @@ function result5(){S.phase='result';const r=buildResult(S.path,S.end,S.dk),P=per
  '<p class="v5-kicker v5-wait">그리고 너의 연애 유형은</p><h1 class="v5-type v5-wait">'+esc(r.typeName)+'</h1>'+
  '<p class="v5-head v5-wait">'+esc(r.headPlain)+'</p>'+tagsHtml(r.main)+
  (r.cardName?'<div class="v5-actions v5-wait"><button class="ed-cardbtn" id="save-card">카드 이미지 저장</button><button class="ed-cardbtn" id="share-card">결과 공유하기 ↗</button></div>':'')+'</header>'+
- glanceHtml(S.path.map(function(p){return mkEvent(p[0],p[1])}))+
+ glanceHtml(S.path.map(function(p){return mkEvent(p[0],p[1])}))+(RM&&!S.paid?flowHint5():'')+
  (r.desc?block('이 유형은 이런 사람이야','<dl class="v5-desc"><dt>이런 사람</dt><dd>'+esc(r.desc[0])+'</dd><dt>강점</dt><dd>'+esc(r.desc[1])+'</dd><dt>엇갈리기 쉬운 순간</dt><dd>'+esc(r.desc[2])+'</dd><dt>해보면 좋은 것</dt><dd>'+esc(r.desc[3])+'</dd></dl>'):'')+
- (r.traits.length?block('너는 이런 편이야','<ul class="v5-traits">'+r.traits.map(function(t){return (t.contrast?'<li class="v5-contrast">다만 상황에 따라선 '+esc(t.t.replace(/편이야$/,'모습도 보였어'))+'</li>':'<li>너는 '+esc(t.t)+'</li>')}).join('')+'</ul>'):'')+
+ (RM?insights5(r):((r.traits.length?block('너는 이런 편이야','<ul class="v5-traits">'+r.traits.map(function(t){return (t.contrast?'<li class="v5-contrast">다만 상황에 따라선 '+esc(t.t.replace(/편이야$/,'모습도 보였어'))+'</li>':'<li>너는 '+esc(t.t)+'</li>')}).join('')+'</ul>'):'')))+
  block('타로가 하는 말',(r.link?'<p class="v5-link">'+esc(r.link)+'</p>':'')+(r.mean?'<p class="v5-sublabel">카드의 뜻</p><p class="v5-p">'+esc(r.mean[0])+'</p><p class="v5-sublabel">지금 관계에 주는 말</p><p class="v5-p">'+esc(r.mean[1])+'</p>':'<p class="v5-p v5-tarot">'+esc(r.tarot)+'</p>')+(r.endMsg?'<p class="v5-p">'+esc(r.endMsg)+'</p>':''))+
  report5Html(r)+
- (r.reasons.length?fold('그렇게 본 이유',r.reasons.map(reason).join('')):block('그렇게 본 이유','<p class="v5-p">'+esc(r.body)+'</p>'))+
- fold('마음과 표현','<p class="v5-p">'+esc(P(r.second))+'</p>')+
- fold(who().partner+'에게 전달된 마음','<div class="v5-chat"><div class="msg-row me"><div class="bubble">'+esc(P(r.thirdParts.mine))+'</div></div>'+r.thirdParts.theirs.map(function(t){return '<div class="msg-row"><div class="bubble">'+esc(P(t))+'</div></div>'}).join('')+'</div><p class="v5-p">'+esc(P(r.thirdParts.note))+'</p>')+
- (r.reap?fold('관계를 다시 생각해본 순간','<p class="v5-p">'+esc(r.reap)+'</p>'):'')+
- fold('이번 판의 실제 선택',S.path.map(function(p,k){return '<div class="v5-moment"><span>R'+(k+1)+'</span><p><b>'+esc(P(PLAN.replies[p[0]].text))+'</b><small>속마음 · '+esc(P(PLAN.motives[p[1]]))+'</small></p></div>'}).join(''))+
+ (RM?'':((r.reasons.length?fold('그렇게 본 이유',r.reasons.map(reason).join('')):block('그렇게 본 이유','<p class="v5-p">'+esc(r.body)+'</p>'))))+
+ (RM?'':(fold('마음과 표현','<p class="v5-p">'+esc(P(r.second))+'</p>')))+
+ (RM?'':(fold(who().partner+'에게 전달된 마음','<div class="v5-chat"><div class="msg-row me"><div class="bubble">'+esc(P(r.thirdParts.mine))+'</div></div>'+r.thirdParts.theirs.map(function(t){return '<div class="msg-row"><div class="bubble">'+esc(P(t))+'</div></div>'}).join('')+'</div><p class="v5-p">'+esc(P(r.thirdParts.note))+'</p>')))+
+ (RM?'':((r.reap?fold('관계를 다시 생각해본 순간','<p class="v5-p">'+esc(r.reap)+'</p>'):'')))+
+ (RM?'':(fold('이번 판의 실제 선택',S.path.map(function(p,k){return '<div class="v5-moment"><span>R'+(k+1)+'</span><p><b>'+esc(P(PLAN.replies[p[0]].text))+'</b><small>속마음 · '+esc(P(PLAN.motives[p[1]]))+'</small></p></div>'}).join(''))))+
  '<section class="ed-sec ed-end v5-wait"><div class="ed-tail"><button id="restart" class="ed-link">다른 답장으로 다시 시작</button><button id="erase" class="ed-link">이 기기의 기록 삭제</button></div>'+
- '<footer class="ed-foot">읽씹당하고 점 보는 밤 · '+(typeof APP_VER!=='undefined'?APP_VER:'v6.1 미리보기')+'<small>재미로 보는 자기 이해 콘텐츠 · 진단이 아니야 · '+esc(PLAN.contentVersion)+'</small></footer></section></article>',true);
+ '<footer class="ed-foot">읽씹당하고 점 보는 밤 · '+(typeof APP_VER!=='undefined'?APP_VER:'v6.3 미리보기')+'<small>재미로 보는 자기 이해 콘텐츠 · 진단이 아니야 · '+esc(PLAN.contentVersion)+'</small></footer></section></article>',true);
  const reset=function(){try{localStorage.removeItem(KEY5)}catch(e){}const me=S.me,n=S.name;S=fresh5();S.me=me;S.name=n;intro5()};
  document.getElementById('restart').onclick=reset;
  document.getElementById('erase').onclick=function(){try{localStorage.removeItem(KEY5)}catch(e){}S=fresh5();intro5()};
