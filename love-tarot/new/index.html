@@ -510,6 +510,37 @@ body[data-phase="verdict"] #app{background:#08090a;max-width:460px;height:100dvh
 .v5-desc dd{margin:0;font-size:15px;line-height:1.7;color:#ece5d8}
 .v5-link{font-size:16px;line-height:1.7;color:#f3ede2;font-weight:600;margin:0 0 14px}
 .v5-sublabel{font-size:12px;color:#a99f8e;margin:10px 0 3px}
+/* D28: 카톡 등장 순서 — 화면 가운데가 아니라 위에서부터 차례로 */
+.reaction-wrap{justify-content:flex-start}
+.conversation .msg-row .bubble,.incoming-replies .msg-row .bubble,.motive-question{animation:none}
+@keyframes v5pop{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+.v5-in{animation:v5pop .3s ease-out both}
+.motive-question{margin-top:28px}
+/* D28 v5.2: 애니메이션·진행 표시·결과 공개 */
+.v5-dots{display:inline-flex;gap:5px;align-items:center}.v5-dots i{width:7px;height:7px;border-radius:50%;background:#3a4352;transition:background .3s}
+.v5-dots i.done{background:#d8f07a}.v5-dots i.now{background:transparent;box-shadow:0 0 0 1.5px #d8f07a}
+.v5-mot{display:block;font-size:10px;color:#a8b0bd;text-align:right;margin-top:3px}
+.v5-typing .bubble{display:inline-flex;gap:4px;padding:12px 14px}.v5-typing i{width:6px;height:6px;border-radius:50%;background:#9aa4b4;animation:v5dot 1s infinite}
+.v5-typing i:nth-child(2){animation-delay:.15s}.v5-typing i:nth-child(3){animation-delay:.3s}
+@keyframes v5dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.v5-unread{color:#f2d15c;margin-right:4px;transition:opacity .4s}.v5-unread.read{opacity:0}
+body[data-phase=motive] .conversation{background:#12161d;transition:background .6s}
+body[data-phase=motive] .motive-question{color:#f4efe6}
+.v5-flip{display:block;margin:10px auto 8px;padding:0;border:0;background:none;width:min(78%,300px);aspect-ratio:760/940;perspective:1200px;cursor:pointer}
+.v5-flip-in{position:relative;display:block;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.v5-flip.flipped .v5-flip-in{transform:rotateY(180deg)}
+.v5-face{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 14px 40px #000a;margin:0}
+.v5-front{transform:rotateY(180deg)}
+.v5-flip:not(.flipped) .v5-flip-in{animation:v5bob 2.4s ease-in-out infinite}
+@keyframes v5bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.v5-tap{font-size:13px;color:#d8cfa8;margin:4px 0 10px;animation:v5blink 1.6s ease-in-out infinite}
+@keyframes v5blink{50%{opacity:.45}}
+.v5-wait{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+.v5-open .v5-wait{opacity:1;transform:none}
+.v5-fold summary{list-style:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.v5-fold summary::-webkit-details-marker{display:none}.v5-fold summary .v5-label{margin:0}
+.v5-fold summary i{font-style:normal;font-size:12px;color:#a99f8e}.v5-fold[open] summary i{visibility:hidden}.v5-fold[open] summary{margin-bottom:12px}
+@media(prefers-reduced-motion:reduce){.v5-wait{opacity:1;transform:none}.v5-flip-in{transition:none}}
 </style></head><body><div id="app"></div><script>/* ===== WOODCUT TAROT ART v3.10 =====
    하나의 원형 메달리온(판화 액자) + 카드마다 다른 장면 10종.
    180도로 뒤집어도(역방향) 액자가 깨지지 않도록 틀은 원형·회전대칭만 쓴다. */
@@ -1145,7 +1176,7 @@ let S=fresh5();
 function fresh5(){return {phase:'intro',name:'',me:'',path:[],texts:[],pending:null,dk:0,end:null}}
 function save5(){try{localStorage.setItem(KEY5,JSON.stringify({v:PLAN.contentVersion,s:S}))}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function paint(html,result){document.body.className=result?'results':'';document.body.dataset.phase=S.phase;APP.innerHTML=html;window.scrollTo(0,0);save5();
+function paint(html,result){document.body.className=result?'results':'';document.body.dataset.phase=S.phase;APP.innerHTML=html;window.scrollTo(0,0);save5();if(!result)seq5();
  const m=document.getElementById('menu5');if(m)m.onclick=function(){if(confirm('처음부터 다시 할까? 이번 선택은 지워져.')){const me=S.me,n=S.name;S=fresh5();S.me=me;S.name=n;intro5()}};
  if(!popping&&S.phase!=='intro'){try{history.pushState({p:S.phase,n:S.path.length},'')}catch(e){}}popping=false}
 let popping=false;
@@ -1162,7 +1193,8 @@ function who(){const f=S.me==='m';return {partner:f?'여친':'남친',friend:f?'
 function callName(){const n=S.name||'너';return S.name?(hasBat(n)?n+'이':n):'얘'}            // 지나 / 준석이
 function personalize(t){const w=who();
  return String(t).split('다현').join(w.friend).split('상대의 오랜 친구').join(w.partner+'의 오랜 '+w.friendKind).split('상대가').join(w.partner+'이').split('상대는').join(w.partner+'은').split('상대에게').join(w.partner+'에게').split('상대도').join(w.partner+'도').split('상대의 반응').join(w.partner+'의 반응').split('상대 옆').join(w.partner+' 옆').split('옆에 처음 보는 사람이').join('옆에 처음 보는 '+(S.me==='m'?'남자':'여자')+'가')}
-function header(label){const w=who();return '<header class="top"><div class="avatar quiet">'+(S.me==='m'?'♀':'♂')+'</div><div><strong>'+w.partner+'</strong><small>교제 6개월</small></div><span class="round">'+label+'</span><button class="dots" id="menu5" aria-label="메뉴">⋮</button></header>'}
+function header(label){const w=who(),n=+((label.match(/ROUND (\d)/)||[0,0])[1]),mot=/속마음/.test(label);
+ label='<span class="v5-dots" aria-label="'+n+'/5 라운드">'+[1,2,3,4,5].map(function(k){return '<i class="'+(k<n?'done':k===n?'now':'')+'"></i>'}).join('')+'</span>'+(mot?'<small class="v5-mot">속마음</small>':'');return '<header class="top"><div class="avatar quiet">'+(S.me==='m'?'♀':'♂')+'</div><div><strong>'+w.partner+'</strong><small>교제 6개월</small></div><span class="round">'+label+'</span><button class="dots" id="menu5" aria-label="메뉴">⋮</button></header>'}
 
 const R5_CONTEXT={ // 1차안(D21): 원문 R5에는 상황 설명이 없어 어떤 장면인지 안 보인다는 피드백
  'R05-V01':'어제 친구들 앞에서 그 농담을 듣고, 아무 말 없이 넘어간 다음 날 아침이다.',
@@ -1217,7 +1249,7 @@ function motive5(){S.phase='motive';const rid=S.pending,list=roundMotives(rid);
 
 function react5(){S.phase='reaction';const i=S.path.length-1,rid=S.path[i][0],sc=scene5(i);
  paint(header('ROUND '+(i+1)+' / 5')+'<section class="conversation reaction-wrap"><div class="v5-scene"><b>'+esc(sc.title)+'</b><span>'+esc(sc.time)+'</span></div>'+
- '<div class="msg-row me"><span class="stamp">방금</span><div class="bubble">'+esc(personalize(PLAN.replies[rid].text))+'</div></div>'+
+ '<div class="msg-row me"><span class="stamp"><span class="v5-unread">1</span>방금</span><div class="bubble">'+esc(personalize(PLAN.replies[rid].text))+'</div></div>'+
  '<div class="incoming-replies">'+PLAN.replies[rid].react.map(function(t){return '<div class="msg-row"><div class="bubble">'+esc(personalize(t))+'</div></div>'}).join('')+'</div></section>'+
  '<section class="dock"><div class="dock-row"><button class="next" id="next">'+(i>=4?'마지막 질문으로':'다음 대화로　→')+'</button>'+
  '<button class="undo" id="undo" type="button" aria-label="속마음 다시 고르기">←</button></div></section>');
@@ -1230,41 +1262,64 @@ function end5(){S.phase='end';
  '<p class="vd-sub">이 답은 네 유형을 바꾸지 않아.<br>타로 마지막 문단에만 쓰여.</p><div class="vd-opts">'+
  ENDS.map(function(o,k){return '<button class="vd-opt" data-end="'+o[0]+'"><b>'+String.fromCharCode(65+k)+'</b><span>'+esc(o[1])+'</span></button>'}).join('')+'</div>'+
  '<button class="vd-undo" id="undo" type="button">← 5라운드 다시 고르기</button></div>');
- document.querySelectorAll('[data-end]').forEach(function(b){b.onclick=function(){S.end=b.dataset.end;result5()}});
+ document.querySelectorAll('[data-end]').forEach(function(b){b.onclick=function(){S.end=b.dataset.end;S.revealed=false;result5()}});
  document.getElementById('undo').onclick=back5}
 
 /* D27 해석 보강: 유형 설명 · 카드 뜻 · 유형×카드 연결 (INTERP ← docs/step05/STEP05-해석보강-초안.md) */
 function interp5(r){r.desc=INTERP.desc[r.main]||null;r.mean=r.cardName?INTERP.mean[r.cardName]:null;
  if(r.cardName){const short=r.cardName.split(' ')[1],g=hasBat(short)?'이':'가';
   r.link=INTERP.link[r.main+'|'+r.cardName]||INTERP.generic.split('{유형}').join(r.typeName).split('{카드}가').join(short+g).split('{카드 주제}').join(r.theme)}}
+/* 카톡처럼 위에서부터 차례로 등장 (D28): 장면 설명은 빠르게, 말풍선은 하나씩, 선택지는 마지막에 */
+function seq5(){const box=document.querySelector('.conversation');if(!box)return;
+ const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const items=Array.prototype.slice.call(document.querySelectorAll('.conversation .v5-scene,.conversation .time,.conversation .story-chip,.conversation .context,.conversation .v5-quote,.conversation .msg-row,.conversation .motive-question,.dock .dock-title,.dock .reply,.dock .dock-row'));
+ const dock=document.querySelector('.dock'),unread=document.querySelector('.v5-unread');let t=0,first=true;
+ if(reduce){if(unread)unread.classList.add('read');return}
+ items.forEach(function(el){const isMsg=el.classList.contains('msg-row'),inDock=!!el.closest('.dock'),theirs=isMsg&&!el.classList.contains('me');
+  if(theirs){t+=first?0.35:0.25;const ty=document.createElement('div');ty.className='msg-row v5-typing';ty.innerHTML='<div class="bubble"><i></i><i></i><i></i></div>';ty.style.display='none';
+   el.parentNode.insertBefore(ty,el);const t0=t;setTimeout(function(){ty.style.display='';box.scrollTop=box.scrollHeight},t0*1000);t+=0.55;setTimeout(function(){ty.remove()},t*1000);first=false}
+  else if(isMsg)t+=0.3;else if(inDock)t+=el.classList.contains('reply')?0.07:0.2;else t+=0.12;
+  el.classList.add('v5-in');el.style.animationDelay=t.toFixed(2)+'s';
+  if(isMsg)setTimeout(function(){if(box.isConnected)box.scrollTop=box.scrollHeight},t*1000)});
+ if(unread)setTimeout(function(){unread.classList.add('read')},900);
+ if(dock){dock.style.pointerEvents='none';setTimeout(function(){dock.style.pointerEvents=''},Math.max(0,t-0.3)*1000)}}
+const CARD_BACK='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="760" height="940" viewBox="0 0 760 940"><rect width="760" height="940" rx="24" fill="#1d1b22"/><rect x="28" y="28" width="704" height="884" rx="16" fill="none" stroke="#c9b98f" stroke-width="3"/><rect x="48" y="48" width="664" height="844" rx="10" fill="none" stroke="#c9b98f" stroke-width="1" opacity=".5"/><circle cx="380" cy="470" r="150" fill="none" stroke="#c9b98f" stroke-width="2"/><path d="M405 370A100 100 0 1 0 405 570A78 78 0 1 1 405 370Z" fill="#c9b98f"/><g fill="#c9b98f"><circle cx="380" cy="190" r="5"/><circle cx="380" cy="750" r="5"/><circle cx="170" cy="470" r="4"/><circle cx="590" cy="470" r="4"/></g><text x="380" y="860" text-anchor="middle" font-family="serif" font-size="30" fill="#c9b98f" letter-spacing="8">LOVE TAROT</text></svg>');
 function cardImg(card){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(artSvg5(CARD_ART[card]))}
 /* 결과: 카드 → 유형 → 라벨 붙은 설명 (D21) */
 function result5(){S.phase='result';const r=buildResult(S.path,S.end,S.dk),P=personalize;
  interp5(r);
- const block=function(label,html){return '<section class="v5-block"><p class="v5-label">'+label+'</p>'+html+'</section>'};
+ const block=function(label,html){return '<section class="v5-block v5-wait"><p class="v5-label">'+label+'</p>'+html+'</section>'};
+ const fold=function(label,html){return '<details class="v5-block v5-fold v5-wait"><summary><span class="v5-label">'+label+'</span><i>펼쳐보기</i></summary>'+html+'</details>'};
  const reason=function(x){return '<div class="v5-reason"><p class="v5-sit">'+esc(SIT[x.rnd])+'</p><p class="v5-said">“'+esc(P(PLAN.replies[x.rid].text))+'”</p><p class="v5-mind">속마음 · '+esc(P(PLAN.motives[x.mid]))+'</p><p class="v5-say">→ '+esc(x.say)+'</p></div>'};
  const name=S.name||'너';
  paint('<article class="ed v5-result">'+
  '<header class="v5-hero"><p class="v5-kicker">'+esc(name)+'의 오늘 밤 타로</p>'+
- (r.cardName?'<img class="v5-card" alt="'+esc(r.cardTitle)+'" src="'+cardImg(r.cardName)+'"><p class="v5-cardname">'+esc(r.cardTitle)+'</p><p class="v5-why">'+esc(r.cardWhy)+'</p>':'<p class="v5-cardname">'+esc(r.cardTitle)+'</p>')+
- '<p class="v5-kicker">그리고 너의 연애 유형은</p><h1 class="v5-type">'+esc(r.typeName)+'</h1>'+
- '<p class="v5-head">'+esc(r.headPlain)+'</p>'+
- (r.cardName?'<div class="v5-actions"><button class="ed-cardbtn" id="save-card">카드 이미지 저장</button><button class="ed-cardbtn" id="share-card">결과 공유하기 ↗</button></div>':'')+'</header>'+
+ (r.cardName?'<button class="v5-flip" id="flip" aria-label="카드 뒤집기"><span class="v5-flip-in"><img class="v5-face v5-back" alt="" src="'+CARD_BACK+'"><img class="v5-face v5-front v5-card" alt="'+esc(r.cardTitle)+'" src="'+cardImg(r.cardName)+'"></span></button><p class="v5-tap" id="tap">카드를 눌러서 뒤집어 봐</p><p class="v5-cardname v5-wait">'+esc(r.cardTitle)+'</p><p class="v5-why v5-wait">'+esc(r.cardWhy)+'</p>':'<p class="v5-cardname">'+esc(r.cardTitle)+'</p>')+
+ '<p class="v5-kicker v5-wait">그리고 너의 연애 유형은</p><h1 class="v5-type v5-wait">'+esc(r.typeName)+'</h1>'+
+ '<p class="v5-head v5-wait">'+esc(r.headPlain)+'</p>'+
+ (r.cardName?'<div class="v5-actions v5-wait"><button class="ed-cardbtn" id="save-card">카드 이미지 저장</button><button class="ed-cardbtn" id="share-card">결과 공유하기 ↗</button></div>':'')+'</header>'+
  (r.desc?block('이 유형은 이런 사람이야','<dl class="v5-desc"><dt>이런 사람</dt><dd>'+esc(r.desc[0])+'</dd><dt>강점</dt><dd>'+esc(r.desc[1])+'</dd><dt>엇갈리기 쉬운 순간</dt><dd>'+esc(r.desc[2])+'</dd><dt>해보면 좋은 것</dt><dd>'+esc(r.desc[3])+'</dd></dl>'):'')+
  (r.traits.length?block('너는 이런 편이야','<ul class="v5-traits">'+r.traits.map(function(t){return (t.contrast?'<li class="v5-contrast">다만 상황에 따라선 '+esc(t.t.replace(/편이야$/,'모습도 보였어'))+'</li>':'<li>너는 '+esc(t.t)+'</li>')}).join('')+'</ul>'):'')+
- (r.reasons.length?block('그렇게 본 이유',r.reasons.map(reason).join('')):block('그렇게 본 이유','<p class="v5-p">'+esc(r.body)+'</p>'))+
- block('마음과 표현','<p class="v5-p">'+esc(P(r.second))+'</p>')+
- block(who().partner+'에게 전달된 마음','<div class="v5-chat"><div class="msg-row me"><div class="bubble">'+esc(P(r.thirdParts.mine))+'</div></div>'+r.thirdParts.theirs.map(function(t){return '<div class="msg-row"><div class="bubble">'+esc(P(t))+'</div></div>'}).join('')+'</div><p class="v5-p">'+esc(P(r.thirdParts.note))+'</p>')+
- (r.reap?block('관계를 다시 생각해본 순간','<p class="v5-p">'+esc(r.reap)+'</p>'):'')+
  block('타로가 하는 말',(r.link?'<p class="v5-link">'+esc(r.link)+'</p>':'')+(r.mean?'<p class="v5-sublabel">카드의 뜻</p><p class="v5-p">'+esc(r.mean[0])+'</p><p class="v5-sublabel">지금 관계에 주는 말</p><p class="v5-p">'+esc(r.mean[1])+'</p>':'<p class="v5-p v5-tarot">'+esc(r.tarot)+'</p>')+(r.endMsg?'<p class="v5-p">'+esc(r.endMsg)+'</p>':''))+
- block('이번 판의 실제 선택',S.path.map(function(p,k){return '<div class="v5-moment"><span>R'+(k+1)+'</span><p><b>'+esc(P(PLAN.replies[p[0]].text))+'</b><small>속마음 · '+esc(P(PLAN.motives[p[1]]))+'</small></p></div>'}).join(''))+
- '<section class="ed-sec ed-end"><div class="ed-tail"><button id="restart" class="ed-link">다른 답장으로 다시 시작</button><button id="erase" class="ed-link">이 기기의 기록 삭제</button></div>'+
- '<footer class="ed-foot">읽씹당하고 점 보는 밤 · v5.1<small>재미로 보는 자기 이해 콘텐츠 · 진단이 아니야 · '+esc(PLAN.contentVersion)+'</small></footer></section></article>',true);
+ (r.reasons.length?fold('그렇게 본 이유',r.reasons.map(reason).join('')):block('그렇게 본 이유','<p class="v5-p">'+esc(r.body)+'</p>'))+
+ fold('마음과 표현','<p class="v5-p">'+esc(P(r.second))+'</p>')+
+ fold(who().partner+'에게 전달된 마음','<div class="v5-chat"><div class="msg-row me"><div class="bubble">'+esc(P(r.thirdParts.mine))+'</div></div>'+r.thirdParts.theirs.map(function(t){return '<div class="msg-row"><div class="bubble">'+esc(P(t))+'</div></div>'}).join('')+'</div><p class="v5-p">'+esc(P(r.thirdParts.note))+'</p>')+
+ (r.reap?fold('관계를 다시 생각해본 순간','<p class="v5-p">'+esc(r.reap)+'</p>'):'')+
+ fold('이번 판의 실제 선택',S.path.map(function(p,k){return '<div class="v5-moment"><span>R'+(k+1)+'</span><p><b>'+esc(P(PLAN.replies[p[0]].text))+'</b><small>속마음 · '+esc(P(PLAN.motives[p[1]]))+'</small></p></div>'}).join(''))+
+ '<section class="ed-sec ed-end v5-wait"><div class="ed-tail"><button id="restart" class="ed-link">다른 답장으로 다시 시작</button><button id="erase" class="ed-link">이 기기의 기록 삭제</button></div>'+
+ '<footer class="ed-foot">읽씹당하고 점 보는 밤 · v5.2<small>재미로 보는 자기 이해 콘텐츠 · 진단이 아니야 · '+esc(PLAN.contentVersion)+'</small></footer></section></article>',true);
  const reset=function(){try{localStorage.removeItem(KEY5)}catch(e){}const me=S.me,n=S.name;S=fresh5();S.me=me;S.name=n;intro5()};
  document.getElementById('restart').onclick=reset;
  document.getElementById('erase').onclick=function(){try{localStorage.removeItem(KEY5)}catch(e){}S=fresh5();intro5()};
  const sv=document.getElementById('save-card'),sh=document.getElementById('share-card');
- if(sv)sv.onclick=function(){sharePng(r,false)};if(sh)sh.onclick=function(){sharePng(r,true)}}
+ if(sv)sv.onclick=function(){sharePng(r,false)};if(sh)sh.onclick=function(){sharePng(r,true)};
+ reveal5()}
+/* 결과 공개(D28): 카드 뒷면 → 탭하면 뒤집히며 앞면 → 카드 이름·유형·설명이 차례로 */
+function reveal5(){const f=document.getElementById('flip'),art=document.querySelector('.v5-result'),reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const show=function(){art.classList.add('v5-open');const tap=document.getElementById('tap');if(tap)tap.remove();
+  Array.prototype.slice.call(document.querySelectorAll('.v5-wait')).forEach(function(el,i){el.style.transitionDelay=(reduce?0:Math.min(i,8)*0.12+(f?0.55:0)).toFixed(2)+'s'})};
+ if(!f||reduce||S.revealed){if(f)f.classList.add('flipped');show();return}
+ f.onclick=function(){if(f.classList.contains('flipped'))return;f.classList.add('flipped');S.revealed=true;save5();show()}}
 
 /* 결과 카드 이미지(1080×1350): 유형 이름 + 카드 그림 + 카드 주제. 속마음 문장은 넣지 않는다(D18) */
 function resultPng(r){return new Promise(function(ok,no){const img=new Image();img.onload=function(){
