@@ -1179,8 +1179,16 @@ const SYM5={key:'<g><circle cx="0" cy="-24" r="12"/><circle cx="0" cy="-24" r="5
  rings:'<g><circle cx="-10" cy="0" r="14"/><circle cx="10" cy="0" r="14"/></g>',
  eye:'<g><path d="M-26 0C-17 -13 17 -13 26 0C17 13 -17 13 -26 0Z"/><circle cx="0" cy="0" r="7"/><path d="M0 -14V-20M-14 -8 l-4 -6M14 -8 l4 -6"/></g>'};
 const PICK5={priestess:['moon','key'],justice:['scale','sword'],hermit:['star','hourglass'],temperance:['rings','star'],moon:['moon','eye']};
-function artSvg5(kind){const s=artSvg(kind),p=PICK5[kind]||['key','scale'];
- return s.split(SYM5.key).join('@@A@@').split(SYM5.scale).join('@@B@@').split('@@A@@').join(SYM5[p[0]]).split('@@B@@').join(SYM5[p[1]])}
+/* 네모난 타로 카드 판(D30): 기존 액자는 원형만 그리고 바탕이 투명해서 화면에선 동그라미처럼 보였다 → 종이 바탕 + 이중 테두리 + 위 번호·아래 이름 */
+const CARD_LABEL={priestess:['II','THE HIGH PRIESTESS'],justice:['XI','JUSTICE'],hermit:['IX','THE HERMIT'],temperance:['XIV','TEMPERANCE'],moon:['XVIII','THE MOON']};
+function artSvg5(kind){let s=artSvg(kind);const p=PICK5[kind]||['key','scale'],lb=CARD_LABEL[kind]||['',''];
+ s=s.split(SYM5.key).join('@@A@@').split(SYM5.scale).join('@@B@@').split('@@A@@').join(SYM5[p[0]]).split('@@B@@').join(SYM5[p[1]]);
+ const plate='<rect x="0" y="0" width="760" height="940" rx="28" fill="#efe7d3"/>'+
+  '<rect x="16" y="16" width="728" height="908" rx="20" fill="none" stroke="#24211c" stroke-width="4"/>'+
+  '<rect x="30" y="30" width="700" height="880" rx="12" fill="none" stroke="#39342d" stroke-width="1.4" opacity=".7"/>';
+ const labels='<text x="380" y="56" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="30" font-weight="600" fill="#24211c" letter-spacing="4">'+lb[0]+'</text>'+
+  '<text x="380" y="900" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="26" font-weight="600" fill="#24211c" letter-spacing="6">'+lb[1]+'</text>';
+ return s.replace('</defs>','</defs>'+plate).replace(/<\/svg>$/,labels+'</svg>')}
 /* ===== 새 버전 화면 (STEP 07 미리보기) =====
    흐름(D2): 이름·성별 → 답장 → 속마음 → 상대 반응 ×5 → 마지막 관계 질문 → 결과
    기록(4-2): 콘텐츠 ID + 실제 표시 문장 + contentVersion. 이름·성별은 화면 문장에만 쓰고 분석에는 쓰지 않는다(D20) */
@@ -1320,7 +1328,7 @@ function result5(){S.phase='result';const r=buildResult(S.path,S.end,S.dk),P=per
  (r.reap?fold('관계를 다시 생각해본 순간','<p class="v5-p">'+esc(r.reap)+'</p>'):'')+
  fold('이번 판의 실제 선택',S.path.map(function(p,k){return '<div class="v5-moment"><span>R'+(k+1)+'</span><p><b>'+esc(P(PLAN.replies[p[0]].text))+'</b><small>속마음 · '+esc(P(PLAN.motives[p[1]]))+'</small></p></div>'}).join(''))+
  '<section class="ed-sec ed-end v5-wait"><div class="ed-tail"><button id="restart" class="ed-link">다른 답장으로 다시 시작</button><button id="erase" class="ed-link">이 기기의 기록 삭제</button></div>'+
- '<footer class="ed-foot">읽씹당하고 점 보는 밤 · v5.3<small>재미로 보는 자기 이해 콘텐츠 · 진단이 아니야 · '+esc(PLAN.contentVersion)+'</small></footer></section></article>',true);
+ '<footer class="ed-foot">읽씹당하고 점 보는 밤 · v5.4<small>재미로 보는 자기 이해 콘텐츠 · 진단이 아니야 · '+esc(PLAN.contentVersion)+'</small></footer></section></article>',true);
  const reset=function(){try{localStorage.removeItem(KEY5)}catch(e){}const me=S.me,n=S.name;S=fresh5();S.me=me;S.name=n;intro5()};
  document.getElementById('restart').onclick=reset;
  document.getElementById('erase').onclick=function(){try{localStorage.removeItem(KEY5)}catch(e){}S=fresh5();intro5()};
