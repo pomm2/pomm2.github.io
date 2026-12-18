@@ -1553,13 +1553,7 @@ function report5Html(r){if(typeof NO_REPORT!=='undefined'&&NO_REPORT)return ''; 
 function bindReport5(r){const b=document.getElementById('pay');if(!b)return;
  b.onclick=function(){S.paid=true;save5();result5();setTimeout(function(){const el=document.getElementById('report');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},150)}}
 /* D44 애착 축 (미리보기 전용, 1차안 docs/proposals/20261207-애착유형-가능성검토.md)
-   장면: 속마음이 축을 정하고 답장은 확인용(04-A §04 — 답장 하나로 판정하지 않음). 평소: 짧은 질문 8개. 축 = 장면 50% + 평소 50%, 회피 장면은 선택지가 적어 2번이면 꽉 참 */
-const ATT_Q=[['A','연락이 평소보다 늦으면 무슨 일 있나 계속 신경 쓰여.'],['A','애인이 나를 아직 좋아하는지 가끔 확인하고 싶어져.'],
- ['A','내가 더 좋아하는 것 같아서 서운할 때가 있어.'],['A','애인이 친구들이랑 신나게 놀고 있으면 괜히 마음이 쓰여.'],
- ['V','애인이 연락을 너무 자주 하면 좀 답답해.'],['V','속상한 일은 혼자 다 정리하고 나서야 말해.'],
- ['V','서로 다 털어놓는 사이가 되면 오히려 부담스러워.'],['V','다툼이 생기면 일단 그 자리를 피하고 싶어.']];
-const ATT_ORDER=[0,4,1,5,2,6,3,7];   // 불안·회피 문항을 번갈아 보여줌(같은 쪽 연속 응답 쏠림 줄이기)
-const ATT_ANS=[['1','그래'],['0.5','반반'],['0','아니']];
+   장면: 속마음이 축을 정하고 답장은 확인용(04-A §04 — 답장 하나로 판정하지 않음). D48: 평소 질문 8개를 빼고 축 = 장면 100%. 회피 장면은 선택지가 적어 2번이면 꽉 참 */
 const ATT_ANX_MT=['MT02','MT03','MT16','MT22','MT28','MT14','MT21'],ATT_ANX_EM=['EM05','EM06'],ATT_AVO_MT=['MT15','MT18','MT13'],
  ATT_SEC_MT=['MT04','MT12','MT23','MT24','MT25','MT26','MT07','MT09','MT08'],ATT_SEC_AC=['AC02','AC05','AC06','AC08','AC16','AC17','AC09'],ATT_WD_AC=['AC11','AC12','AC20'];
 // 문장별 예외(2026-12-14 디렉터 검수 D46, docs/proposals/20261214-애착축-분류-검수.md): 태그만으로는 문장 뜻과 어긋나는 8개
@@ -1578,26 +1572,17 @@ const ATT_LINE={sec:'서운한 건 말로 꺼내고, 상대 얘기도 들어 볼
  anx:'상대 마음이 확실하지 않으면 그게 계속 신경 쓰여.',
  avo:'마음이 복잡해지면 일단 거리를 두고 혼자 정리해.',
  mix:'가까워지고 싶은데, 막상 가까워지면 한 발 물러서게 돼.'};
-function attResult(evs,ans){
+function attResult(evs){
  const c={anx:0,avo:0,sec:0,mix:0,neu:0,na:0},per=evs.map(attEvent);per.forEach(function(k){c[k]++});
- const sA=Math.min(1,(c.anx+0.5*c.mix)/3),sV=Math.min(1,(c.avo+0.5*c.mix)/2);
- const q=function(ax){let s=0,n=0;ATT_Q.forEach(function(x,i){if(x[0]===ax&&ans[i]!=null){s+=+ans[i];n++}});return n?s/n:0};
- const qA=q('A'),qV=q('V'),A=0.5*sA+0.5*qA,V=0.5*sV+0.5*qV;
+ const A=Math.min(1,(c.anx+0.5*c.mix)/3),V=Math.min(1,(c.avo+0.5*c.mix)/2);
  const kind=A>=0.5&&V>=0.5?'mix':A>=0.5?'anx':V>=0.5?'avo':'sec';
- const r={kind:kind,name:ATT_NAME[kind],line:ATT_LINE[kind],A:A,V:V,sA:sA,sV:sV,qA:qA,qV:qV,count:c,per:per};
- r.gap=attGap(r);return r}
-// 장면과 평소가 다르게 나온 곳만 사실로 적는다(둘 다 낮거나 둘 다 높으면 말 안 함)
-function attGap(r){const out=[],w=function(ax,s,q){const n=ATT_NAME[ax];
-  if(s>=0.5&&q<0.5)out.push('평소엔 아니라고 했는데, 이번 카톡에선 '+n+' 쪽 선택이 많았어.');
-  else if(q>=0.5&&s<0.34)out.push('평소엔 '+n+' 쪽이라고 답했는데, 이번 카톡에선 그렇게 고른 장면이 '+(s>0?'한 번뿐이었어.':'없었어.'))};
- w('anx',r.sA,r.qA);w('avo',r.sV,r.qV);return out}
+ return {kind:kind,name:ATT_NAME[kind],line:ATT_LINE[kind],A:A,V:V,sA:A,sV:V,count:c,per:per}}
 function attHtml(r){
- const row=function(label,s,q){return '<div class="v5-ax"><b>'+label+'</b><div class="v5-ax-line"><i class="v5-ax-s" style="left:'+Math.round(s*100)+'%"></i><i class="v5-ax-q" style="left:'+Math.round(q*100)+'%"></i></div></div>'};
+ const row=function(label,s){return '<div class="v5-ax"><b>'+label+'</b><div class="v5-ax-line"><i class="v5-ax-s" style="left:'+Math.round(s*100)+'%"></i></div></div>'};
  return '<section class="v5-sheet v5-att v5-wait"><h2>불안·회피로 보면</h2>'+
-  row('불안',r.sA,r.qA)+row('회피',r.sV,r.qV)+
-  '<p class="v5-ax-key"><span><i class="v5-ax-s"></i>이번 카톡</span><span><i class="v5-ax-q"></i>평소</span><span class="v5-ax-mid">가운데 선을 넘으면 그쪽</span></p>'+
-  (r.gap.length?r.gap.map(function(g){return '<p class="v5-att-gap">'+esc(g)+'</p>'}).join(''):'')+
-  '<p class="v5-att-note">카톡 다섯 장면이랑 짧은 질문 여덟 개로 본 결과야. 진단은 아니야.</p></section>'}
+  row('불안',r.sA)+row('회피',r.sV)+
+  '<p class="v5-ax-key"><span><i class="v5-ax-s"></i>이번 카톡</span><span class="v5-ax-mid">가운데 선을 넘으면 그쪽</span></p>'+
+  '<p class="v5-att-note">카톡 다섯 장면으로 본 결과야. 진단은 아니야.</p></section>'}
 /* ===== 새 버전 화면 (STEP 07 미리보기) =====
    흐름(D2): 이름·성별 → 답장 → 속마음 → 상대 반응 ×5 → 마지막 관계 질문 → 결과
    기록(4-2): 콘텐츠 ID + 실제 표시 문장 + contentVersion. 이름·성별은 화면 문장에만 쓰고 분석에는 쓰지 않는다(D20) */
@@ -1692,19 +1677,10 @@ function end5(){S.phase='end';
  '<p class="vd-sub">이 답은 네 유형을 바꾸지 않아.<br>타로 마지막 문단에만 쓰여.</p><div class="vd-opts">'+
  ENDS.map(function(o,k){return '<button class="vd-opt" data-end="'+o[0]+'"><b>'+String.fromCharCode(65+k)+'</b><span>'+esc(o[1])+'</span></button>'}).join('')+'</div>'+
  '<button class="vd-undo" id="undo" type="button">← 5라운드 다시 고르기</button></div>');
- document.querySelectorAll('[data-end]').forEach(function(b){b.onclick=function(){S.end=b.dataset.end;S.revealed=false;S.paid=false;if(ATT5){S.att=[];att5()}else result5()}});
+ document.querySelectorAll('[data-end]').forEach(function(b){b.onclick=function(){S.end=b.dataset.end;S.revealed=false;S.paid=false;result5()}});
  document.getElementById('undo').onclick=back5}
-/* D44 평소엔 어때? 짧은 질문 8개(미리보기 전용) — 한 화면에 하나씩, 고르면 다음으로 */
+/* D44 애착 축(미리보기 전용). D48: 평소 질문 8개는 뺐다 — 카톡 장면만으로 본다 */
 const ATT5=typeof NO_REPORT==='undefined'||!NO_REPORT;
-function att5(){S.phase='att';S.att=S.att||[];const k=ATT_ORDER.findIndex(function(i){return S.att[i]==null});if(k<0){result5();return}
- const qi=ATT_ORDER[k];
- paint('<div class="vd"><div class="vd-glow" aria-hidden="true"></div><div class="vd-top"><span>평소엔 어때?</span><span>'+(k+1)+' / 8</span></div>'+
- '<p class="vd-k">카드 뽑기 전에, 평소 연애할 때 얘기야</p><h2 class="vd-q">'+esc(ATT_Q[qi][1])+'</h2>'+
- '<p class="vd-sub">이번 카톡 말고 평소의 너를 떠올려 봐.</p><div class="vd-opts">'+
- ATT_ANS.map(function(o,j){return '<button class="vd-opt" data-att="'+o[0]+'"><b>'+String.fromCharCode(65+j)+'</b><span>'+o[1]+'</span></button>'}).join('')+'</div>'+
- '<button class="vd-undo" id="undo" type="button">← '+(k?'이전 질문':'마지막 질문 다시 고르기')+'</button></div>');
- document.querySelectorAll('[data-att]').forEach(function(b){b.onclick=function(){S.att[qi]=b.dataset.att;att5()}});
- document.getElementById('undo').onclick=function(){if(k){S.att[ATT_ORDER[k-1]]=null;att5()}else{S.att=[];end5()}}}
 
 /* D27 해석 보강: 유형 설명 · 카드 뜻 · 유형×카드 연결 (INTERP ← docs/step05/STEP05-해석보강-초안.md) */
 function interp5(r){r.desc=INTERP.desc[r.main]||null;r.mean=r.cardName?INTERP.mean[r.cardName]:null;
@@ -1728,7 +1704,7 @@ const CARD_BACK='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xml
 function cardImg(card){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(artSvg5(CARD_ART[card]))}
 /* 결과: 카드 → 유형 → 라벨 붙은 설명 (D21) */
 function result5(){S.phase='result';const r=buildResult(S.path,S.end,S.dk),P=personalize;
- interp5(r);r.att=ATT5&&S.att&&S.att.length?attResult(S.path.map(function(p){return mkEvent(p[0],p[1])}),S.att):null;const RM=typeof NO_REPORT==='undefined'||!NO_REPORT;   // 리포트 모드(D37): 무료는 통찰 3개까지, 상세는 리포트로
+ interp5(r);r.att=ATT5?attResult(S.path.map(function(p){return mkEvent(p[0],p[1])})):null;const RM=typeof NO_REPORT==='undefined'||!NO_REPORT;   // 리포트 모드(D37): 무료는 통찰 3개까지, 상세는 리포트로
  const block=function(label,html){return '<section class="v5-block v5-wait"><p class="v5-label">'+label+'</p>'+html+'</section>'};
  const fold=function(label,html){return '<details class="v5-block v5-fold v5-wait"><summary><span class="v5-label">'+label+'</span><i>펼쳐보기</i></summary>'+html+'</details>'};
  const reason=function(x){return '<div class="v5-reason"><p class="v5-sit">'+esc(SIT[x.rnd])+'</p><p class="v5-said">“'+esc(P(PLAN.replies[x.rid].text))+'”</p><p class="v5-mind">속마음 · '+esc(P(PLAN.motives[x.mid]))+'</p><p class="v5-say">→ '+esc(x.say)+'</p></div>'};
@@ -1750,7 +1726,7 @@ function result5(){S.phase='result';const r=buildResult(S.path,S.end,S.dk),P=per
  (RM?'':((r.reap?fold('관계를 다시 생각해본 순간','<p class="v5-p">'+esc(r.reap)+'</p>'):'')))+
  (RM?'':(fold('이번 판의 실제 선택',S.path.map(function(p,k){return '<div class="v5-moment"><span>R'+(k+1)+'</span><p><b>'+esc(P(PLAN.replies[p[0]].text))+'</b><small>속마음 · '+esc(P(PLAN.motives[p[1]]))+'</small></p></div>'}).join(''))))+
  '<section class="ed-sec ed-end v5-wait"><div class="ed-tail"><button id="restart" class="ed-link">다른 답장으로 다시 시작</button><button id="erase" class="ed-link">이 기기의 기록 삭제</button></div>'+
- '<footer class="ed-foot">읽씹당하고 점 보는 밤 · '+(typeof APP_VER!=='undefined'?APP_VER:'v6.9 미리보기')+'<small>재미로 보는 자기 이해 콘텐츠 · 진단이 아니야 · '+esc(PLAN.contentVersion)+'</small></footer></section></article>',true);
+ '<footer class="ed-foot">읽씹당하고 점 보는 밤 · '+(typeof APP_VER!=='undefined'?APP_VER:'v6.10 미리보기')+'<small>재미로 보는 자기 이해 콘텐츠 · 진단이 아니야 · '+esc(PLAN.contentVersion)+'</small></footer></section></article>',true);
  const reset=function(){try{localStorage.removeItem(KEY5)}catch(e){}const me=S.me,n=S.name;S=fresh5();S.me=me;S.name=n;intro5()};
  document.getElementById('restart').onclick=reset;
  document.getElementById('erase').onclick=function(){try{localStorage.removeItem(KEY5)}catch(e){}S=fresh5();intro5()};
@@ -1787,6 +1763,6 @@ function sharePng(r,share){resultPng(r).then(function(blob){const name='love-tar
 
 function resume5(){try{const raw=JSON.parse(localStorage.getItem(KEY5)||'null');
   if(raw&&raw.v===PLAN.contentVersion&&raw.s&&raw.s.path&&raw.s.me){S=raw.s;
-   const go={reply:reply5,motive:S.pending?motive5:reply5,reaction:S.path.length?react5:reply5,end:end5,att:S.end?att5:end5,result:S.end?result5:end5}[S.phase];if(go){go();return}}}catch(e){}
+   const go={reply:reply5,motive:S.pending?motive5:reply5,reaction:S.path.length?react5:reply5,end:end5,att:S.end?result5:end5,result:S.end?result5:end5}[S.phase];if(go){go();return}}}catch(e){}
  S=fresh5();intro5()}
 resume5();</script></body></html>
