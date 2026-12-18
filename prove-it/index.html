@@ -86,7 +86,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
 /* lab */
 #lab .top b{font-size:15px}
 #view{position:relative;flex:1;overflow:hidden;background:#000;touch-action:none;user-select:none;-webkit-user-select:none}
-#photo{position:absolute;left:0;top:0;width:100%;transform-origin:0 0;will-change:transform}
+#photo{position:absolute;left:0;top:0;width:100%;transform-origin:0 0}
 #photo svg{display:block;width:100%;height:auto}
 .ring{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border:2px solid var(--lime);border-radius:50%;pointer-events:none;animation:ring .6s forwards}
 .ring.no{border-color:#fff}
@@ -296,7 +296,6 @@ const EPS = [
 <text x="7" y="128" font-size="8.5" fill="#fff" font-family="Noto Sans KR, sans-serif">주말엔 떠나볼까 · 강릉 바다 열차</text>
 </g>
 <text x="521" y="441" font-size="12" text-anchor="middle" fill="#FF4A3E" opacity=".75" font-family="monospace" font-weight="700" filter="url(#soft)">19:28</text>
-<rect width="832" height="1248" filter="url(#grain)" opacity=".45"/>
 </svg>`,
   obs:[
     {id:'clock', b:[492,417,60,36], min:2.4, txt:'선반 위 디지털 시계: 19:28', kw:['19:28']},
@@ -392,7 +391,6 @@ const EPS = [
 <text x="410" y="664" font-size="12" font-weight="700" fill="#DDE8FF" opacity=".92" text-anchor="middle" font-family="Noto Sans KR, sans-serif">플립 소다</text>
 <text x="413" y="548" font-size="5.5" fill="#fff" opacity=".8" text-anchor="middle" font-family="Noto Sans KR, sans-serif">유통기한 2026.03.14</text>
 </g>
-<rect width="832" height="1248" filter="url(#grain)" opacity=".4"/>
 </svg>`,
   obs:[
     {id:'can', b:[350,515,140,270], min:1.2, txt:'손에 든 파란 캔 음료 \'플립 소다\'', kw:['플립 소다']},
