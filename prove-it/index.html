@@ -91,6 +91,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
 .ring{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border:2px solid var(--lime);border-radius:50%;pointer-events:none;animation:ring .6s forwards}
 .ring.no{border-color:#fff}
 @keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(1.2);opacity:0}}
+#exif{position:absolute;right:12px;top:12px;background:rgba(14,15,16,.8);color:#C9CDD2;font-family:var(--mono);font-size:11px;padding:4px 8px;border-radius:8px;pointer-events:none}
 #zoomTag{position:absolute;left:12px;top:12px;background:rgba(14,15,16,.8);color:#fff;font-family:var(--mono);font-size:12px;padding:4px 8px;border-radius:8px;pointer-events:none}
 #labHelp{position:absolute;right:12px;bottom:12px;left:12px;background:rgba(14,15,16,.82);color:#D7DAD1;font-size:13px;padding:8px 10px;border-radius:10px;pointer-events:none}
 .tools{display:flex;gap:8px;padding:10px 12px;background:var(--night)}
@@ -106,9 +107,6 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
 
 /* search */
 #search{background:#fff}
-.sbox{display:flex;gap:8px;padding:0 16px}
-.sbox input{flex:1;height:48px;border-radius:14px;border:0;background:var(--paper);padding:0 14px;font:inherit;font-size:16px}
-.sbox button{height:48px;border-radius:14px;border:0;background:var(--night);color:var(--lime);font-weight:700;padding:0 16px}
 #chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px}
 #chips button{min-height:36px;border:1px solid #D4D3CE;background:#fff;border-radius:10px;padding:0 12px;font-size:14px}
 #results{flex:1;overflow-y:auto;padding:4px 16px 16px;display:flex;flex-direction:column;gap:10px}
@@ -117,22 +115,30 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
 .res mark{background:#E9F8B0;padding:0 3px}
 .res button{align-self:flex-start;min-height:40px;border:0;border-radius:10px;background:var(--night);color:var(--lime);font-weight:700;padding:0 14px;font-size:14px}
 .res button[disabled]{background:#E6E5E0;color:#6A6B66}
+.res button.cap{align-self:stretch;display:block;position:relative;height:110px;padding:0;border:1px solid #E2E2DE;background:#F6F6F3;border-radius:12px;overflow:hidden;text-align:left;color:var(--ink);font-weight:400}
+.cap .mini{width:250%;transform:scale(.4);transform-origin:0 0;pointer-events:none;filter:blur(.7px)}
+.cap .tapz{position:absolute;right:8px;bottom:8px;background:var(--night);color:var(--lime);font-size:12px;font-weight:700;border-radius:8px;padding:4px 10px}
+.capdoc{font-size:15px;line-height:1.5;color:var(--ink)}
+.capdoc table{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:14px}
+.capdoc td{border-top:1px solid #E2E2DE;padding:7px 4px;vertical-align:top}
+.capdoc td:first-child{font-family:var(--mono);width:58px;color:#55534E}
+.capdoc em{font-style:normal;font-family:var(--mono);font-size:11px;font-weight:700;background:#D23A3A;color:#fff;border-radius:3px;padding:0 4px;margin-left:4px}
+.capdoc .can{width:34px;height:58px;border-radius:7px}
+#modal{position:absolute;inset:0;background:rgba(0,0,0,.86);z-index:40;display:none;flex-direction:column;justify-content:center;padding:20px;gap:10px}
+#modal.on{display:flex}
+#modal .sheet{background:#fff;border-radius:16px;padding:16px;max-height:62vh;overflow:auto}
+#modal small{color:var(--soft);font-size:12px}
 
-/* verdict */
-#verdict{overflow-y:auto}
-.claimbox{margin:0 16px;background:var(--paper);color:var(--ink);border-radius:16px;padding:12px 14px;font-size:15px;border:2px solid var(--red)}
-.claimbox small{display:block;font-size:12px;color:#6A6B66}
-.vh{margin:18px 16px 8px;font-size:14px;font-weight:700}
-.vh span{font-weight:400;color:var(--soft);font-size:13px}
-#vList{display:flex;flex-direction:column;gap:8px;padding:0 16px}
-#vList button{text-align:left;min-height:48px;border-radius:12px;border:1px solid #3A3D40;background:var(--panel);padding:8px 12px;font-size:14px;display:flex;gap:10px;align-items:flex-start}
-#vList button i{font-style:normal;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;background:#25282B;color:var(--soft);flex-shrink:0;margin-top:2px}
-#vList button.sel{border:2px solid var(--lime)}
-#vList button.sel i{background:var(--lime);color:var(--night)}
-#vMsg{padding:10px 16px 0;font-size:14px;min-height:30px}
-#vAct{padding:8px 16px 24px;display:flex;flex-direction:column;gap:8px}
-.proof{margin:0 16px;border:1px solid var(--lime);border-radius:16px;padding:14px;font-size:14px;background:var(--panel)}
-.proof small{display:block;color:var(--lime);font-size:12px;font-weight:700;margin-bottom:4px}
+/* talk (추궁) */
+#tlog{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--paper);color:var(--ink)}
+.ev{max-width:270px;background:#2F3133;color:#fff;border-radius:18px 18px 4px 18px;padding:9px 14px;font-size:14px}
+.ev i{display:block;font-style:normal;font-size:11px;color:var(--lime);font-weight:700}
+#tpanel{padding:10px 16px 14px;display:flex;flex-direction:column;gap:8px;max-height:46%;overflow-y:auto}
+#lives{display:flex;justify-content:space-between;font-size:12px;color:var(--soft)}
+.evb{text-align:left;min-height:44px;border-radius:12px;border:1px solid #3A3D40;background:var(--panel);padding:8px 12px;font-size:14px;display:flex;gap:10px;align-items:flex-start}
+.evb i{font-style:normal;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;background:#25282B;color:var(--soft);flex-shrink:0;margin-top:2px}
+.evb.used{opacity:.5}
+.evb[disabled],.say[disabled]{opacity:.35}
 .say{text-align:left;min-height:56px;border-radius:14px;border:1px solid #3A3D40;background:var(--panel);padding:10px 14px;font-size:15px;line-height:1.45}
 
 /* end */
@@ -173,7 +179,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
     <div class="sub">무엇이든 잡아 드립니다</div>
     <div class="desc">사설 탐정 사무소 · 의뢰인이 건넨 자료만 봅니다</div>
   </div>
-  <div class="rule"><b>두 출처 규칙</b> — 단서 하나로는 증명이 안 돼요. 서로 다른 출처 2개가 같은 결론을 가리켜야 해요. 그리고 <b>증거보다 세게 말하면</b> 역풍을 맞아요.</div>
+  <div class="rule"><b>사무소 규칙</b> — 증거 하나만 들이밀면 상대는 <b>변명</b>해요. 사진과 바깥 기록을 엮어 변명을 하나씩 깨세요. 그리고 <b>증거보다 세게 말하면</b> 역풍을 맞아요.</div>
   <div id="cases"></div>
   <p style="font-size:12px;color:#6A6D70;margin:0">프로토타입 · 의뢰 2건. 모든 인물·브랜드·가게·방송은 가상입니다.</p>
 </section>
@@ -192,10 +198,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
 </section>
 
 <section class="scr dark" id="lab">
-  <div class="top"><div><div class="tag">사진 판독</div><b id="labTitle"></b></div><button class="hint" data-hint>힌트</button></div>
+  <div class="top"><div><div class="tag" id="labTag">받은 사진</div><b id="labTitle"></b></div><button class="hint" data-hint>힌트</button></div>
   <div id="view" aria-label="사진. 두 손가락으로 확대하고 길게 눌러 기록">
     <div id="photo"></div>
     <div id="zoomTag">×1.0</div>
+    <div id="exif"></div>
     <div id="labHelp">두 손가락으로 확대 · 수상한 곳을 길게 눌러 기록 (PC: 휠 확대, 마킹 모드에서 클릭)</div>
   </div>
   <div class="tools">
@@ -210,18 +217,15 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
 
 <section class="scr" id="search">
   <div class="top"><b style="font-size:22px;font-weight:900">찾기</b><button class="hint" data-hint style="background:#fff;color:var(--ink);border-color:#D4D3CE">힌트</button></div>
-  <form class="sbox" id="sform"><input id="q" placeholder="검색어 입력" autocomplete="off" aria-label="검색어"><button>검색</button></form>
-  <div style="padding:8px 16px 0;font-size:12px;color:#6A6B66">사진에서 모은 키워드 · 눌러서 검색</div>
+  <div style="padding:0 16px;font-size:13px;color:#6A6B66">사진에서 찾은 단서를 눌러 검색하고, 쓸 만한 기록만 증거로 모으세요.</div>
   <div id="chips"></div>
   <div id="results"></div>
 </section>
 
 <section class="scr dark" id="verdict">
-  <div class="top"><div><div class="tag">판정</div><b style="font-size:20px">거짓말 증명하기</b></div><button class="hint" data-hint>힌트</button></div>
-  <div class="claimbox" id="vClaim"></div>
-  <div id="vBody"></div>
-  <div id="vMsg"></div>
-  <div id="vAct"></div>
+  <div class="top"><div><div class="tag">추궁</div><b style="font-size:16px" id="tTitle"></b></div><button class="hint" data-hint>힌트</button></div>
+  <div id="tlog"></div>
+  <div id="tpanel"></div>
 </section>
 
 <section class="scr" id="end">
@@ -245,8 +249,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
   <button data-go="chat">대화</button>
   <button data-go="lab">사진</button>
   <button data-go="search">찾기</button>
-  <button data-go="verdict">판정</button>
+  <button data-go="verdict">추궁</button>
 </nav>
+<div id="modal" role="dialog" aria-label="캡처 크게 보기"><small id="mSrc"></small><div class="sheet" id="mBody"></div><button class="btn" id="mSave">증거로 모으기</button><button class="btn ghost" id="mClose">닫기</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
@@ -261,87 +266,74 @@ const FINISH = `<rect width="400" height="520" filter="url(#grain)"/><rect width
    EPISODES — 정답에 쓰이는 시각·숫자·글자는 모두 여기 데이터/코드로 넣는다.
    obs: 사진 속 관찰 지점 [x,y,w,h] (사진 좌표 400×520), min = 필요한 확대 배율, br = 필요한 밝기(%)
    docs: 찾기 결과. fact 가 있으면 사실 카드로 저장 가능
-   pairs: 증명이 되는 [사진 근거, 찾기 근거] 조합
+   talk: 추궁 변명 사슬. 증거를 들이밀면 next 에 따라 다음 변명으로, C 에 닿으면 무너짐
    ========================================================= */
 const EPS = [
 /* ---------- 의뢰 01 : CASE 01 축약판 ---------- */
 {
   id:'e1', no:'01', title:'자려고 누웠대요', client:'지수', target:'민재',
   lock:{time:'00:21', day:'12월 19일 토요일', msg:'이거 좀 봐줄 수 있어요? 남친이 보낸 사진인데 뭔가 이상해요'},
-  meta:'금요일 밤', photoLabel:'23:44 받은 사진',
+  meta:'금요일 밤', photoLabel:'23:44 받은 사진', file:'IMG_2291.JPG · 1.8MB',
   chat:[
     {who:'him', t:'23:42', txt:'집 도착. 씻고 누웠어 피곤하다', claim:1},
     {who:'me', t:'23:43', txt:'인증샷 ㅎ'},
     {who:'him', t:'23:44', photo:1},
     {sys:'지수: 요즘 계속 늦게 연락돼요. 이 사진 진짜 지금 찍은 거 맞아요?'}
   ],
-  svg:`<svg viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="침대에서 찍은 어두운 방 사진">
-<defs>${GRAIN}
-<linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6A6156"/><stop offset="1" stop-color="#4A433B"/></linearGradient>
-<linearGradient id="tvsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FB2D6"/><stop offset=".55" stop-color="#BFD9E6"/><stop offset=".56" stop-color="#2F6E95"/><stop offset="1" stop-color="#1F4E6B"/></linearGradient>
-</defs>
-<rect width="400" height="520" fill="url(#wall)"/>
-<rect x="0" y="300" width="400" height="220" fill="#3B342D"/>
-<rect x="318" y="40" width="70" height="170" fill="#0B1220"/>
-<rect x="318" y="40" width="70" height="170" fill="#1B2A44" opacity=".35"/>
-<circle cx="360" cy="70" r="1.2" fill="#E8E2C8"/><circle cx="340" cy="120" r=".9" fill="#E8E2C8"/>
-<path d="M306 30 Q314 120 304 220 L326 220 Q334 120 326 30Z" fill="#7A6E64"/>
-<path d="M386 30 Q380 120 392 220 L400 220 L400 30Z" fill="#6E625A"/>
-<rect x="24" y="78" width="160" height="98" rx="3" fill="#111"/>
-<rect x="29" y="83" width="150" height="86" fill="url(#tvsky)"/>
-<path d="M29 140 Q70 128 110 138 T179 132 L179 169 L29 169Z" fill="#245B7C"/>
-<rect x="120" y="120" width="34" height="18" fill="#C9C1B5"/><rect x="126" y="112" width="22" height="9" fill="#9E5A4A"/>
-<rect x="29" y="157" width="150" height="12" fill="#000" opacity=".55"/>
-<text x="34" y="165.5" font-size="5.2" fill="#fff" font-family="Noto Sans KR, sans-serif">주말엔 떠나볼까 · 강릉 바다 열차</text>
-<rect x="33" y="87" width="13" height="6" rx="1" fill="#D23A3A"/>
-<text x="34.4" y="91.6" font-size="4" font-weight="700" fill="#fff" font-family="monospace">LIVE</text>
-<text x="160" y="92" font-size="4" fill="#fff" opacity=".85" font-family="monospace">한빛TV</text>
-<rect x="70" y="176" width="70" height="6" fill="#151515"/>
-<rect x="210" y="150" width="120" height="7" fill="#2E2822"/>
-<rect x="270" y="136" width="26" height="14" rx="2" fill="#0D0D0D"/>
-<text x="272.4" y="146" font-size="7.6" fill="#FF4A3E" font-family="monospace" font-weight="700">19:28</text>
-<rect x="222" y="138" width="14" height="12" rx="2" fill="#D9D2C6"/><path d="M236 141 q6 3 0 7" stroke="#D9D2C6" stroke-width="2" fill="none"/>
-<rect x="244" y="132" width="8" height="18" fill="#7D3B3B"/><rect x="253" y="134" width="7" height="16" fill="#3B5A7D"/>
-<rect x="190" y="250" width="150" height="10" fill="#2A241E"/>
-<rect x="198" y="260" width="6" height="60" fill="#221D18"/><rect x="326" y="260" width="6" height="60" fill="#221D18"/>
-<rect x="206" y="240" width="18" height="10" rx="2" fill="#2B2B2B"/><rect x="226" y="240" width="18" height="10" rx="2" fill="#333"/>
-<rect x="208" y="243" width="3" height="2" fill="#5BE37A"/>
-<rect x="268" y="186" width="60" height="70" rx="6" fill="#2D2A27"/>
-<path d="M272 190 h52 l-4 58 h-44z" fill="#3E4652"/><path d="M290 190 q8 14 16 0" stroke="#2A3038" stroke-width="3" fill="none"/>
-<g transform="translate(28 214)"><rect x="0" y="80" width="40" height="5" rx="2" fill="#222"/><rect x="34" y="0" width="4" height="84" fill="#2A2A2A"/><rect x="28" y="0" width="16" height="4" rx="2" fill="#2A2A2A"/><circle cx="4" cy="88" r="5" fill="#111"/><circle cx="38" cy="88" r="5" fill="#111"/></g>
-<path d="M-20 400 Q200 330 420 390 L420 540 L-20 540Z" fill="#D8D3CA"/>
-<path d="M-20 430 Q150 380 420 440 L420 540 L-20 540Z" fill="#CBC5BB"/>
-<path d="M30 372 q60 -26 130 -6 q6 22 -8 30 q-60 -10 -118 4 q-12 -12 -4 -28z" fill="#EFEBE4"/>
-<rect x="340" y="330" width="60" height="40" fill="#2A241E"/>
-<rect x="346" y="320" width="34" height="10" fill="#7C5A3C"/><rect x="348" y="318" width="30" height="3" fill="#E9E2D4"/>
-<rect x="350" y="300" width="22" height="16" rx="2" fill="#1A1A1A"/><circle cx="370" cy="313" r="1" fill="#F7B500"/>
-${FINISH}</svg>`,
+  w:832, h:1248, real:1,
+  /* 실사 사진 + 정답 글자는 코드로 얹는다. TV 글자는 화면 모서리에 맞춘 matrix 로 기울임 */
+  svg:`<svg viewBox="0 0 832 1248" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="침대에서 찍은 저녁 방 사진">
+<defs>${GRAIN}<filter id="soft"><feGaussianBlur stdDeviation=".45"/></filter></defs>
+<image href="assets/case01-room.jpg" width="832" height="1248"/>
+<g transform="matrix(1.052 0.0165 0.0225 1.054 7.2 576)" filter="url(#soft)" opacity=".9">
+<rect x="6" y="6" width="20" height="9" rx="1.5" fill="#D23A3A"/>
+<text x="8.2" y="13.2" font-size="7" font-weight="700" fill="#fff" font-family="monospace">LIVE</text>
+<text x="246" y="13" font-size="6.5" text-anchor="end" fill="#fff" opacity=".85" font-family="monospace">한빛TV</text>
+<rect x="0" y="117" width="252" height="15" fill="#000" opacity=".5"/>
+<text x="7" y="128" font-size="8.5" fill="#fff" font-family="Noto Sans KR, sans-serif">주말엔 떠나볼까 · 강릉 바다 열차</text>
+</g>
+<text x="521" y="441" font-size="12" text-anchor="middle" fill="#FF4A3E" opacity=".75" font-family="monospace" font-weight="700" filter="url(#soft)">19:28</text>
+<rect width="832" height="1248" filter="url(#grain)" opacity=".45"/>
+</svg>`,
   obs:[
-    {id:'clock', b:[262,128,42,28], min:2.4, txt:'선반 위 디지털 시계: 19:28', kw:['19:28']},
-    {id:'tv', b:[24,78,160,104], min:2.2, txt:'TV: 〈주말엔 떠나볼까〉 방송 중. 화면 왼쪽 위에 LIVE 표시', kw:['주말엔 떠나볼까','LIVE','한빛TV']},
-    {id:'hood', b:[266,184,64,74], min:1.5, txt:'의자에 걸린 회색 후드티', kw:[]},
-    {id:'desk', b:[200,234,110,20], min:1.8, txt:'책상 위 충전기 두 개', kw:[]},
-    {id:'kick', b:[18,206,60,104], min:1.6, txt:'벽에 기대 둔 접이식 전동킥보드', kw:[]},
-    {id:'mug', b:[218,134,26,18], min:1.5, txt:'선반 위 머그컵. 비어 있다', kw:[]},
-    {id:'books', b:[242,128,20,24], min:1.5, txt:'선반 위 책 두 권', kw:[]},
-    {id:'window', b:[300,30,100,195], min:1, txt:'창밖은 완전히 어둡다', kw:[]},
-    {id:'side', b:[340,296,60,76], min:1.6, txt:'협탁 위 소설책과 충전 중인 태블릿', kw:[]},
-    {id:'bed', b:[0,340,400,180], min:1, txt:'구겨진 이불과 베개. 침대에서 찍은 사진이다', kw:[]}
+    {id:'clock', b:[492,417,60,36], min:2.4, txt:'선반 위 디지털 시계: 19:28', kw:['19:28']},
+    {id:'tv', b:[0,566,286,170], min:2, txt:'TV: 〈주말엔 떠나볼까〉 방송 중. 화면 왼쪽 위에 LIVE 표시', kw:['주말엔 떠나볼까','LIVE','한빛TV']},
+    {id:'hood', b:[469,594,195,284], min:1.2, txt:'의자에 걸린 회색 후드티', kw:[]},
+    {id:'desk', b:[336,598,137,63], min:1.6, txt:'책상 위 멀티탭에 충전기가 꽂혀 있다', kw:[]},
+    {id:'kick', b:[0,790,340,168], min:1.2, txt:'TV 아래 접어 둔 전동킥보드', kw:[]},
+    {id:'mug', b:[388,407,42,36], min:2, txt:'선반 위 머그컵. 비어 있다', kw:[]},
+    {id:'books', b:[418,373,55,50], min:2, txt:'선반 위 책 몇 권', kw:[]},
+    {id:'window', b:[703,75,129,547], min:1, txt:'창밖은 완전히 어둡다', kw:[]},
+    {id:'bed', b:[0,946,832,302], min:1, txt:'구겨진 이불과 베개. 침대에서 찍은 사진이다', kw:[]}
   ],
   react:{clock:'지수: 19:28이요? 근데 시계가 그냥 틀린 걸 수도 있잖아요…', tv:'지수: TV가 켜져 있네요. 저 프로그램 몇 시에 하는 거지?'},
   docs:[
     {id:'sched', keys:['주말엔떠나볼까','주말엔','떠나볼까','편성표','한빛tv','한빛','live','생방송'],
-     src:'한빛TV 편성표', title:'주말엔 떠나볼까 (생방송)',
-     body:'<mark>매주 금요일 19:00–20:00</mark> 생방송<br>재방송 일요일 10:00 · 재방송 화면에는 LIVE 표시 없음',
-     fact:'편성표: 〈주말엔 떠나볼까〉 금 19:00–20:00 생방송. LIVE 표시는 본방송에만'},
+     src:'한빛TV 편성표 · 캡처', title:'금요일·일요일 편성표',
+     cap:'<div class="capdoc"><b>한빛TV 편성표 · 금요일</b><table><tr><td>18:00</td><td>저녁 뉴스</td></tr><tr><td>19:00</td><td>주말엔 떠나볼까<em>LIVE</em><br><span style="font-size:12px;color:#6A6B66">생방송 · 20:00 종료</span></td></tr><tr><td>20:00</td><td>드라마 〈바람의 길〉</td></tr></table><b>일요일</b><table><tr><td>10:00</td><td>주말엔 떠나볼까 (재방송)<br><span style="font-size:12px;color:#6A6B66">재방송 화면에는 LIVE 표시 없음</span></td></tr></table></div>',
+     fact:'편성표: 〈주말엔 떠나볼까〉 금 19:00–20:00 생방송. 재방송(일 10:00)엔 LIVE 표시 없음'},
+    {id:'rerun', keys:['주말엔떠나볼까','주말엔','떠나볼까','한빛tv','한빛','재방송','다시보기'],
+     src:'한빛TV 다시보기', title:'주말엔 떠나볼까 — 다시보기',
+     body:'놓치셨나요? 매주 일요일 오전 10시 재방송, 다시보기도 가능!',
+     fact:'다시보기 안내: 매주 일요일 10:00 재방송'},
     {id:'official', keys:['주말엔떠나볼까','주말엔','떠나볼까','강릉','강릉바다열차'],
      src:'주말엔 떠나볼까 공식 페이지', title:'이번 주: 강릉 바다 열차 여행', body:'금요일 저녁, 생방송으로 떠나는 1시간 여행'}
   ],
-  pairs:[['tv','sched']],
+  talkTime:'00:23',
+  talk:{
+    start:{next:{clock:'clock', tv:'tv'}},
+    clock:{line:'아 그 시계 고장 났어 ㅋㅋ 배터리 없나 봐', next:{tv:'tv'}},
+    tv:{line:'TV? 그냥 틀어 둔 거야. 재방송이겠지', next:{sched:'C'}},
+    C:{line:'……'}
+  },
+  present:{clock:'선반 위 시계가 19:28인데?', tv:'TV에 〈주말엔 떠나볼까〉가 LIVE로 나오던데?', sched:'그 프로 금요일 7시 생방송이래. 재방송엔 LIVE 표시도 없고.', rerun:'그 프로 일요일 10시에 재방송 한대'},
+  counter:{rerun:'봐 재방송 있다잖아 ㅋㅋ'},
+  deflect:['그게 왜?','그래서 뭐 ㅋㅋ','아 몰라 그게 뭔데'],
+  talkHints:{start:'사진 속에서 시간이 드러나는 걸 들이밀어 보세요.', clock:'시계는 고장 났다네요. 시간을 알려 주는 다른 물건은 없나요?', tv:'재방송이라고 우기네요. 그게 본방송이라는 기록을 찾아서 들이미세요.'},
   hints:{
-    photo:['TV 화면에 뭐가 나오고 있는지 보세요.','TV를 2배 넘게 확대해 보세요.','TV를 2.2배 이상 확대한 뒤 길게 눌러 기록하세요.'],
-    search:['사진 속 TV 프로그램 이름을 \'찾기\'에서 검색하세요.','모은 키워드 칩을 누르면 바로 검색돼요.','\'주말엔 떠나볼까\' 편성표를 사실 카드로 저장하세요.'],
-    verdict:['\'판정\'에서 서로 다른 출처의 근거 2개를 고르세요.','사진 속 TV + 찾기의 편성표.','LIVE 방송은 금요일 19~20시에만 나와요. 사진은 그때 찍혔어요.']
+    photo:['시간을 알려 주는 물건을 찾아보세요.','선반 위와 TV 화면을 확대해 보세요.','TV를 2배 이상 확대한 뒤 길게 눌러 기록하세요.'],
+    search:['사진 속 TV 프로그램을 \'찾기\'에서 검색하세요.','검색 결과 중에 캡처는 크게 봐야 내용이 보여요.','편성표 캡처를 크게 보고 증거로 모으세요.'],
+    verdict:['\'추궁\'에서 증거를 하나씩 들이미세요.','변명이 나오면 그 변명을 깨는 증거를 내세요.','TV를 내밀고, 재방송 핑계엔 편성표를 내미세요.']
   },
   say:{
     right:'이 사진은 저녁 7~8시에 찍은 거예요. 23시 44분에 집에서 찍은 사진이 아니에요.',
@@ -371,79 +363,80 @@ ${FINISH}</svg>`,
 {
   id:'e2', no:'02', title:'지금 편의점 앞이래요', client:'하린', target:'태오',
   lock:{time:'22:15', day:'12월 16일 수요일', msg:'남친이 편의점 왔다는데 사진 좀 봐 주세요'},
-  meta:'수요일 밤', photoLabel:'22:09 받은 사진',
+  meta:'수요일 밤', photoLabel:'22:09 받은 사진', file:'IMG_0417.JPG · 2.1MB',
   chat:[
     {who:'him', t:'22:07', txt:'편의점 왔어 너 좋아하는 거 사 갈게', claim:1},
     {who:'me', t:'22:08', txt:'오 인증ㅋㅋ'},
     {who:'him', t:'22:09', photo:1},
     {sys:'하린: 오늘 영하 5도래요. 시험 기간이라 PC방도 끊었다고 했는데… 사진 느낌이 좀 이상해요.'}
   ],
-  svg:`<svg viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="편의점 앞에서 캔 음료를 들고 찍은 사진">
-<defs>${GRAIN}</defs>
-<rect width="400" height="520" fill="#0B0F17"/>
-<rect x="10" y="40" width="380" height="320" fill="#1C222B"/>
-<rect x="10" y="40" width="380" height="48" fill="#F28C28"/>
-<text x="100" y="74" font-size="26" font-weight="900" fill="#fff" font-family="Noto Sans KR, sans-serif">데일리마트</text>
-<text x="290" y="78" font-size="8" fill="#fff" font-family="monospace">DAILY MART 24H</text>
-<rect x="28" y="100" width="344" height="250" fill="#DDEBE3"/>
-<rect x="130" y="150" width="242" height="4" fill="#AFC0B6"/><rect x="130" y="205" width="242" height="4" fill="#AFC0B6"/><rect x="130" y="260" width="242" height="4" fill="#AFC0B6"/>
-<g opacity=".85">
-<rect x="134" y="128" width="12" height="22" fill="#E04A3A"/><rect x="148" y="132" width="12" height="18" fill="#3A7BD5"/><rect x="162" y="128" width="12" height="22" fill="#F2C230"/><rect x="176" y="134" width="14" height="16" fill="#5AAE5A"/><rect x="250" y="130" width="12" height="20" fill="#8C5AD8"/><rect x="264" y="128" width="12" height="22" fill="#E04A3A"/><rect x="300" y="132" width="16" height="18" fill="#F28C28"/><rect x="330" y="128" width="12" height="22" fill="#3A7BD5"/>
-<rect x="134" y="184" width="20" height="21" fill="#F2E4C8"/><rect x="158" y="186" width="20" height="19" fill="#D9C39A"/><rect x="250" y="184" width="18" height="21" fill="#5AAE5A"/><rect x="290" y="186" width="22" height="19" fill="#E04A3A"/><rect x="330" y="184" width="18" height="21" fill="#F2C230"/>
-<rect x="134" y="240" width="16" height="20" fill="#3A7BD5"/><rect x="154" y="238" width="16" height="22" fill="#8C5AD8"/><rect x="250" y="240" width="20" height="20" fill="#F28C28"/><rect x="300" y="238" width="14" height="22" fill="#E04A3A"/>
+  w:832, h:1248, real:1,
+  svg:`<svg viewBox="0 0 832 1248" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="편의점 앞에서 캔 음료를 들고 찍은 사진">
+<defs>${GRAIN}<filter id="soft2"><feGaussianBlur stdDeviation=".35"/></filter></defs>
+<image href="assets/case02-store.jpg" width="832" height="1248"/>
+<g transform="translate(150 118) rotate(14.6)" filter="url(#soft2)">
+<text x="0" y="0" font-size="58" font-weight="900" fill="#fff" opacity=".93" font-family="Noto Sans KR, sans-serif">데일리마트</text>
+<text x="300" y="-2" font-size="24" font-weight="700" fill="#fff" opacity=".85" font-family="sans-serif">24H</text>
 </g>
-<rect x="236" y="100" width="6" height="250" fill="#2A3038"/><rect x="226" y="210" width="4" height="40" rx="2" fill="#8A929C"/>
-<path d="M28 100 L120 100 L60 350 L28 350Z" fill="#fff" opacity=".1"/>
-<rect x="44" y="150" width="74" height="96" rx="4" fill="#FF5C7A"/>
-<text x="52" y="168" font-size="10" font-weight="900" fill="#fff" font-family="Noto Sans KR, sans-serif">여름 한정</text>
-<path d="M62 176 a18 18 0 0 0 36 0z" fill="#3BA55C"/><path d="M65 176 a15 15 0 0 0 30 0z" fill="#FF4A5E"/>
-<circle cx="74" cy="182" r="1.2" fill="#222"/><circle cx="82" cy="186" r="1.2" fill="#222"/><circle cx="88" cy="181" r="1.2" fill="#222"/>
-<text x="53" y="214" font-size="9" font-weight="700" fill="#fff" font-family="Noto Sans KR, sans-serif">수박 에이드</text>
-<text x="62" y="234" font-size="16" font-weight="900" fill="#FFE14D" font-family="sans-serif">1+1</text>
-<text x="88" y="242" font-size="4" fill="#fff" font-family="Noto Sans KR, sans-serif">7·8월 행사</text>
-<rect x="0" y="350" width="400" height="170" fill="#2B2E33"/>
-<path d="M0 420 L400 400 M0 480 L400 470" stroke="#3A3E44" stroke-width="2"/>
-<rect x="20" y="380" width="90" height="6" fill="#8A8F96"/><rect x="62" y="386" width="6" height="60" fill="#6A6F76"/><rect x="40" y="444" width="50" height="4" fill="#6A6F76"/>
-<path d="M276 330 L400 410 L400 520 L320 520 L258 392Z" fill="#C98E6C"/>
-<rect x="190" y="236" width="80" height="160" rx="12" fill="#2F6BD8"/>
-<rect x="192" y="232" width="76" height="10" rx="5" fill="#B8C2CC"/>
-<rect x="190" y="370" width="80" height="26" rx="12" fill="#2559B8"/>
-<circle cx="250" cy="280" r="4" fill="#fff" opacity=".35"/><circle cx="258" cy="292" r="2.5" fill="#fff" opacity=".35"/><circle cx="244" cy="296" r="2" fill="#fff" opacity=".35"/>
-<text x="200" y="304" font-size="26" font-weight="900" fill="#fff" font-family="sans-serif">FLIP</text>
-<text x="203" y="322" font-size="10" fill="#DDE8FF" font-family="Noto Sans KR, sans-serif">플립 소다</text>
-<text x="198" y="252" font-size="4.2" fill="#fff" font-family="Noto Sans KR, sans-serif">유통기한 2026.03.14</text>
-<rect x="246" y="300" width="30" height="18" rx="9" fill="#D9A07E"/><rect x="248" y="321" width="30" height="18" rx="9" fill="#D9A07E"/><rect x="248" y="342" width="30" height="18" rx="9" fill="#D9A07E"/><rect x="246" y="363" width="28" height="17" rx="8" fill="#D9A07E"/>
-<path d="M270 300 q22 0 26 20 l4 54 q-2 16 -26 14z" fill="#D9A07E"/>
-${FINISH}</svg>`,
+<g filter="url(#soft2)">
+<text x="187" y="702" font-size="10.5" font-weight="900" fill="#D23A4E" text-anchor="middle" font-family="Noto Sans KR, sans-serif">여름 한정</text>
+<text x="187" y="715" font-size="8.5" font-weight="700" fill="#D23A4E" text-anchor="middle" font-family="Noto Sans KR, sans-serif">수박 에이드 1+1</text>
+<text x="187" y="726" font-size="6" fill="#B04050" text-anchor="middle" font-family="Noto Sans KR, sans-serif">7·8월 행사</text>
+</g>
+<g filter="url(#soft2)">
+<text x="410" y="646" font-size="28" font-weight="900" fill="#fff" opacity=".92" text-anchor="middle" font-family="sans-serif">FLIP</text>
+<text x="410" y="664" font-size="12" font-weight="700" fill="#DDE8FF" opacity=".92" text-anchor="middle" font-family="Noto Sans KR, sans-serif">플립 소다</text>
+<text x="413" y="548" font-size="5.5" fill="#fff" opacity=".8" text-anchor="middle" font-family="Noto Sans KR, sans-serif">유통기한 2026.03.14</text>
+</g>
+<rect width="832" height="1248" filter="url(#grain)" opacity=".4"/>
+</svg>`,
   obs:[
-    {id:'can', b:[190,232,80,164], min:1.2, txt:'손에 든 파란 캔 음료 \'플립 소다\'', kw:['플립 소다']},
-    {id:'exp', b:[196,246,62,9], min:3, txt:'캔 윗부분 작은 글씨: 유통기한 2026.03.14', kw:['유통기한']},
-    {id:'poster', b:[44,150,74,96], min:2, txt:'유리문 포스터: \'여름 한정 수박 에이드 1+1 · 7·8월 행사\'', kw:['수박 에이드','여름 한정']},
-    {id:'arm', b:[258,330,142,190], min:1, txt:'캔을 든 팔이 맨팔이다. 반팔 차림', kw:[]},
-    {id:'sign', b:[10,40,380,48], min:1, txt:'간판: 데일리마트 24H', kw:['데일리마트']},
-    {id:'table', b:[20,376,96,72], min:1.2, txt:'가게 앞 야외 테이블', kw:[]},
-    {id:'inside', b:[28,100,344,250], min:1, txt:'매장 안 진열대. 사람은 안 보인다', kw:[]}
+    {id:'can', b:[350,515,140,270], min:1.2, txt:'손에 든 파란 캔 음료 \'플립 소다\'', kw:['플립 소다']},
+    {id:'exp', b:[380,538,68,16], min:3, txt:'캔 윗부분 작은 글씨: 유통기한 2026.03.14', kw:['유통기한']},
+    {id:'poster', b:[136,680,102,150], min:2, txt:'유리문 포스터: \'여름 한정 수박 에이드 1+1 · 7·8월 행사\'', kw:['수박 에이드','여름 한정']},
+    {id:'arm', b:[470,620,362,560], min:1, txt:'캔을 든 팔이 맨팔이다. 반팔 차림', kw:[]},
+    {id:'sign', b:[0,0,832,390], min:1, txt:'간판: 데일리마트 24H', kw:['데일리마트']},
+    {id:'table', b:[0,820,330,370], min:1.2, txt:'가게 앞 야외 테이블과 의자', kw:[]},
+    {id:'inside', b:[0,390,780,430], min:1, txt:'매장 안 진열대. 사람은 안 보인다', kw:[]}
   ],
+
   react:{exp:'하린: 유통기한이 올해 3월이요? 지금 12월인데…', arm:'하린: 오늘 영하 5도인데 반팔이요?', can:'하린: 저 파란 캔, 요즘엔 못 본 것 같은데…'},
   docs:[
-    {id:'renew', keys:['플립소다','플립','flip','소다','플립소다리뉴얼'],
-     src:'플립 소다 공식 공지', title:'새 옷 입은 플립 소다!',
-     body:'2026년 6월부터 <mark>흰색 새 캔</mark>으로 바뀝니다.<br>기존 <mark>파란 캔은 2026년 5월 생산 종료</mark>.',
+    {id:'renew', keys:['플립소다','플립','flip','소다'],
+     src:'플립 소다 공식 SNS · 캡처', title:'새 옷 입은 플립 소다!',
+     cap:'<div class="capdoc"><b>@flipsoda_official</b><div style="display:flex;gap:14px;align-items:center;margin:12px 0"><div class="can" style="background:#2F6BD8"></div><span style="font-size:22px">→</span><div class="can" style="background:#F4F4F4;border:1px solid #ccc"></div></div>파란 캔은 <b>2026년 5월</b>을 끝으로 생산을 마쳤습니다. 6월부터는 새 <b>흰색 캔</b>으로 만나요!<br><span style="font-size:12px;color:#6A6B66">2026.05.28 게시</span></div>',
      fact:'플립 소다 공지: 파란 캔은 2026년 5월 생산 종료, 6월부터 흰색 캔'},
-    {id:'promo', keys:['수박에이드','수박','여름한정','에이드'],
-     src:'데일리마트 행사 안내', title:'여름 한정 수박 에이드 1+1',
-     body:'<mark>매년 7~8월</mark>에만 진행하는 여름 행사입니다.',
-     fact:'데일리마트 행사: \'여름 한정 수박 에이드 1+1\'은 매년 7~8월에만'},
-    {id:'store', keys:['데일리마트','데일리마트24','dailymart'],
-     src:'데일리마트', title:'이번 주 행사', body:'겨울 호빵 2+1 · 핫팩 1+1 (12월)'},
+    {id:'fan', keys:['플립소다','플립','flip','소다'],
+     src:'플립 소다 팬카페', title:'파란 캔 아직 파는 데 있나요?ㅠ', body:'흰 캔은 맛이 달라요… 동네에 파란 캔 남은 곳 아시는 분',
+     fact:'팬카페 글: \'파란 캔 아직 파는 데 있나요?\''},
     {id:'expgen', keys:['유통기한'],
-     src:'생활 정보', title:'캔 음료 유통기한은 얼마나 될까?', body:'보통 제조 후 6개월~1년. 유통기한이 지난 제품은 매장에서 바로 빠진다.'}
+     src:'생활 정보', title:'유통기한 지난 음료, 매장에 남아 있을까?', body:'편의점은 유통기한이 지난 제품을 <mark>바로 진열대에서 뺀다</mark>. 계산대에서도 결제가 막힌다.',
+     fact:'생활 정보: 편의점은 유통기한 지난 제품을 바로 빼고, 결제도 막힌다'},
+    {id:'promo', keys:['수박에이드','수박','여름한정','에이드'],
+     src:'데일리마트 행사 안내', title:'여름 한정 수박 에이드 1+1', body:'매년 7~8월에만 진행하는 여름 행사입니다.',
+     fact:'데일리마트 행사: 여름 한정 수박 에이드 1+1은 매년 7~8월에만'},
+    {id:'store', keys:['데일리마트','데일리마트24','dailymart'],
+     src:'데일리마트', title:'이번 주 행사', body:'겨울 호빵 2+1 · 핫팩 1+1 (12월)',
+     fact:'데일리마트 12월 행사: 호빵 2+1 · 핫팩 1+1'}
   ],
-  pairs:[['can','renew'],['exp','renew'],['poster','promo']],
+  talkTime:'22:18',
+  talk:{
+    start:{next:{arm:'arm', poster:'poster', exp:'old', can:'blue'}},
+    arm:{line:'편의점 안이 더워서 잠깐 겉옷 벗었어', next:{exp:'old', can:'blue'}},
+    poster:{line:'포스터 안 뗀 거겠지 ㅋㅋ 그게 왜', next:{exp:'old', can:'blue'}},
+    old:{line:'유통기한? 안 보고 집었어. 오래된 거 팔 수도 있지', next:{expgen:'C', renew:'C'}},
+    blue:{line:'파란 캔이 뭐 어때서', next:{renew:'stock'}},
+    stock:{line:'아직 안 팔린 재고겠지', next:{exp:'C', expgen:'C'}},
+    C:{line:'…아니 그게'}
+  },
+  present:{arm:'오늘 영하 5도인데 반팔이야?', poster:'유리문에 여름 한정 포스터 붙어 있던데?', exp:'캔에 유통기한 2026.03.14라고 써 있던데?', can:'그 파란 캔 말이야.', renew:'파란 캔은 5월에 생산 끝났대. 지금은 흰 캔이야.', expgen:'유통기한 지난 건 편의점에서 바로 빼고 결제도 안 된대.', promo:'수박 에이드 행사는 7~8월에만 한대.', fan:'팬카페에 파란 캔 아직 파는 데 있냐는 글 있던데', store:'데일리마트 지금 호빵 행사 하던데'},
+  counter:{fan:'거봐 아직 파는 데 있다잖아 ㅋㅋ'},
+  deflect:['그게 왜?','그래서 뭐 ㅋㅋ','추운데 뭔 소리야'],
+  talkHints:{start:'사진 속에서 계절이나 날짜가 어긋나는 걸 들이미세요.', arm:'옷 핑계를 대네요. 손에 든 캔을 파고들어 보세요.', poster:'포스터는 안 뗀 거래요. 손에 든 캔을 파고들어 보세요.', old:'오래된 걸 팔 수도 있다네요. 유통기한 지난 제품이 정말 매장에 남는지 찾아서 들이미세요.', blue:'파란 캔이 왜 이상한지 \'찾기\'에서 확인해서 들이미세요.', stock:'재고라고 우기네요. 그 캔에 적힌 날짜를 들이미세요.'},
   hints:{
-    photo:['손에 든 캔을 자세히 보세요.','캔 윗부분에 아주 작은 글씨가 있어요.','캔을 길게 눌러 기록하거나, 캔 윗부분을 3배 이상 확대해 보세요.'],
-    search:['캔 음료 이름을 검색해 보세요.','\'플립 소다\'를 검색하세요.','플립 소다 공식 공지를 사실 카드로 저장하세요.'],
-    verdict:['\'판정\'에서 서로 다른 출처의 근거 2개를 고르세요.','파란 캔(사진) + 캔 리뉴얼 공지(찾기).','파란 캔은 5월에 생산이 끝났어요. 사진은 그 전에 찍혔어요.']
+    photo:['손에 든 캔과 옷차림을 보세요.','캔 윗부분에 아주 작은 글씨가 있어요.','캔 윗부분을 3배 이상 확대해 길게 누르세요.'],
+    search:['캔 음료 이름이나 날짜로 검색해 보세요.','검색 결과 중에 캡처는 크게 봐야 내용이 보여요.','플립 소다 공식 SNS 캡처를 크게 보고 증거로 모으세요.'],
+    verdict:['\'추궁\'에서 증거를 하나씩 들이미세요.','변명이 나오면 그 변명을 깨는 증거를 내세요.','유통기한을 내밀고, \'오래된 거 팔 수도\' 핑계엔 생활 정보나 단종 공지를 내미세요.']
   },
   say:{
     right:'이 사진은 올해 봄 이전에 찍은 옛날 사진이에요. 지금 편의점 앞이라는 증거가 아니에요.',
@@ -471,22 +464,29 @@ ${FINISH}</svg>`,
 }
 ];
 
+function photoize(svg){
+  return svg.replace('<defs>','<defs><filter id="cam"><feGaussianBlur stdDeviation=".35"/></filter>')
+    .replace('</defs>','</defs><g filter="url(#cam)">')
+    .replace(/<\/svg>\s*$/,'</g></svg>');
+}
+EPS.forEach(e=>{ if(!e.real) e.svg=photoize(e.svg); });
+
 const GRADE = {right:['정확한 판정','right'], weak:['근거 부족','weak'], over:['과잉 판정','over']};
 const ga = w => (w.charCodeAt(w.length-1)-0xAC00)%28 ? w+'이' : w+'가';
 const eun = w => (w.charCodeAt(w.length-1)-0xAC00)%28 ? w+'은' : w+'는';
 const HEAD = {right:t=>`${t}의 거짓말을 잡았다.`, weak:t=>`${eun(t)} 빠져나갔다.`, over:t=>`세게 나갔다가 역풍을 맞았다.`};
 const fresh = () => ({cur:0, scr:'office', ep:{}, fb:null});
-const freshEp = () => ({facts:[], hl:{}, hints:0, miss:0, t0:0, t1:0, pick:[], proved:false, result:null, chatSeen:0, endSeen:0});
+const freshEp = () => ({facts:[], hl:{}, hints:0, miss:0, strikes:0, t0:0, t1:0, node:'start', log:[], used:[], result:null, chatSeen:0, endSeen:0});
 let S, EP;
 const es = () => S.ep[EP.id] || (S.ep[EP.id] = freshEp());
 
-function save(){ try{ localStorage.setItem('proveit-proto2', JSON.stringify(S)); }catch(e){} }
+function save(){ try{ localStorage.setItem('proveit-proto3', JSON.stringify(S)); }catch(e){} }
 function toast(msg, warn){ const t=$('toast'); t.innerHTML=msg; t.className='toast on'+(warn?' warn':''); clearTimeout(toast.h); toast.h=setTimeout(()=>t.className='toast',2800); }
 const has = id => es().facts.includes(id);
 const srcOf = id => EP.obs.some(o=>o.id===id) ? 'photo' : 'search';
 const SRC = {photo:'사진', search:'찾기'};
 function factText(id){ const o=EP.obs.find(x=>x.id===id); if(o) return o.txt; const d=EP.docs.find(x=>x.id===id); return d?d.fact:id; }
-const keySet = () => new Set(EP.pairs.flat());
+const keySet = () => new Set(Object.values(EP.talk).flatMap(n=>Object.keys(n.next||{})));
 function stage(){ const k=keySet(), f=es().facts; return !f.some(x=>srcOf(x)==='photo'&&k.has(x)) ? 'photo' : !f.some(x=>srcOf(x)==='search'&&k.has(x)) ? 'search' : 'verdict'; }
 
 /* ---------- screens ---------- */
@@ -501,10 +501,10 @@ function go(scr){
 }
 function renderNav(){
   if(!EP) return; const n=es().facts.length;
-  const open={chat:1, lab:1, search:n>0, verdict:n>=2};
+  const open={chat:1, lab:1, search:n>0, verdict:n>0};
   document.querySelectorAll('#nav button').forEach(b=>{
     const k=b.dataset.go; b.disabled=!open[k]; b.classList.toggle('cur', S.scr===k);
-    b.innerHTML={chat:'대화',lab:'사진',search:'찾기',verdict:'판정'}[k] + (k==='lab'&&n?`<b>${n}</b>`:'');
+    b.innerHTML={chat:'대화',lab:'사진',search:'찾기',verdict:'추궁'}[k] + (k==='lab'&&n?`<b>${n}</b>`:'');
   });
 }
 
@@ -527,9 +527,8 @@ function setupEp(){
   $('markMode').classList.remove('on'); $('markMode').textContent='마킹 모드';
   $('bri').value=100; photo.style.filter=''; $('briVal').textContent='100%'; $('bright').classList.remove('on');
   $('labHelp').style.display='';
-  $('labTitle').textContent=EP.photoLabel;
-  $('q').value=''; $('results').innerHTML='<p style="color:#6A6B66;font-size:14px">사진에서 찾은 단어로 검색해 보세요.</p>';
-  $('vMsg').textContent='';
+  $('labTitle').textContent=EP.target+' · '+EP.photoLabel; $('exif').textContent=EP.file;
+  $('results').innerHTML='<p style="color:#6A6B66;font-size:14px">위의 단서를 눌러 검색해 보세요.</p>'; $('modal').classList.remove('on');
 }
 
 /* ---------- lock + chat ---------- */
@@ -557,7 +556,7 @@ const view=$('view'), photo=$('photo');
 let sc=1, tx=0, ty=0, markMode=false;
 function clamp(){
   const vw=view.clientWidth, vh=view.clientHeight; if(!vw) return;
-  const pw=vw*sc, ph=vw*H/W*sc;
+  const pw=vw*sc, ph=vw*(EP.h||H)/(EP.w||W)*sc;
   tx = pw<=vw ? (vw-pw)/2 : Math.min(0, Math.max(vw-pw, tx));
   ty = ph<=vh ? (vh-ph)/2 : Math.min(0, Math.max(vh-ph, ty));
   photo.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;
@@ -605,7 +604,7 @@ $('bri').oninput=e=>{ photo.style.filter=`brightness(${e.target.value}%)`; $('br
 
 function mark(x,y){
   const ring=document.createElement('div'); ring.className='ring'; ring.style.left=x+'px'; ring.style.top=y+'px';
-  const u=W/view.clientWidth, px=(x-tx)/sc*u, py=(y-ty)/sc*u;
+  const u=(EP.w||W)/view.clientWidth, px=(x-tx)/sc*u, py=(y-ty)/sc*u;
   const o=EP.obs.filter(o=>px>=o.b[0]&&px<=o.b[0]+o.b[2]&&py>=o.b[1]&&py<=o.b[1]+o.b[3]).sort((a,b)=>a.b[2]*a.b[3]-b.b[2]*b.b[3])[0];
   if(!o) ring.classList.add('no');
   view.appendChild(ring); setTimeout(()=>ring.remove(),700);
@@ -624,58 +623,85 @@ function renderFacts(){
     : '<div style="font-size:13px;color:var(--soft);padding:4px">아직 기록한 사실이 없다. 사진을 확대하고 수상한 곳을 길게 눌러 보자.</div>';
 }
 
-/* ---------- search ---------- */
+/* ---------- search (수집) ---------- */
 const norm=s=>s.toLowerCase().replace(/[\s·〈〉'"!?.,#]/g,'');
 function renderSearch(){
   const kws=[...new Set(es().facts.flatMap(id=>EP.obs.find(o=>o.id===id)?.kw||[]))];
-  $('chips').innerHTML = kws.length ? kws.map(k=>`<button data-k="${k}">${k}</button>`).join('') : '<span style="font-size:13px;color:#6A6B66">아직 없음</span>';
+  $('chips').innerHTML = kws.length ? kws.map(k=>`<button data-k="${k}">🔍 ${k}</button>`).join('') : '<span style="font-size:13px;color:#6A6B66">아직 없음. 사진에서 글자가 보이는 단서를 찾아 오세요.</span>';
 }
+function resHtml(d){
+  const saved=has(d.id);
+  const act = d.cap ? `<button class="cap" data-cap="${d.id}" aria-label="캡처 크게 보기"><div class="mini">${d.cap}</div><span class="tapz">${saved?'✓ 모음':'크게 보기'}</span></button>`
+    : d.fact ? `<button data-save="${d.id}" ${saved?'disabled':''}>${saved?'✓ 모음':'증거로 모으기'}</button>` : '';
+  return `<div class="res"><small>${d.src}</small><b>${d.title}</b>${d.body?`<div style="font-size:14px">${d.body}</div>`:''}${act}</div>`;
+}
+let lastQ='';
 function search(q){
-  $('q').value=q; const n=norm(q); if(!n) return;
-  if(/^\d{1,2}:?\d{2}$/.test(n)){ $('results').innerHTML='<p style="font-size:14px;color:#6A6B66">시각만으로는 찾을 게 없다. 다른 단서와 묶어 보자.</p>'; return; }
+  lastQ=q; const n=norm(q);
   const found=EP.docs.filter(d=>d.keys.some(k=>n.includes(k)||(k.includes(n)&&n.length>=2)));
-  $('results').innerHTML = found.length ? `<small style="color:#6A6B66">결과 ${found.length}개</small>`+found.map(d=>`<div class="res"><small>${d.src}</small><b>${d.title}</b><div style="font-size:14px">${d.body}</div>${d.fact?`<button data-save="${d.id}" ${has(d.id)?'disabled':''}>${has(d.id)?'저장됨':'사실 카드로 저장'}</button>`:''}</div>`).join('')
-    : '<p style="font-size:14px;color:#6A6B66">결과 없음. 사진에서 모은 키워드를 써 보자.</p>';
+  $('results').innerHTML = `<small style="color:#6A6B66">'${q}' 검색 결과 ${found.length}개</small>` + (found.length ? found.map(resHtml).join('') : '<p style="font-size:14px;color:#6A6B66">쓸 만한 결과가 없다. 다른 단서로 검색해 보자.</p>');
 }
-$('sform').onsubmit=e=>{ e.preventDefault(); search($('q').value); };
+function collect(id){
+  if(has(id)) return;
+  es().facts.push(id); save(); renderNav();
+  toast(`<small style="color:var(--lime);font-size:12px;font-weight:700">증거 획득 · 찾기</small><br>${factText(id)}`);
+  if(lastQ) search(lastQ);
+}
 $('chips').onclick=e=>{ const b=e.target.closest('[data-k]'); if(b) search(b.dataset.k); };
 $('results').onclick=e=>{
-  const b=e.target.closest('[data-save]'); if(!b||has(b.dataset.save)) return;
-  es().facts.push(b.dataset.save); save(); b.disabled=true; b.textContent='저장됨'; renderNav();
-  toast(`<small style="color:var(--lime);font-size:12px;font-weight:700">사실 카드 획득 · 찾기</small><br>${factText(b.dataset.save)}`);
-  if(stage()==='verdict') setTimeout(()=>toast('근거가 모인 것 같다. \'판정\'에서 정리하자.'),2900);
+  const c=e.target.closest('[data-cap]');
+  if(c){ const d=EP.docs.find(x=>x.id===c.dataset.cap); $('mSrc').textContent=d.src; $('mBody').innerHTML=d.cap; $('modal').dataset.id=d.id; $('mSave').disabled=has(d.id); $('mSave').textContent=has(d.id)?'✓ 이미 모음':'증거로 모으기'; $('modal').classList.add('on'); return; }
+  const b=e.target.closest('[data-save]'); if(b) collect(b.dataset.save);
 };
+$('mSave').onclick=()=>{ collect($('modal').dataset.id); $('modal').classList.remove('on'); };
+$('mClose').onclick=()=>$('modal').classList.remove('on');
 
-/* ---------- verdict ---------- */
+/* ---------- talk (추궁) : 변명 사슬 ---------- */
 function claimMsg(){ return EP.chat.find(m=>m.claim); }
+let busy=false;
+const typingHtml='<div class="m" id="typing"><div class="bub"><span class="typing"><i></i><i></i><i></i></span></div></div>';
+function tmsg(m){ return m.ev ? `<div class="m me"><span>${m.t||''}</span><div class="ev"><i>증거 · ${m.src}</i>${m.txt}</div></div>` : talkHtml(m); }
 function renderVerdict(){
   const e=es(), c=claimMsg();
-  $('vClaim').innerHTML=`<small>${EP.target}의 주장 · ${c.t}</small>"${c.txt}"`;
-  if(!e.proved){
-    $('vBody').innerHTML=`<div class="vh">근거 2개 고르기 <span>— 서로 다른 출처</span></div><div id="vList">${e.facts.map(id=>`<button data-f="${id}" class="${e.pick.includes(id)?'sel':''}"><i>${SRC[srcOf(id)]}</i><span>${factText(id)}</span></button>`).join('')}</div>`;
-    $('vAct').innerHTML=`<button class="btn" id="vProve" ${e.pick.length===2?'':'disabled'}>이 두 개로 증명하기</button>`;
+  $('tTitle').textContent=EP.target+'에게 증거 들이밀기';
+  if(!e.log.length){ e.log=[{who:'him',t:c.t,txt:c.txt,claim:1},{sys:`${ga(EP.client)} 보내는 메시지로 대신 추궁합니다`}]; save(); }
+  $('tlog').innerHTML=e.log.map(tmsg).join(''); $('tlog').scrollTop=1e5;
+  renderPanel();
+}
+function renderPanel(){
+  const e=es();
+  if(e.node==='C'){
+    const order=[['weak','right','over'],['right','over','weak'],['over','weak','right']][S.cur%3];
+    $('tpanel').innerHTML=`<div style="font-size:13px;color:var(--soft)">${eun(EP.target)} 더 둘러대지 못한다. ${EP.client}에게 뭐라고 말해 줄까? <b style="color:#F4F6EF">근거만큼만.</b></div>`+order.map(k=>`<button class="say" data-say="${k}">"${EP.say[k]}"</button>`).join('');
     return;
   }
-  const [a,b]=e.pick;
-  const order=[['weak','right','over'],['right','over','weak'],['over','weak','right']][S.cur%3];
-  $('vBody').innerHTML=`<div class="vh">증명 완료</div><div class="proof"><small>두 출처가 같은 결론을 가리킨다</small>① ${factText(a)}<br>② ${factText(b)}</div><div class="vh">${EP.client}에게 뭐라고 말할까? <span>— 근거만큼만</span></div>`;
-  $('vAct').innerHTML=order.map(k=>`<button class="say" data-say="${k}">"${EP.say[k]}"</button>`).join('');
+  $('tpanel').innerHTML=`<div id="lives"><span>들이밀 증거 고르기</span><span>헛발질 ${'●'.repeat(3-e.strikes)}${'○'.repeat(e.strikes)}</span></div>`+
+    e.facts.map(id=>`<button class="evb${e.used.includes(id)?' used':''}" data-e="${id}"${busy?' disabled':''}><i>${SRC[srcOf(id)]}</i><span>${factText(id)}</span></button>`).join('');
 }
-$('vBody').onclick=ev=>{
-  const b=ev.target.closest('[data-f]'); if(!b) return; const e=es(), id=b.dataset.f;
-  if(e.pick.includes(id)) e.pick=e.pick.filter(x=>x!==id); else { if(e.pick.length>=2) e.pick.shift(); e.pick.push(id); }
-  $('vMsg').textContent=''; save(); renderVerdict();
-};
-$('vAct').onclick=ev=>{
-  const e=es();
-  if(ev.target.closest('#vProve')){
-    const [a,b]=e.pick;
-    if(srcOf(a)===srcOf(b)){ $('vMsg').innerHTML=`<span style="color:var(--amber)">둘 다 같은 출처(${SRC[srcOf(a)]})예요. 서로 다른 출처 2개가 같은 결론을 가리켜야 증명돼요.</span>`; return; }
-    if(EP.pairs.some(p=>p.includes(a)&&p.includes(b))){ e.proved=true; save(); $('vMsg').innerHTML='<span style="color:var(--lime)">증명 완료. 이제 이 증거로 무엇을 말할지 고르자.</span>'; renderVerdict(); return; }
-    e.miss++; save(); $('vMsg').innerHTML='<span style="color:var(--red)">이 두 개는 서로 이어지지 않는다. 같은 사실을 가리키는 근거를 골라 보자.</span>'; return;
+function pushT(m){ es().log.push(m); save(); $('tlog').insertAdjacentHTML('beforeend', tmsg(m)); $('tlog').scrollTop=1e5; }
+function himSay(txt, after){
+  $('tlog').insertAdjacentHTML('beforeend', typingHtml); $('tlog').scrollTop=1e5;
+  setTimeout(()=>{ $('typing')?.remove(); pushT({who:'him', t:EP.talkTime, txt}); after(); }, 1100);
+}
+$('tpanel').onclick=ev=>{
+  const s=ev.target.closest('[data-say]');
+  if(s){ const e=es(); e.result=s.dataset.say; e.t1=Date.now(); save(); go('end'); return; }
+  const b=ev.target.closest('[data-e]'); if(!b||busy) return;
+  const e=es(), id=b.dataset.e, nxt=EP.talk[e.node].next[id];
+  busy=true; if(!e.used.includes(id)) e.used.push(id);
+  pushT({ev:1, src:SRC[srcOf(id)], t:EP.talkTime, txt:EP.present[id]||factText(id)});
+  renderPanel();
+  if(nxt){
+    e.node=nxt; save();
+    himSay(EP.talk[nxt].line, ()=>{ if(nxt==='C') pushT({sys:`${eun(EP.target)} 말이 막혔다`}); busy=false; renderPanel(); });
+    return;
   }
-  const s=ev.target.closest('[data-say]'); if(!s) return;
-  e.result=s.dataset.say; e.t1=Date.now(); save(); go('end');
+  e.strikes++; e.miss++; save();
+  himSay(EP.counter?.[id] || EP.deflect[(e.strikes-1)%EP.deflect.length], ()=>{
+    if(e.strikes<3){ busy=false; renderPanel(); return; }
+    pushT({sys:`${eun(EP.target)} 대화를 끊었다. 증거를 더 모아서 다시 오자.`});
+    setTimeout(()=>{ e.node='start'; e.strikes=0; e.log=[]; e.used=[]; save(); busy=false; if(S.scr==='verdict') renderVerdict(); }, 2600);
+  });
 };
 
 /* ---------- end ---------- */
@@ -686,7 +712,7 @@ function renderEnd(){
   $('endTop').innerHTML=`<span class="grade ${g[1]}">${g[0]}</span><h2>${HEAD[r](EP.target)}</h2><div style="font-size:13px;color:#6A6B66;margin-top:4px">${ga(EP.client)} 보낸 말: "${EP.say[r]}"</div>`;
   const nextLabel = S.cur<EPS.length-1 ? '다음 의뢰' : '결과 보기';
   const box = ()=>`<div class="truth${r==='right'?'':' miss'}"><small>${r==='right'?'진실':'왜 놓쳤나'}</small>${en.text}</div>
-    <div class="stats"><div><small>시간</small><b>${mins(e)}분</b></div><div><small>힌트</small><b>${e.hints}</b></div><div><small>증명 실수</small><b>${e.miss}</b></div></div>
+    <div class="stats"><div><small>시간</small><b>${mins(e)}분</b></div><div><small>힌트</small><b>${e.hints}</b></div><div><small>헛발질</small><b>${e.miss}</b></div></div>
     <button class="btn" id="nextEp" style="background:var(--night);color:var(--lime)">${nextLabel}</button>
     <button class="btn line" id="retry">이 의뢰 다시 하기</button>`;
   if(e.endSeen){ $('endLog').innerHTML=en.msgs.map(talkHtml).join(''); $('endBox').innerHTML=box(); return; }
@@ -708,7 +734,9 @@ $('endBox').onclick=ev=>{
 
 /* ---------- hints ---------- */
 document.querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{
-  const e=es(), k=stage(), lv=Math.min(2,(e.hl[k]||0)); e.hl[k]=lv+1; e.hints++; save();
+  const e=es();
+  if(S.scr==='verdict' && e.node!=='C' && EP.talkHints[e.node]){ e.hints++; save(); toast(`<small style="color:var(--soft);font-size:12px">힌트</small><br>${EP.talkHints[e.node]}`); return; }
+  const k=stage(), lv=Math.min(2,(e.hl[k]||0)); e.hl[k]=lv+1; e.hints++; save();
   toast(`<small style="color:var(--soft);font-size:12px">힌트 ${lv+1}/3</small><br>${EP.hints[k][lv]}`);
 });
 
@@ -733,7 +761,7 @@ $('nav').onclick=e=>{ const b=e.target.closest('[data-go]'); if(b&&!b.disabled) 
 new ResizeObserver(clamp).observe(view);
 
 (function start(){
-  try{ const s=JSON.parse(localStorage.getItem('proveit-proto2')); S = s&&s.scr ? Object.assign(fresh(), s) : fresh(); }catch(e){ S=fresh(); }
+  try{ const s=JSON.parse(localStorage.getItem('proveit-proto3')); S = s&&s.scr ? Object.assign(fresh(), s) : fresh(); }catch(e){ S=fresh(); }
   EP=EPS[S.cur]||EPS[0];
   setupEp();
   go(S.scr);
