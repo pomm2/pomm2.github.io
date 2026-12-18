@@ -15,4 +15,5 @@ prove-it/
 ├── index.html        # CASE 01 1막 프로토타입
 └── docs/
     └── research/     # 실화 패턴 조사 결과
+        └── 2026-12-18-lie-patterns.html
 ```
