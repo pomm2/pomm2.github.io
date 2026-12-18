@@ -13,7 +13,7 @@ prove-it/
 ├── CLAUDE.md         # 프로젝트 작업 지침
 ├── README.md
 ├── index.html        # 에피소드형 프로토타입 (의뢰 2건)
-├── assets/           # 실사 사진 (의뢰 01 방 사진)
+├── assets/           # 실사 사진 (의뢰 01 방, 의뢰 02 편의점)
 ├── versions/
 │   └── case01-act1.html  # 이전 1막 프로토타입
 └── docs/
