@@ -25,7 +25,7 @@
 - 정답에 쓰이는 시각·숫자·글자는 그림이 아니라 코드/데이터로 정확히 넣는다.
 
 ## 파일 (모두 `prove-it/` 기준)
-- `index.html` — CASE 01 1막 웹 프로토타입 (단일 파일, 빌드 없음). GitHub Pages로 바로 플레이 가능. *(아직 옮기지 않음)*
+- `index.html` — CASE 01 1막 웹 프로토타입 (단일 파일, 빌드 없음). GitHub Pages로 바로 플레이 가능 (https://pomm2.github.io/prove-it/).
 - `docs/design-plan.md` — 고도화 기획서 전문 (경쟁작 조사, 시스템, 사건 18개, 기술 구조, 로드맵). 일부는 위 '현재 방향'으로 바뀜. *(아직 옮기지 않음)*
 - `docs/research-prompt.md` — 다른 AI에 보낸 실화 조사 요청문. *(아직 옮기지 않음)*
 - `docs/research/` — 실화 패턴 조사 결과 보관 폴더.

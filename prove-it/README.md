@@ -12,6 +12,7 @@
 prove-it/
 ├── CLAUDE.md         # 프로젝트 작업 지침
 ├── README.md
+├── index.html        # CASE 01 1막 프로토타입
 └── docs/
     └── research/     # 실화 패턴 조사 결과
 ```
