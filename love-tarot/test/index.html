@@ -670,6 +670,22 @@ body.results .v5-ins p{color:#2f2a22}
 .v5-hero .v5-att-l{max-width:30em;margin:6px auto 4px;text-align:center}
 .v5-subtype{margin:4px 0 10px;text-align:center;font-size:15px;opacity:.85}.v5-subtype b{font-family:var(--kserif5);font-weight:700}
 
+/* D50 잠금 카드 = 리포트 미리보기 */
+.v5-pv{margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(216,194,122,.25)}.v5-pv .v5-label{margin-bottom:8px}
+.v5-pv-note{margin:-4px 0 0}
+.v5-pv-row{display:flex;align-items:center;gap:10px;padding:8px 2px;border-top:1px solid rgba(255,255,255,.08);font-size:14px;color:#d9cfbd}
+.v5-pv-row b{min-width:24px;color:#d8c27a}.v5-pv-row span{flex:none}.v5-pv-row i{font-style:normal;flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:clip;opacity:.6}
+.v5-pv-say{color:#efe7d8}
+.v5-pv .v5-metric{margin:0 0 10px}
+body.results .v5-lock .v5-mrow{color:#efe7d8}body.results .v5-lock .v5-mrow span{color:#d8c27a}body.results .v5-lock .v5-bar{background:#4a4434}body.results .v5-lock .v5-bar i{background:#d8c27a}
+/* D51 */
+.v5-toc{margin:4px 0 8px;padding-left:18px;color:#efe7d8;font-size:15px;line-height:1.7}.v5-toc li{margin:0 0 4px}
+.v5-pv-cnt{font-size:13px;color:#d8c27a;margin:6px 0 0}
+.v5-pay-safe{font-size:13px;color:#efe7d8;text-align:center;margin:8px 0 0}
+.v5-pv-seen{margin:8px 0 0}
+body.results .v5-lock .v5-q{color:#f1e6c8}
+body.results .v5-lock .v5-reason .v5-p{color:#3b352c}
+
 /* ===== D43 결과창 시안 (결과 화면에만 적용, 플레이 화면·문장·기능은 그대로) =====
    공통 정체성: 새벽 카톡의 남색 + 라임(#d8f07a) + 판화 카드의 크림·금색
    1 = 리딩 시트(밤 화면 위에 정돈된 해설) · 2 = 타로가 보내는 카톡 · 3 = 연애 영수증 */
@@ -1536,12 +1552,21 @@ function report5Html(r){if(typeof NO_REPORT!=='undefined'&&NO_REPORT)return ''; 
  const rank={0:0,25:1,75:2,50:3};const gaps=evs.filter(function(e){return e.d07 in rank}).sort(function(a,b){return rank[a.d07]-rank[b.d07]});
  const t=gaps[0]||evs.filter(function(e){return !used[e.rnd]&&e.mid.slice(-3)!=='M00'})[0]||evs[0];
  const nAlt=evs.filter(function(e){return REPORT.alt[e.mid]}).length,nMet=metrics5(evs).length;
- if(!S.paid)return '<section class="v5-block v5-wait v5-lock" id="lock"><p class="v5-lock-t">'+esc(name)+'의 심층 리포트</p>'+
-  (gaps.length?'<p class="v5-p">'+esc(SIT[t.rnd])+' 네가 “'+esc(P(PLAN.replies[t.rid].text))+'”라고 보냈을 때, 속마음은 “'+esc(P(PLAN.motives[t.mid]))+'”였어.</p><p class="v5-q">'+who().partner+' 눈에는 이 답장이 어떻게 보였을까?</p>'
-   :'<p class="v5-p">'+esc(SIT[t.rnd])+' 네가 보낸 “'+esc(P(PLAN.replies[t.rid].text))+'”, '+who().partner+' 눈에는 어떻게 보였을까?</p>')+
-  '<p class="v5-p v5-blur" aria-hidden="true">'+esc(P(REPORT.seen[t.rid]||''))+'</p>'+
-  '<ul class="v5-lock-list"><li>다섯 장면 전체 해설</li>'+(nAlt?'<li>너한테 맞춘 다시 보낼 문장 '+nAlt+'개</li>':'')+(nMet?'<li>마음 지표 '+nMet+'개 + 마음 지도</li>':'')+'<li>'+who().partner+' 시선으로 본 5장면</li><li>상황마다 달라진 내 방식</li><li>조언 카드 한 장 더</li></ul>'+
-  '<button class="next v5-pay" id="pay">심층 리포트 결제하기</button><p class="v5-paynote">미리보기라 누르면 결제된 것으로 처리돼요. 실제 결제는 없어요.</p></section>';
+ if(!S.paid){   // D51: 잠금 카드 = 내 답 인용 → 그 장면 해설 공개 → 나머지 장면 흐림 → 질문형 목차 → 개수 → 결제 안심 한 줄
+  const pn=who().partner,ms0=metrics5(evs),adv0=(cardOf(evs),(cardOf.ranked||[])[1]),alt0=evs.filter(function(e){return REPORT.alt[e.mid]})[0];
+  const nq=function(x){return esc(P(x)).replace(/([^.])\.$/,'$1')};   // 따옴표 안 끝 마침표 빼기
+  const head=gaps.length?esc(SIT[t.rnd])+' 너는 “'+nq(PLAN.replies[t.rid].text)+'”라고 보냈지만, 속마음은 “'+nq(PLAN.motives[t.mid])+'”였어.'
+   :esc(SIT[t.rnd])+' 네가 보낸 “'+esc(P(PLAN.replies[t.rid].text))+'”, '+pn+' 눈에는 어떻게 보였을까?';
+  const open='<div class="v5-reason"><p class="v5-sit">R'+t.rnd+' · '+esc(SIT[t.rnd])+'</p><p class="v5-mind">'+pn+' · '+esc(P(PLAN.replies[t.rid].react.join(' ')))+'</p>'+
+   '<p class="v5-say">→ '+esc(t.mid.slice(-3)==='M00'?'속마음은 아직 정리 중이었어':seenLine(t))+'</p>'+(REPORT.seen[t.rid]?'<p class="v5-p v5-pv-seen">'+esc(P(REPORT.seen[t.rid]))+'</p>':'')+'</div>';
+  const rest=evs.filter(function(e){return e!==t}).map(function(e){return '<div class="v5-pv-row"><b>R'+e.rnd+'</b><span>'+esc(SIT[e.rnd])+'</span><i class="v5-blur" aria-hidden="true">'+esc(P(PLAN.motives[e.mid]))+'</i></div>'}).join('');
+  const toc=[pn+'은 네 답장을 하나하나 어떻게 읽었을까?',alt0?'“'+clip(P(PLAN.replies[alt0.rid].text),18)+'” 대신, 뭐라고 보내면 좋았을까?':null,'마음 지도로 보면 너는 어디쯤일까?','장면마다 네 방식은 왜 달라졌을까?'].filter(Boolean);
+  const cnt=['장면 해설 5개',nAlt?'다시 보낼 문장 '+nAlt+'개':null,ms0.length?'마음 지표 '+ms0.length+'개 + 마음 지도':null,adv0?'조언 카드 1장':null].filter(Boolean).join(' · ');
+  return '<section class="v5-block v5-wait v5-lock" id="lock"><p class="v5-lock-t">'+esc(name)+'의 심층 리포트</p>'+
+   '<p class="v5-q">'+head+'</p>'+
+   '<div class="v5-pv"><p class="v5-label v5-label-rep">이 장면은 여기까지 열어줄게</p>'+open+rest+'</div>'+
+   '<div class="v5-pv"><p class="v5-label v5-label-rep">리포트에서 답해 주는 것</p><ul class="v5-toc">'+toc.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><p class="v5-pv-cnt">'+esc(cnt)+'</p></div>'+
+   '<button class="next v5-pay" id="pay">내 다섯 장면, 끝까지 읽기 · 2,900원</button><p class="v5-pay-safe">한 번만 결제 · 결제하면 바로 열려</p><p class="v5-paynote">미리보기라 누르면 결제된 것으로 처리돼요. 실제 결제는 없어요.</p></section>'}
  const sec=function(label,html){return '<section class="v5-block v5-rep"><p class="v5-label v5-label-rep">'+label+'</p>'+html+'</section>'};
  const scenes=evs.map(function(e){const unsure=e.mid.slice(-3)==='M00';return '<div class="v5-reason"><p class="v5-sit">R'+e.rnd+' · '+esc(SIT[e.rnd])+'</p><p class="v5-said">“'+esc(P(PLAN.replies[e.rid].text))+'”</p>'+
   '<p class="v5-mind">속마음 · '+esc(P(PLAN.motives[e.mid]))+'</p><p class="v5-mind">'+who().partner+' · '+esc(P(PLAN.replies[e.rid].react.join(' ')))+'</p><p class="v5-say">→ '+esc(unsure?'속마음은 아직 정리 중이었어':seenLine(e))+'</p></div>'}).join('');
@@ -1734,7 +1759,7 @@ function result5(){S.phase='result';const r=buildResult(S.path,S.end,S.dk),P=per
  (RM?'':((r.reap?fold('관계를 다시 생각해본 순간','<p class="v5-p">'+esc(r.reap)+'</p>'):'')))+
  (RM?'':(fold('이번 판의 실제 선택',S.path.map(function(p,k){return '<div class="v5-moment"><span>R'+(k+1)+'</span><p><b>'+esc(P(PLAN.replies[p[0]].text))+'</b><small>속마음 · '+esc(P(PLAN.motives[p[1]]))+'</small></p></div>'}).join(''))))+
  '<section class="ed-sec ed-end v5-wait"><div class="ed-tail"><button id="restart" class="ed-link">다른 답장으로 다시 시작</button><button id="erase" class="ed-link">이 기기의 기록 삭제</button></div>'+
- '<footer class="ed-foot">읽씹당하고 점 보는 밤 · '+(typeof APP_VER!=='undefined'?APP_VER:'v6.11 미리보기')+'<small>재미로 보는 자기 이해 콘텐츠 · 진단이 아니야 · '+esc(PLAN.contentVersion)+'</small></footer></section></article>',true);
+ '<footer class="ed-foot">읽씹당하고 점 보는 밤 · '+(typeof APP_VER!=='undefined'?APP_VER:'v6.13 미리보기')+'<small>재미로 보는 자기 이해 콘텐츠 · 진단이 아니야 · '+esc(PLAN.contentVersion)+'</small></footer></section></article>',true);
  const reset=function(){try{localStorage.removeItem(KEY5)}catch(e){}const me=S.me,n=S.name;S=fresh5();S.me=me;S.name=n;intro5()};
  document.getElementById('restart').onclick=reset;
  document.getElementById('erase').onclick=function(){try{localStorage.removeItem(KEY5)}catch(e){}S=fresh5();intro5()};
