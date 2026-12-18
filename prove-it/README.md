@@ -12,7 +12,9 @@
 prove-it/
 ├── CLAUDE.md         # 프로젝트 작업 지침
 ├── README.md
-├── index.html        # CASE 01 1막 프로토타입
+├── index.html        # 에피소드형 프로토타입 (의뢰 2건)
+├── versions/
+│   └── case01-act1.html  # 이전 1막 프로토타입
 └── docs/
     └── research/     # 실화 패턴 조사 결과
         └── 2026-12-18-lie-patterns.html
