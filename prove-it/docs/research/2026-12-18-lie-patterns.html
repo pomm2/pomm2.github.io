@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>거짓말 들통 패턴 조사</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#f7f7f5; --surface:#ffffff; --surface2:#efefec; --ink:#191919; --muted:#66665f;
+  --line:#dededa; --accent:#b3261e; --accent-soft:#fbeae8; --ok:#1c6b4a; --ok-soft:#e4f2ea;
+  --warn:#8a5a00; --warn-soft:#f7ecd2; --unknown:#5b5bd6; --unknown-soft:#e8e8fb;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#141414; --surface:#1d1d1d; --surface2:#262624; --ink:#f0efe9; --muted:#a8a79f;
+    --line:#333331; --accent:#ff7a6e; --accent-soft:#3a201d; --ok:#6fd3a3; --ok-soft:#173327;
+    --warn:#e8c26a; --warn-soft:#38300f; --unknown:#a5a5ff; --unknown-soft:#26264a; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  font-size:16px;line-height:1.65;word-break:keep-all;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer;min-height:40px}
+h1,h2,h3{line-height:1.3;margin:0}
+.serif{font-family:"Noto Serif KR",serif}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .inner{max-width:1080px;margin:0 auto;padding:8px 20px;display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--muted);font-size:14px;font-weight:600;padding:8px 10px;border-radius:999px;min-height:36px;display:inline-flex;align-items:center}
+nav a:hover{color:var(--ink);background:var(--surface2);text-decoration:none}
+@media(max-width:640px){
+  nav .inner{padding:6px 12px;gap:2px}
+  nav a{font-size:13px;padding:6px 7px}
+}
+
+/* hero */
+.hero{padding:44px 0 8px}
+.hero .meta{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+.hero h1{font-size:clamp(30px,6vw,52px);font-weight:900;letter-spacing:-.01em;max-width:16em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lede{margin:18px 0 0;font-size:17px;color:var(--muted);max-width:44em}
+.hero .lede strong{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;
+  padding:3px 9px;border-radius:999px;line-height:1.5;white-space:nowrap}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.tag.unknown{background:var(--unknown-soft);color:var(--unknown)}
+.tag.plain{background:var(--surface2);color:var(--muted)}
+.tag.accent{background:var(--accent-soft);color:var(--accent)}
+.caveat{margin-top:18px;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--surface);padding:14px 18px;font-size:14.5px;color:var(--muted)}
+.caveat strong{color:var(--ink)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:28px 0 0}
+.stats div{background:var(--surface);padding:16px}
+.stats .num{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.stats .lbl{font-size:13px;color:var(--muted);margin-top:2px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+section{padding-top:56px}
+.sec-head{border-top:2px solid var(--ink);padding-top:18px;margin-bottom:8px}
+.sec-head .no{font-size:13px;font-weight:800;color:var(--accent);letter-spacing:.08em}
+.sec-head h2{font-size:clamp(23px,4vw,32px);font-weight:800;margin-top:4px}
+.sec-head p{color:var(--muted);margin:8px 0 0;max-width:46em}
+
+.conclusions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+@media(max-width:720px){.conclusions{grid-template-columns:1fr}}
+.conclusion{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.conclusion .n{font-family:"Noto Serif KR",serif;font-size:15px;font-weight:900;color:var(--accent)}
+.conclusion h3{font-size:18px;margin:6px 0 8px}
+.conclusion p{margin:0;color:var(--muted);font-size:15px}
+.conclusion p strong{color:var(--ink)}
+
+.loop{display:flex;align-items:stretch;gap:0;margin-top:22px;flex-wrap:wrap}
+.loop .step{flex:1 1 150px;background:var(--surface);border:1px solid var(--line);padding:16px;position:relative}
+.loop .step:first-child{border-radius:var(--radius) 0 0 var(--radius)}
+.loop .step:last-child{border-radius:0 var(--radius) var(--radius) 0}
+.loop .step+.step{border-left:none}
+.loop .step b{display:block;font-size:16px;margin-bottom:4px}
+.loop .step span{font-size:13.5px;color:var(--muted)}
+.loop .step .arr{position:absolute;right:-11px;top:50%;transform:translateY(-50%);z-index:2;
+  width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+@media(max-width:720px){
+  .loop{flex-direction:column}
+  .loop .step{border-radius:0!important}
+  .loop .step:first-child{border-radius:var(--radius) var(--radius) 0 0!important}
+  .loop .step:last-child{border-radius:0 0 var(--radius) var(--radius)!important}
+  .loop .step+.step{border-left:1px solid var(--line);border-top:none}
+  .loop .step .arr{right:16px;top:auto;bottom:-11px;transform:rotate(90deg)}
+}
+
+/* rank rows */
+.rows{margin-top:20px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:44px 1fr auto;gap:6px 14px;padding:16px 4px;border-bottom:1px solid var(--line);align-items:start}
+.row .rank{font-family:"Noto Serif KR",serif;font-size:20px;font-weight:900;color:var(--muted);padding-top:1px}
+.row.top3 .rank{color:var(--accent)}
+.row .title{font-weight:700;font-size:16.5px}
+.row .clue{color:var(--muted);font-size:14.5px;margin-top:3px;grid-column:2}
+.row .views{text-align:right;white-space:nowrap}
+.row .views .v{font-weight:800;font-size:17px}
+.row .views .y{font-size:12.5px;color:var(--muted)}
+.row .tags{grid-column:2;display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+@media(max-width:560px){
+  .row{grid-template-columns:34px 1fr}
+  .row .views{grid-column:2;text-align:left;display:flex;gap:8px;align-items:baseline}
+}
+
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+.note strong{color:var(--ink)}
+
+/* cards grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:17px}
+.card p{margin:0;font-size:14.5px;color:var(--muted)}
+.card p strong{color:var(--ink)}
+.card .foot{margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.card .src{font-size:13px;font-weight:700}
+.card .srctype{font-size:12px;color:var(--muted)}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;align-items:center}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  border-radius:999px;padding:8px 15px;font-size:14px;font-weight:600;min-height:40px}
+.chip:hover{color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search input{flex:1 1 240px;font:inherit;font-size:15px;padding:11px 14px;min-height:44px;
+  border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.search .count{font-size:14px;color:var(--muted);font-weight:600}
+.empty{padding:36px 0;text-align:center;color:var(--muted);display:none}
+
+/* top10 bars */
+.bar-row{display:grid;grid-template-columns:36px 1fr;gap:4px 12px;padding:14px 4px;border-bottom:1px solid var(--line)}
+.bar-row .rank{font-family:"Noto Serif KR",serif;font-size:19px;font-weight:900;color:var(--muted)}
+.bar-row.top3 .rank{color:var(--accent)}
+.bar-row .head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.bar-row .name{font-weight:700;font-size:16.5px}
+.bar-row .num{font-weight:800;white-space:nowrap}
+.bar{grid-column:2;height:8px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.bar-row .why{grid-column:2;color:var(--muted);font-size:14.5px}
+
+/* insider */
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.col{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.col h3{font-size:18px;margin-bottom:12px}
+.col ul{margin:0;padding:0;list-style:none}
+.col li{padding:10px 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+.col li:first-child{border-top:none;padding-top:0}
+.col li strong{color:var(--ink)}
+.col li a{font-size:12.5px;font-weight:700;white-space:nowrap}
+.ethics{margin-top:16px;border:1px solid var(--accent);background:var(--accent-soft);
+  border-radius:var(--radius);padding:18px 20px;font-size:15px}
+.ethics strong{color:var(--accent)}
+
+/* episodes */
+.ep .req{font-size:17px;font-weight:800;line-height:1.45}
+.ep .field{font-size:14.5px;color:var(--muted)}
+.ep .field b{color:var(--ink);font-size:12.5px;letter-spacing:.04em;display:block;margin-bottom:1px}
+.ep .clue-box{display:none;background:var(--surface2);border-radius:10px;padding:12px 14px;font-size:14.5px}
+.ep.revealed .clue-box{display:block}
+.ep .clue-box b{color:var(--accent);font-size:12.5px;letter-spacing:.04em;display:block;margin-bottom:2px}
+.ep .btns{display:flex;gap:8px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:999px;padding:8px 15px;font-size:13.5px;font-weight:700;min-height:40px}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){.btn.primary{color:#1d0f0d}}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.toolbar .hint{font-size:13.5px;color:var(--muted)}
+
+/* limits + sources */
+.limits{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-top:20px}
+.limits ul{margin:0;padding-left:20px;color:var(--muted);font-size:15px}
+.limits li{margin:7px 0}
+.limits strong{color:var(--ink)}
+details.srcs{margin-top:16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:6px 20px}
+details.srcs summary{font-weight:700;cursor:pointer;padding:12px 0;min-height:44px;display:flex;align-items:center}
+details.srcs ul{margin:0 0 16px;padding-left:18px;font-size:13.5px;color:var(--muted);overflow-wrap:anywhere}
+details.srcs li{margin:5px 0}
+footer{margin-top:64px;border-top:1px solid var(--line);padding-top:18px;font-size:13.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<nav aria-label="목차"><div class="inner">
+  <a href="#summary">요약</a><a href="#junwoo">준우 TOP 20</a><a href="#similar">비슷한 콘텐츠</a>
+  <a href="#clues">A. 단서 분류</a><a href="#top10">B. TOP 10</a><a href="#insider">C. 인사이더</a>
+  <a href="#episodes">D. 에피소드 20</a><a href="#limits">한계·출처</a>
+</div></nav>
+
+<div class="wrap">
+<header class="hero">
+  <p class="meta">모바일 추리 게임 기획용 소스 조사 · 확인 시점 2026-12-18 · 실화는 쓰지 않고 패턴만 추출, 인물·사건은 가상 재구성 전제</p>
+  <h1 class="serif">인증샷 한 장이<br /><em>증거로 뒤집히는</em> 순간</h1>
+  <p class="lede">한국 ‘거짓말 들통’ 콘텐츠와 커뮤니티 실화에서 <strong>어떤 단서가 거짓말을 무너뜨렸는지</strong>를 모았다.
+  플레이어는 사설 탐정, 의뢰인이 건넨 인증샷·카톡·SNS 속 모순 하나로 1~3분 안에 판정한다.</p>
+  <div class="legend" aria-label="표기 원칙">
+    <span class="tag ok">[확인] 직접 확인한 제목·설명·기사·수치</span>
+    <span class="tag warn">[추정] 제목·설명·썸네일 근거의 추론</span>
+    <span class="tag unknown">[미확인] 확인 못 해 비워 둠</span>
+    <span class="tag plain">[출처 없음] 일반 패턴 추정</span>
+  </div>
+  <div class="caveat"><strong>먼저 알아둘 것 :</strong> 준우 사연의 진실성은 독립적으로 검증되지 않았고, 일부 커뮤니티에서는 연출 의혹도 제기됐다.
+  그래서 이 페이지는 ‘검증된 실화’가 아니라 <strong>콘텐츠 패턴</strong>으로 취급한다. 실존 인물의 이름·얼굴·계정은 적지 않고 상황만 요약했다.</div>
+  <div class="stats">
+    <div><div class="num">148만</div><div class="lbl">준우 구독자 (2026-12-18 라이브 확인)</div></div>
+    <div><div class="num">770만</div><div class="lbl">조회수 1위 영상 (인스타 가계정 테스트)</div></div>
+    <div><div class="num">44개</div><div class="lbl">출처 링크 있는 단서 사례 (A)</div></div>
+    <div><div class="num">20개</div><div class="lbl">바로 쓸 수 있는 에피소드 아이디어 (D)</div></div>
+  </div>
+</header>
+
+<section id="summary">
+  <div class="sec-head"><div class="no">SUMMARY</div><h2>핵심 결론 4가지</h2></div>
+  <div class="conclusions">
+    <div class="conclusion"><div class="n">01</div><h3>가장 강한 패턴은 배경 디테일</h3>
+      <p>피씨방 인증샷, 친구집 술 인증샷, 유통기한이 보이는 인증샷, 택시 사진 건너편 반사·간판, 롯데월드 사진 확대처럼
+      <strong>주장과 사진 배경이 어긋나는 순간</strong>이 조회수와 반응을 만들었다. <span class="tag ok">확인</span></p></div>
+    <div class="conclusion"><div class="n">02</div><h3>열광 포인트는 집단지성 추리</h3>
+      <p>간판으로 장소 특정, 달 모양·위치로 시간 유추, 제품 포장지로 촬영 연도 유추처럼
+      <strong>시청자가 단서를 하나씩 보태는 과정 자체</strong>가 재미로 소비됐다. <span class="tag ok">확인</span></p></div>
+    <div class="conclusion"><div class="n">03</div><h3>2026년에도 현재진행형</h3>
+      <p>위치추적 끄고 잔다는 알리바이, AI로 날씨 조작한 출장 사진, 인터넷 사진 도용, 기차표 캡처 디테일 등
+      <strong>스마트폰·AI 시대형 단서</strong>가 최근 영상에서도 높은 조회수를 기록했다. <span class="tag ok">확인</span></p></div>
+    <div class="conclusion"><div class="n">04</div><h3>게임화 핵심 구조</h3>
+      <p>에피소드 1개 = 거짓말 1개, 자료 2~4개, 숨은 단서 1개, 마지막에 ‘대신 카톡으로 떠보기’식 확인 장면.
+      단, 무단 위치추적·해킹·몰래녹음·타인 폰 열람을 보상하지 말고 <strong>‘의뢰인이 자발적으로 건넨 자료 분석’</strong>으로 프레이밍할 것.</p></div>
+  </div>
+  <div class="loop" aria-label="에피소드 구조">
+    <div class="step"><b>의뢰 접수</b><span>“남친이 피씨방이래요” 한 줄</span><span class="arr">›</span></div>
+    <div class="step"><b>자료 2~4개</b><span>인증샷 · 카톡 · SNS · 영수증</span><span class="arr">›</span></div>
+    <div class="step"><b>숨은 단서 1개</b><span>확대 · 밝기 · 날짜 · 반사</span><span class="arr">›</span></div>
+    <div class="step"><b>떠보기 확인</b><span>대신 카톡으로 좁혀 가기</span><span class="arr">›</span></div>
+    <div class="step"><b>판정</b><span>1~3분, 다음 의뢰로</span></div>
+  </div>
+</section>
+
+<section id="junwoo">
+  <div class="sec-head"><div class="no">FINDINGS 1</div><h2>유튜버 ‘준우’ 대신 카톡</h2>
+    <p>생방송에서 사연을 즉석 접수하고 신청자의 카톡으로 대신 고백·해결·이별·손절·거절을 진행하는 포맷.
+    ‘명탐정 준우’, 바람기 테스트가 대표 카테고리다. 사연 채택 팁으로 ‘진실성 있는 사연 + 증거 사진’이 언급되고,
+    채택되면 시청자들과 작전을 짜서 상대가 빠져나갈 틈을 좁힌다.
+    (<a href="https://namu.wiki/w/%EC%A4%80%EC%9A%B0" target="_blank" rel="noopener">나무위키</a>,
+    <a href="https://memo0102.tistory.com/5" target="_blank" rel="noopener">채널 소개 블로그</a>)</p></div>
+  <h3 style="margin-top:26px;font-size:19px">조회수 상위 20개</h3>
+  <p class="note">2026-12-18 유튜브 채널 ‘인기순’ 정렬 라이브 확인. 조회수는 유튜브 표시 반올림 수치,
+  업로드 연도는 ‘6년 전’ 등 상대 표기를 환산한 <strong>추정치</strong>(월에 따라 1년 차이 가능)이며 일부만 vidIQ 인덱스 날짜로 보완했다.
+  결정적 단서는 영상 전체를 시청해 확인한 것이 아니라 제목·설명·기사 근거다.
+  출처 : <a href="https://www.youtube.com/@%EC%A4%80%EC%9A%B01/videos" target="_blank" rel="noopener">준우 채널 인기순</a></p>
+  <div class="rows" id="junwooRows"></div>
+  <p class="note"><strong>해석 [추정] :</strong> 상위 20개 중 순수 ‘사진 디테일 추리’형은 2·3·13위 등 일부이고, 나머지는 바람기 테스트·참교육·역관광·반전이 섞여 있다.
+  조회수는 단서의 정교함만이 아니라 제목의 자극, 갈등, ‘최후/역관광’식 결말 약속에도 크게 좌우된다. 게임에서는 이 중 ‘단서 추리’형만 골라 쓰는 것이 맞다.</p>
+
+  <h3 style="margin-top:34px;font-size:19px">댓글에서 시청자가 열광한 순간 <span class="tag plain">확인 가능한 범위</span></h3>
+  <div class="grid">
+    <div class="card"><h3>달 모양으로 시간 맞히기</h3>
+      <p>시청자들이 사진 속 간판으로 장소를, 달 모양·위치로 시간까지 유추해 돕는 추리가 칭찬받았고 ‘사이다’ 반응이 있었다.</p>
+      <div class="foot"><a class="src" href="https://www.newsis.com/view/?id=NISX20230908_0002443773&pc_view=1" target="_blank" rel="noopener">뉴시스 2023-09-10 ↗</a></div></div>
+    <div class="card"><h3>유통기한 영상 댓글 토론</h3>
+      <p>음료 유통기한, 캔 디자인 연도, 바닥 타일, 편의점 구매 여부까지 토론. 상대가 얼버무리는 데 답답해하다가 직접 카톡 개입 장면을 ‘사이다’로 평가.</p>
+      <div class="foot"><a class="src" href="https://sharing-economy.tistory.com/1565" target="_blank" rel="noopener">댓글 요약 블로그 ↗</a></div></div>
+    <div class="card"><h3>밝기 올리기 = 집단지성</h3>
+      <p>‘자려고 누웠단 남친 인증샷, 밝기 올려봤더니’ 영상을 추천한 글. 시청자 집단 추리와 기술 조언을 ‘집단지성’으로 평가. 라이브 2~3시간을 약 13분으로 편집한다고도 적혀 있다.</p>
+      <div class="foot"><a class="src" href="https://www.82cook.com/entiz/read.php?bn=15&num=3910016&page=154" target="_blank" rel="noopener">82쿡 2024-11-07 ↗</a></div></div>
+    <div class="card"><h3>‘명탐정 준우’가 제일 재밌다</h3>
+      <p>채널 소개 블로그 작성자는 사진 검증, 시청자 검색 능력, 증거로 상대를 좁혀가는 과정을 열광 포인트로 꼽았다.</p>
+      <div class="foot"><a class="src" href="https://memo0102.tistory.com/5" target="_blank" rel="noopener">채널 소개 블로그 ↗</a></div></div>
+    <div class="card"><h3>회의적 반응도 존재</h3>
+      <p>블라인드 글에서는 일부 댓글 작성자가 연출·조작 가능성을 제기했다. 사연 진실성은 검증되지 않았다.</p>
+      <div class="foot"><a class="src" href="https://www.teamblind.com/kr/post/%EC%9C%A0%ED%8A%9C%EB%B2%80-%EC%A4%80%EC%9A%B0-%EC%95%84%EB%8A%94%EC%82%AC%EB%9E%8C-sOkOFGZy" target="_blank" rel="noopener">블라인드 ↗</a></div></div>
+    <div class="card"><h3>2026년 최근 패턴</h3>
+      <p>위치추적 끄고 잔다 260만 회(라이브 표시, 제3자 분석은 2,075,974회로 차이 있음), 롯데월드 사진 확대 약 187만 회(vidIQ, 약 1개월),
+      택시 사진 반사 약 163만 회(채널 홈 표시). 사진 확대·반사·위치 끄기는 지금도 강하다.</p>
+      <div class="foot"><a class="src" href="https://www.youtube.com/watch?v=VEDcwVIDb5s" target="_blank" rel="noopener">위치추적 영상 ↗</a></div></div>
+  </div>
+</section>
+
+<section id="similar">
+  <div class="sec-head"><div class="no">FINDINGS 2</div><h2>비슷한 한국 콘텐츠</h2>
+    <p>대신 카톡, 사연 읽기, 연애 참교육, 탐정 재구성까지. 수치는 각 인덱스 확인 기준이며 출처마다 다를 수 있다.</p></div>
+  <div class="grid" id="similarGrid"></div>
+  <p class="note"><strong>한계 [미확인] :</strong> 준우 외 ‘대신 카톡’ 전문 모방 채널과 ‘사기꾼 역관광’ 쇼츠 전문 채널은 이번 조사에서 이름·수치를 확실히 특정하지 못했다. 지어내지 않고 비워 둔다.</p>
+  <p class="note"><strong>커뮤니티 실화 접근 범위 :</strong> 블라인드·인벤·82쿡 일부는 인덱스로, 네이트판 등은 2차 요약·기사로 확인했다.
+  더쿠·인스티즈·여성시대·에펨코리아·디시인사이드 원문은 충분히 직접 확인하지 못했고 로그인 우회는 하지 않았다. <span class="tag unknown">확인 불가</span></p>
+</section>
+
+<section id="clues">
+  <div class="sec-head"><div class="no">A</div><h2>단서 유형 분류표 — 44개 사례</h2>
+    <p>전부 출처 링크가 있다. 일부는 제목·설명·썸네일 근거이며 그 경우 근거 수준을 표시했다. 영상 전체 시청으로 확인한 사례는 없다.</p></div>
+  <div class="filters" id="clueFilters" role="group" aria-label="단서 유형 필터"></div>
+  <div class="search">
+    <input type="search" id="clueSearch" placeholder="단서 검색 — 예 : 유통기한, 반사, 학벌, 영수증" aria-label="단서 검색" />
+    <span class="count" id="clueCount"></span>
+  </div>
+  <div class="grid" id="clueGrid"></div>
+  <p class="empty" id="clueEmpty">조건에 맞는 단서가 없어요. 필터를 바꿔 보세요.</p>
+  <div class="limits">
+    <h3 style="font-size:17px;margin-bottom:10px">출처 없음 / 일반 패턴 추정 <span class="tag plain">위 표에 넣지 않음</span></h3>
+    <ul>
+      <li>배달앱 주문내역 주소·메뉴 2인분으로 동석자 추정 — 강한 실화 출처를 찾지 못했다.</li>
+      <li>지하철 하차역·교통카드 기록으로 동선 특정 — 일반 패턴 추정.</li>
+      <li>편의점 영수증 지점명으로 위치 특정 — 영수증 일반 원리는 #37 출처가 있으나 편의점 특화 실화는 미확인. <span class="tag warn">부분 추정</span></li>
+      <li>사진 속 콘센트 모양·화폐·표지판 언어로 국가 특정 — 사진 검증 일반 원칙 출처는 있으나 한국 실화 사례는 미확인.
+        (<a href="https://fonabe.com/en/how-to-tell-whether-an-image-or-video-is-genuine-3578647/" target="_blank" rel="noopener">일반 원칙 출처 ↗</a>)</li>
+    </ul>
+  </div>
+</section>
+
+<section id="top10">
+  <div class="sec-head"><div class="no">B</div><h2>반응이 가장 좋았던 패턴 TOP 10</h2>
+    <p>근거는 주로 준우 조회수(2026-12-18 라이브 확인)다. 오래된 영상이 누적에 유리하므로 ‘단서 품질 순위’가 아니라 <strong>누적 반응 순위</strong>다.
+    댓글·공감 수 전수 근거는 없어 그 부분은 단정하지 않는다.</p></div>
+  <div class="rows" id="top10Rows" style="border-top:none"></div>
+</section>
+
+<section id="insider">
+  <div class="sec-head"><div class="no">C</div><h2>인사이더 디테일</h2>
+    <p>거짓말하는 쪽 수법, 잡아내는 쪽 요령, 한국에서만 통하는 생활 디테일. 각 항목에 출처를 붙였고, 없는 것은 그렇게 표시했다.</p></div>
+  <div class="cols" id="insiderCols"></div>
+  <div class="ethics"><strong>게임 설계 시 법적·윤리 경계 :</strong>
+    무단 위치추적기 설치, 본인이 참여하지 않은 대화 녹음, 무단 폰·계정 접근은 문제 될 수 있다고 법률 가이드가 경고한다.
+    (<a href="https://divorce.hyojaelaw.com/blog/affair-evidence-order-no-detective/" target="_blank" rel="noopener">법률 가이드 1</a>,
+    <a href="https://tll-divorce.co.kr/spouse-affair-evidence" target="_blank" rel="noopener">법률 가이드 2</a>)
+    플레이어는 ‘의뢰인이 건넨 자료’만 분석하게 하고, 해킹·추적을 정답 행동으로 만들지 않는 편이 안전하다.</div>
+</section>
+
+<section id="episodes">
+  <div class="sec-head"><div class="no">D</div><h2>짧은 에피소드 아이디어 20개</h2>
+    <p>전부 가상의 인물·사건으로 새로 쓴 아이디어다. 숨은 단서는 접어 뒀으니, 먼저 의뢰와 자료만 보고 맞춰 본 뒤 열어 보세요.
+    불륜만이 아니라 학벌·나이·재력·직업·중고거래·투자 사기까지 섞었다.</p></div>
+  <div class="filters" id="epFilters" role="group" aria-label="에피소드 필터"></div>
+  <div class="toolbar">
+    <button class="btn" id="toggleAllClues" type="button">단서 전부 열기</button>
+    <span class="hint" id="epCount"></span>
+  </div>
+  <div class="grid" id="epGrid"></div>
+  <p class="empty" id="epEmpty">조건에 맞는 에피소드가 없어요.</p>
+</section>
+
+<section id="limits">
+  <div class="sec-head"><div class="no">LIMITS</div><h2>확인 불가 · 한계</h2></div>
+  <div class="limits"><ul>
+    <li>준우 영상 대부분은 <strong>전체를 시청하지 못했다.</strong> 결정적 단서는 제목·설명·썸네일·댓글 요약 근거가 많고, 해당 항목은 [추정]으로 표시했다.</li>
+    <li>상위 20개 정확한 업로드 날짜와 정확한 조회수는 전부 확인하지 못했다. 유튜브 인기순 반올림 수치와 상대 시기(2026-12-18 기준)를 사용했고, 일부만 vidIQ 인덱스 날짜로 보완했다.</li>
+    <li>영상별 댓글 열광 순위는 만들 수 없었다. 확인 가능한 댓글 반응은 뉴시스, 82쿡, 댓글 요약 블로그, 채널 소개 블로그 범위다.</li>
+    <li>준우 사연의 진실성은 검증되지 않았다. 연출 의혹 댓글도 확인됐다.</li>
+    <li>더쿠·인스티즈·여성시대·에펨코리아·디시인사이드 원문은 충분히 직접 확인하지 못했다. 로그인 우회는 하지 않았다.</li>
+    <li>준우 외 대신 카톡 전문 채널, 사기꾼 역관광 쇼츠 전문 채널은 이름·수치를 확정하지 못했다.</li>
+    <li>배달앱·지하철 동선으로 잡는 실화 패턴은 출처를 찾지 못해 ‘출처 없음/일반 패턴 추정’으로 분리했다.</li>
+    <li>위치추적 영상 조회수는 라이브 표시(260만)와 제3자 분석(2,075,974회)이 달라, 라이브 수치를 우선하고 차이를 명시했다.</li>
+  </ul></div>
+  <details class="srcs">
+    <summary>주요 출처 목록 (2026-12-18 확인)</summary>
+    <ul id="srcList"></ul>
+  </details>
+</section>
+
+<footer>확인 시점 2026-12-18 기준 조사. 조회수·구독자 수는 이후 달라질 수 있다.
+실화를 그대로 쓰지 않고 패턴만 추출해 인물·사건을 가상으로 새로 만드는 것을 전제로 한다.</footer>
+</div>
+
+<script>
+var JUNWOO=[
+[1,"남친 바람기 테스트하려고 인스타계정 만들어서 접근했더니...","770만","약 2021 [추정]","인스타 가계정으로 접근했을 때의 반응 자체가 증거. 세부 단서 미확인.","제목 근거"],
+[2,"남친이 피씨방이라고 보낸 인증샷 알고보니...개소름...","750만","2020년 2월 [확인: 뉴시스]","피씨방 주장과 인증샷 장소 불일치. 뉴시스는 당시 669만 회 이상으로 보도. 장소 특정 방식 세부는 추정.","기사 확인"],
+[3,"여친이 친구집에서 술마신다고 보낸 최악의 인증샷","660만","약 2021 [추정]","친구집 주장과 배경 소품 불일치 [추정]. 유사 사례로 화장품·스프레이·왁스·유리에 비친 다리로 남자집임을 밝혀낸 방송이 기록돼 있으나, 이 영상과 동일 사례인지는 미확인.","추정"],
+[4,"빼빼로데이 안챙겼다고 거지새끼라 한 여친의 최후...","630만","약 2020 [추정]","사진 단서형이 아니라 말·태도 폭로/참교육형.","제목 근거"],
+[5,"생방중인지 모르고 왕따시키려다 역관광당한분","560만","약 2021 [추정]","생방송 중인지 모르고 한 행동이 그대로 노출되는 역관광.","제목 근거"],
+[6,"직장 어딘지 절대 안알려주던 남친 알고보니..","510만","2022-01-19 [확인: vidIQ]","세무사·고소득 주장, 50일간 사무실 위치 비공개, 통화 중 게임 소리. 직업 거짓말이 떠보기로 드러나는 구조.","설명 확인"],
+[7,"머리아파서 일찍 잔다던 여보 구라잘치네 어디야?^^","490만","약 2020 [추정]","‘아파서 일찍 잔다’ 알리바이와 실제 행적 불일치. 세부 미확인.","제목 근거"],
+[8,"카톡답장 20분안에 안하면 벌 주는 남친 참교육","490만","2022-04-16 [확인: vidIQ]","단서형이 아니라 통제형 연애 참교육.","제목 근거"],
+[9,"너때문에 헤어졌다고 울면서 책임지라는 시청자...뭐죠..?","490만","약 2020 [추정]","책임 전가형 갈등.","제목 근거"],
+[10,"남친 바람피는 장면 찍어준 친구 알고보니...(소름주의)","480만","약 2021 [추정]","바람 증거를 찍어준 친구의 정체 반전. 블라인드 댓글 반응은 회의적 의견 포함 혼합.","제목·블라인드 근거"],
+[11,"몰래 뜨밤 보내려다 걸린 남친의 황당한 변명","470만","약 2021 [추정]","변명의 앞뒤 불일치.","제목 근거"],
+[12,"남사친은 남자 아니라는 여친, 똑같이 했더니","470만","2022-08-23 [확인: vidIQ]","같은 행동을 되돌려주는 거울형 참교육.","제목 근거"],
+[13,"남친이 보낸 인증샷,뭔가 수상하길래 유통기한을 봤더니...","470만","약 2020 [추정]","음료 유통기한·제조일자, 커피캔 디자인이 올해 것이 아님, 바닥 타일 등으로 옛 사진임이 드러남. 준비에 1시간 넘게 걸렸다는 댓글, 라면 유통기한 확인을 제안한 본인이라는 댓글도 요약돼 있다.","댓글 요약 확인"],
+[14,"명품선물 비싸서 못사준다 했더니 드러난 여친 본성","460만","2021-10-09 [확인: vidIQ]","돈·선물 반응으로 본성 폭로.","제목 근거"],
+[15,"남친 바람기 테스트좀 해달란 도둑 여친","460만","약 2021 [추정]","의뢰인 본인의 문제 반전.","제목 근거"],
+[16,"여친없는척 술마시고 키스했던 헌팅남의 최후","460만","약 2021 [추정]","여친 없음 주장과 실제 행동 불일치.","제목 근거"],
+[17,"빌린돈 1원씩 갚으면서 조롱하던 전남친의 최후","460만","2022-04-30 [확인: vidIQ]","1원씩 송금하는 조롱 패턴 자체가 증거.","제목 근거"],
+[18,"저를 때렸던 사람에게 전화가 왔습니다","450만","약 2021 [추정]","전화 한 통의 반전.","제목 근거"],
+[19,"새벽에 편의점이라던 남친 수상해서 쫓아가봤더니..","450만","약 2021 [추정]","새벽 편의점 알리바이를 직접 따라가 확인.","제목 근거"],
+[20,"상상만으로 코로나에 걸렸다는 남친 알고보니..","420만","약 2022 [추정]","질병 핑계 알리바이 붕괴.","제목 근거"]
+];
+
+var SIMILAR=[
+["주둥이방송","토크·고민상담, 디스코드 사연 상담, 연애·일상 공감","vidIQ 인덱스(2026-12-15) 구독자 146만, 총조회수 약 16억. 쇼츠 채널 구독자 45.1만, 총조회수 약 22.6억(2026-12-16).","https://vidiq.com/youtube-stats/channel/@%EC%A3%BC%EB%91%A5%EC%9D%B4%EB%B0%A9%EC%86%A1/"],
+["리섭 LeeSeob","블라인드·커뮤니티 사연 읽기, 연애·인간관계 코멘터리","Kurve 인덱스(2026-11-21) 구독자 37.2만, 총조회수 약 1.23억.","http://kurve.gg/en/youtube/UCULRVjf5z_WoR106msn8HoA"],
+["사연읽어주는조송","카톡으로 사연 접수, 연애·인간관계 사연 읽기","나무위키 인덱스(2025-12-04) 구독자 33.8만, 총조회수 약 1.3억.","https://namu.wiki/w/%EC%A1%B0%EC%86%A1"],
+["아이템의 인벤토리","인터넷 사건·거짓말·역관광 스토리텔링","Nexlev 인덱스 구독자 약 68.6만, ‘인터넷 역관광’류 영상 210만 회 사례.","https://nexlev.io/youtube-stats/@아이템/videos?sort=newest"],
+["연애의 참견 (KBS Joy)","연애 사연 재연 + 패널 판정·참교육","약봉투로 나이 거짓말이 드러난 사연, 미국 본가 사진이 거짓으로 판정된 사연 등 기사화.","https://news.nate.com/view/20240110n28770"],
+["탐정들의 영업비밀 (채널A)","탐정 의뢰 실화 재구성, 가족 사기·외도 조사","2026-12-07 방송 시청률 2.6%(닐슨코리아 전국), 종편 동시간대 상위권 보도.","https://www.starnewskorea.com/star/2026/12/08/2026120814223689306"]
+];
+
+/* [번호, 분류, 단서유형, 예시, 원리, 링크, 출처유형, 근거] */
+var CLUES=[
+[1,"계정·기록","가계정 바람기 테스트","인스타 가계정으로 접근하자 반응","본인인 줄 모르고 한 행동이 증거","https://www.youtube.com/@%EC%A4%80%EC%9A%B01/videos","영상(제목·조회수 확인)","제목 근거"],
+[2,"사진 배경","장소 불일치 인증샷","피씨방이라던 인증샷이 다른 장소","배경 구조·소품이 주장 장소와 다름 [세부 추정]","https://www.newsis.com/view/?id=NISX20230908_0002443773&pc_view=1","기사/영상","기사 확인"],
+[3,"사진 배경","배경 소품으로 집 주인 추정","친구집 술 인증샷에 화장품·스프레이·왁스","소품 조합이 주장과 다른 생활 공간을 가리킴","https://namu.wiki/w/%EC%A4%80%EC%9A%B0","위키/방송 요약","요약 확인"],
+[4,"반사·확대","유리 반사","유리에 비친 다리로 동석자 존재 추정","프레임 밖 인물이 반사에 남음","https://namu.wiki/w/%EC%A4%80%EC%9A%B0","위키/방송 요약","요약 확인"],
+[5,"시간·날짜","유통기한·제조일자","인증샷 속 음료 날짜가 과거","옛 사진을 지금 사진처럼 보낸 것","https://sharing-economy.tistory.com/1565","댓글 요약","요약 확인"],
+[6,"시간·날짜","패키지 디자인 연도","커피캔 디자인이 올해 것이 아님","제품 리뉴얼 시점으로 촬영 연도 추정","https://sharing-economy.tistory.com/1565","댓글 요약","요약 확인"],
+[7,"사진 배경","바닥 타일·인테리어","타일 무늬로 장소·시기 토론","공간 디테일이 주장과 불일치","https://sharing-economy.tistory.com/1565","댓글 요약","요약 확인"],
+[8,"소리","직업 거짓말 + 배경 소리","세무사 주장, 통화 중 게임 소리, 사무실 비공개","직업 주장과 생활 패턴·소리 불일치","https://www.youtube.com/watch?v=3fmMmhZpuqw","영상 설명","설명 확인"],
+[9,"계정·기록","위치추적 끄기 + 답장 시간","밤 9시 위치 끄고 잔다더니 가계정에 답장","‘잔다’는 시간에 다른 계정에는 반응","https://www.youtube.com/watch?v=VEDcwVIDb5s","영상(라이브 확인)","라이브 확인"],
+[10,"사진 배경","사진 세트 내 장소 급변","부산 인증샷이 갑자기 제주 사진으로","한 여행 사진 묶음 안에서 지역이 바뀜","https://www.youtube.com/watch?v=9NBNLGogb-0","영상 설명","설명 확인"],
+[11,"반사·확대","길 건너 반사·간판","택시 사진 건너편에 비친 것으로 장소 특정","배경 반사가 실제 위치를 노출","https://www.youtube.com/watch?v=xM55AswXfbc","영상 설명","설명 확인"],
+[12,"반사·확대","사진 확대 디테일","롯데월드 사진 한 장 확대 시 이상점","작게 숨은 디테일이 확대에서 드러남 [세부 미확인]","https://www.youtube.com/watch?v=zyBon8EBbmE","영상 설명","세부 미확인"],
+[13,"소리","배경 음악","헬스장이라더니 전화로 클럽 음악","장소별 소리 환경 불일치","https://www.youtube.com/watch?v=rSnwZWoiSiw","영상 설명","설명 확인"],
+[14,"사진 배경","AI 날씨 조작·인터넷 사진","출장 사진 검색하니 인터넷 사진, 날씨 조작","역검색·날씨 기록과 불일치","https://www.youtube.com/watch?v=MC5dzPSdlWI","영상 설명","설명 확인"],
+[15,"시간·날짜","기차표 캡처 디테일","모바일 기차표 캡처가 자세히 보면 이상","날짜·구간·표기 중 하나가 모순 [세부 미확인]","https://www.youtube.com/watch?v=3fDnaU3h5eM","영상 설명","세부 미확인"],
+[16,"사진 배경","직업 소품","사진 속 무전기·노래방 리모컨","직업군 특유 소품이 배경에 노출","https://www.youtube.com/watch?v=yQr6_pMk15w","영상 설명","설명 확인"],
+[17,"신분·스펙","학벌 내부 지식 검증","카이스트 주장, 대학 단톡으로 떠보기","내부자만 아는 정보에서 막힘 [제목 근거]","https://creatorafterwork.com/channel/UCGrfaHcg6r4JWAZyo_cvKZQ/videos/","분석 인덱스","제목 근거"],
+[18,"계정·기록","폰 휴지통","삭제한 영상 파일 발견","지운 줄 알았으나 휴지통에 남음","https://www.youtube.com/watch?v=rkrSzHQlEJs","영상 설명","설명 확인"],
+[19,"계정·기록","사용내역 시간 모순","폰 잃어버렸다더니 사용내역에 허점","분실 기간 중 사용 흔적","https://www.youtube.com/watch?v=rTFcuR1hUp4","영상 설명","설명 확인"],
+[20,"사진 배경","AI 셀카·얼굴 숨김","100일 얼굴 숨기다 보낸 셀카가 AI 같음","얼굴 공개 회피 + 인공적 이미지","https://www.youtube.com/watch?v=9Wgr9AkD0tM","영상 설명","설명 확인"],
+[21,"반사·확대","사진 밝기 올리기","자려고 누웠다던 어두운 인증샷 밝기 조정","어둠에 숨은 배경이 드러남 [제목·커뮤니티 근거]","https://www.82cook.com/entiz/read.php?bn=15&num=3910016&page=154","커뮤니티","커뮤니티 근거"],
+[22,"시간·날짜","달 모양·위치","달 형태로 촬영 시간·날짜 유추","천문 정보와 주장 시각 대조","https://www.newsis.com/view/?id=NISX20230908_0002443773&pc_view=1","기사","기사 확인"],
+[23,"사진 배경","간판으로 장소 특정","사진 속 간판으로 가게 위치 특정","간판·상호가 위치를 고정","https://www.newsis.com/view/?id=NISX20230908_0002443773&pc_view=1","기사","기사 확인"],
+[24,"시간·날짜","제품 포장지로 연도 유추","포장 디자인으로 촬영 연도 추정","리뉴얼 전후 디자인 차이","https://namu.wiki/w/%EC%A4%80%EC%9A%B0","위키 요약","요약 확인"],
+[25,"사진 배경","신체 디테일","손가락 인증샷이 남자 손인지 의심","손 크기·마디 등 신체 특징","https://www.youtube.com/watch?v=tQ5eHsQa_EU","영상 설명","설명 확인"],
+[26,"반사·확대","인생네컷·밝기","엄마 만났다던 사진 밝기 조정","배경에 다른 인물·장소 정황 [제목 근거]","https://www.youtube.com/shorts/1RDBlESdcog","쇼츠 제목","제목 근거"],
+[27,"반사·확대","TV·가구 반사 + 라이브포토 소리","서랍장 반사 여성 다리, 라이브포토 여성 목소리","반사와 음성이 동석자를 증명 (틱톡 130만 회 이상 보도)","https://www.fnnews.com/ampNews/202107271152183741","기사(해외)","기사 확인"],
+[28,"신분·스펙","약봉투 나이","약봉투 표기로 실제 나이 노출 (2살 어리다고 주장)","생활 문서에 생년 정보가 남음","https://news.nate.com/view/20240110n28770","기사/방송","기사 확인"],
+[29,"계정·기록","세컨드폰 자작극","두 번째 폰으로 스토킹인 척","발신 기기·계정이 본인으로 연결","https://news.nate.com/view/20240110n28770","기사/방송","기사 확인"],
+[30,"사진 배경","상식 모순 사진","미국 본가라던 집 사진이 명백히 이상","주거 형태·배경 상식과 불일치","https://www.mydaily.co.kr/page/view/2022062810004405617","기사/방송","기사 확인"],
+[31,"신분·스펙","학벌 말장난","졸업한 적 없다고 빠져나가는 학벌 거짓말","‘다녔다/졸업했다’ 표현 차이 (2차 요약이라 신뢰도 낮음)","https://www.instagram.com/p/DgC9AttlPQs/","커뮤니티 2차 요약","2차 요약"],
+[32,"신분·스펙","학벌 부풀리기 유형","전문대→대학, 캠퍼스명 혼동 등","학교명·과정명 과장 패턴 주장","https://www.threads.com/@coco_ch_sh/post/DghaqsADard","SNS 주장","SNS 주장"],
+[33,"신분·스펙","대학생 사칭 논쟁","대학생이라던 남친, 중퇴/고졸 논쟁 (인벤 2024-09-17, 조회 9,010 인덱스)","재학 상태 표현의 진실성","https://www.inven.co.kr/board/webzine/2097/2323045","커뮤니티","커뮤니티 확인"],
+[34,"돈·사기","투자 수익인증 조작","수익 캡처 편집·체리피킹·모의투자 화면","글꼴·숫자 간격·반복 인증 패턴","https://matok.co.kr/blog/investment-profit-proof-fake","가이드","가이드"],
+[35,"돈·사기","리딩방 바람잡이","가짜 앱 수익, 회원인 척 수익 인증","전원이 한패, 출금 시 수수료 요구 (중앙일보 2026-12-08)","https://www.joongang.co.kr/article/25485425","기사","기사 확인"],
+[36,"돈·사기","로맨스스캠 사진 도용","도용 사진, 역검색 시 다른 이름 등장","같은 얼굴이 여러 신원으로 사용됨","https://www.escortscams.org/glossary/how-to-use-reverse-image-search-for-scams/","가이드","가이드"],
+[37,"계정·기록","카드내역·영수증 동선","결제 시간·장소가 설명과 불일치","영수증이 시간·장소를 고정, 반복 패턴이 중요","https://divorce.hyojaelaw.com/blog/affair-evidence-order-no-detective/","법률 가이드","가이드"],
+[38,"계정·기록","블랙박스 삭제 + 카드 거부","블박 지우고 카드내역 공개 거부","삭제 행위와 거부 자체가 정황","https://www.youtube.com/watch?v=mlEKhdX7ocI","영상 설명","설명 확인"],
+[39,"계정·기록","카톡방 암호·소개팅 정황","예비신랑 카톡방에서 본 약어의 의미","채팅방 맥락이 숨은 관계를 노출","https://www.youtube.com/watch?v=hhzi5SIhFWQ","영상 설명","설명 확인"],
+[40,"시간·날짜","이동시간 불가능","연습생 주장, 왕복 3시간 이동이 불가능","거리·교통시간 계산과 주장 충돌","https://www.youtube.com/watch?v=KSQMzTotzqU","영상 설명","설명 확인"],
+[41,"신분·스펙","맞춤법·언어 수준","명문대 주장과 맞춤법 실수 반복","학력 주장과 언어 습관 불일치 [제목 근거]","https://www.youtube.com/shorts/_eoSebFrbDU","쇼츠 제목","제목 근거"],
+[42,"생활 기능","인스타 스토리 위치태그","숨긴 위치태그도 장소 피드에 노출 가능","태그는 선택 입력이며 숨겨도 기능함","https://aboutnv.com/7346/","가이드","가이드"],
+[43,"생활 기능","카톡 읽음 표시 ‘1’","안 봤다더니 ‘1’ 사라진 시점","읽음 표시 변화로 열람 추정. 단, 절대 증거는 아님","https://koreaharu.com/kakaotalk-read-receipts/","가이드","가이드"],
+[44,"시간·날짜","일출/일몰 방향","일출이라던 사진이 서쪽 하늘 일몰","태양 위치·방향과 주장 충돌","https://www.instagram.com/reel/DMc-N8qCiXB/","SNS 요약","SNS 요약"]
+];
+
+var TOP10=[
+[1,"인스타 가계정 바람기 테스트",770,"770만 회","‘모르는 사람인 척’했을 때 본심이 나오는 순간을 실시간으로 보는 구조"],
+[2,"피씨방 인증샷 장소 거짓말",750,"750만 회 · 2020-02 업로드 보도","누구나 받는 인증샷 한 장이 증거로 뒤집히는 반전"],
+[3,"친구집 술 인증샷 배경 추리",660,"660만 회","화장품·왁스·반사처럼 사소한 소품이 집 주인을 말해줌"],
+[4,"직업·직장 숨김 (세무사 주장)",510,"510만 회","50일간 숨긴 정보와 게임 소리 같은 생활 흔적의 충돌"],
+[5,"‘아파서 일찍 잔다’ 알리바이",490,"490만 회","가장 흔한 핑계가 무너지는 공감형 소름"],
+[6,"바람 증거 찍어준 친구 반전",480,"480만 회","증거 제공자 자체가 반전인 구조"],
+[7,"유통기한으로 옛 사진 판별",470,"470만 회 + 댓글 토론 기록","날짜 숫자 하나로 사진 전체가 거짓이 됨"],
+[8,"새벽 편의점 알리바이 추적",450,"450만 회","편의점이라는 한국 일상 공간이 알리바이로 쓰임"],
+[9,"대학교·고급차·사는곳 전부 거짓",400,"인기순 23위 · 400만 회","학벌·재력·주거를 한 번에 속인 ‘스펙 사기’ 총합"],
+[10,"회식 인증샷 후 연락두절",400,"인기순 24위 · 400만 회","회식 인증샷 뒤 침묵이라는 직장인 공감 상황"]
+];
+
+var INSIDER=[
+["거짓말하는 쪽 수법",[
+["위치추적 끄고 ‘잔다’고 하기","밤 9시에 위치추적을 끄고 잔다는 패턴이 영상 설명으로 확인됨.","https://www.youtube.com/watch?v=VEDcwVIDb5s"],
+["옛 사진·인터넷 사진 재사용","유통기한 지난 음료가 찍힌 사진, 검색하면 나오는 인터넷 사진 사용.","https://sharing-economy.tistory.com/1565"],
+["AI로 날씨·얼굴 조작","출장 사진 날씨 조작, AI 같은 셀카.","https://www.youtube.com/watch?v=MC5dzPSdlWI"],
+["어둡게 찍어 배경 숨기기","밝기를 올리면 배경이 드러나는 인증샷.","https://www.82cook.com/entiz/read.php?bn=15&num=3910016&page=154"],
+["세컨드폰·가계정","스토킹 자작극용 세컨드폰, 바람기 테스트용 가계정.","https://news.nate.com/view/20240110n28770"],
+["블랙박스 삭제, 카드내역 거부","삭제와 거부 자체가 정황이 됨.","https://www.youtube.com/watch?v=mlEKhdX7ocI"],
+["폰 분실 핑계","2주 잠수 후 분실 주장, 사용내역에서 허점.","https://www.youtube.com/watch?v=rTFcuR1hUp4"],
+["학벌 말장난","‘졸업했다고 한 적 없다’, 캠퍼스·과정명 부풀리기.","https://www.instagram.com/p/DgC9AttlPQs/"]
+]],
+["잡아내는 쪽 요령",[
+["확대·밝기 조정","사진 확대, 밝기 올리기로 숨은 디테일 확인.","https://www.youtube.com/watch?v=zyBon8EBbmE"],
+["날짜 숫자 찾기","유통기한·제조일자·패키지 디자인 연도 대조.","https://sharing-economy.tistory.com/1565"],
+["반사 찾기","유리·TV·가구·길 건너 반사에서 프레임 밖 인물·장소 확인.","https://www.fnnews.com/ampNews/202107271152183741"],
+["소리 듣기","클럽 음악, 게임 소리, 라이브포토 음성.","https://www.youtube.com/watch?v=rSnwZWoiSiw"],
+["역검색","도용·인터넷 사진은 검색으로 원본 찾기.","https://www.escortscams.org/glossary/how-to-use-reverse-image-search-for-scams/"],
+["내부자 지식 질문","대학 단톡, 직업 소품, 이동시간 계산으로 떠보기.","https://www.youtube.com/watch?v=KSQMzTotzqU"],
+["영수증·카드내역 반복 패턴","한 번의 결제가 아니라 시간·장소 반복이 설명과 어긋나는지 보기.","https://divorce.hyojaelaw.com/blog/affair-evidence-order-no-detective/"],
+["CCTV 보관 기간 주의","보관 기간이 짧아 증거보전이 필요할 수 있다고 법률 가이드가 안내.","https://tll-divorce.co.kr/spouse-affair-evidence"]
+]],
+["한국 생활 디테일",[
+["카톡 ‘1’","1:1 채팅에서 읽으면 ‘1’이 사라지고, 단체방 숫자는 안 읽은 사람 수. 알림 미리보기·차단·방 나가기로 오해 가능.","https://koreaharu.com/kakaotalk-read-receipts/"],
+["인스타 스토리 위치태그","자동 GPS가 아니라 사용자가 고른 태그이며, 작게 숨겨도 장소 피드에 노출될 수 있음.","https://aboutnv.com/7346/"],
+["편의점·피씨방·노래방·인생네컷","알리바이 장소와 소품으로 반복 등장.","https://www.youtube.com/shorts/1RDBlESdcog"],
+["택시 요금·기차표 캡처","요금체계·표 캡처 디테일이 단서가 됨. 택시 요금 세부 수치는 썸네일 근거라 [추정]으로만 취급.","https://www.youtube.com/watch?v=3fDnaU3h5eM"],
+["대학 단톡·에브리타임식 내부 검증","학벌 검증에 단톡 활용 [제목 근거].","https://creatorafterwork.com/channel/UCGrfaHcg6r4JWAZyo_cvKZQ/videos/"],
+["배달앱 주문내역·주소·요청사항","게임 소재로는 자연스럽지만 실화 출처 미확인. [출처 없음/일반 패턴 추정]",""],
+["지하철·교통카드 동선","[출처 없음/일반 패턴 추정]",""]
+]]
+];
+
+/* [의뢰, 자료, 숨은단서, 들통포인트, 반전, A연결, 길이, 주제] */
+var EPISODES=[
+["피씨방이라던 남친이 수상해요","피씨방 인증샷 1장, 카톡","모니터 반사에 침대와 커튼","집에서 찍은 옛 사진","반전 없음","A2 장소 불일치","1분","연애"],
+["친구집에서 술 마신대요","술자리 인증샷","유리에 비친 남자 다리","여자친구집이 아님","반전 없음","A4 유리 반사","1분","연애"],
+["지금 편의점 앞이래요","음료 인증샷","유통기한이 작년 날짜","미리 찍어둔 사진","반전 없음","A5 유통기한","30초","연애"],
+["밤 9시면 자는 남친","위치공유 캡처, 카톡 시간표","잔다는 시간에 가계정 답장","자지 않고 딴짓 중","반전 없음","A9 위치추적","2분","연애"],
+["부산 여행 인증샷이 이상해요","여행 사진 4장","마지막 사진만 제주 돌하르방","여행지가 바뀐 게 아니라 사진 출처가 다름","반전 : 사실은 서프라이즈 준비였음","A10 장소 급변","2분","연애"],
+["택시 타고 집 간대요","택시 안 사진","창밖 반사에 클럽 간판","집이 아니라 클럽 앞","반전 없음","A11 반사·간판","1분","연애"],
+["헬스장이라는데 전화가 이상해요","통화 녹음 메모, 헬스장 사진","배경에 클럽 음악과 환호","헬스장 음악이 아님","반전 없음","A13 배경 음악","1분","연애"],
+["출장지 날씨 사진이 맑대요","출장 인증샷, 일기예보 캡처","그날 그 지역은 폭우","인터넷 사진 도용","반전 없음","A14 AI·인터넷 사진","2분","직업"],
+["기차표 캡처를 받았어요","모바일 기차표 캡처","도착 시간이 출발보다 빠름","편집한 캡처","반전 없음","A15 기차표 디테일","1분","생활"],
+["직업이 강사라는데 수상해요","사무실 셀카","배경에 노래방 리모컨과 무전기","노래방 관련 직업 정황","반전 없음","A16 직업 소품","1분","직업"],
+["명문대 다닌대요","캠퍼스 사진, 카톡","재학생만 아는 건물 별칭을 모름","학벌 거짓말","반전 없음","A17 내부 지식","2분","학벌"],
+["폰 잃어버려서 연락 못 했대요","카톡, 사용내역 캡처","분실 기간에 게임 접속 기록","잠수 핑계","반전 없음","A19 사용내역","1분","생활"],
+["랜선 남친 얼굴을 처음 봤어요","셀카 1장","귀걸이가 한쪽만 두 개로 합성됨","AI 얼굴","반전 : 본인은 사진이 부끄러웠을 뿐","A20 AI 셀카","2분","연애"],
+["자려고 누웠대요","어두운 침대 인증샷","밝기를 올리니 카페 테이블","집이 아님","반전 없음","A21 밝기 올리기","30초","연애"],
+["약봉투를 봤는데 나이가 달라요","약봉투 사진, 프로필","생년 표기가 프로필과 다름","나이 속임","반전 없음","A28 약봉투","1분","나이"],
+["중고 명품 시계 진품이래요","판매 사진 3장","역검색하니 해외 쇼핑몰 사진","사진 도용 판매","반전 없음","A36 사진 도용","2분","중고거래"],
+["투자 수익 인증을 받았어요","수익 캡처, 단톡 캡처","숫자 글꼴 간격이 한 자리만 다름","편집한 수익 인증","반전 없음","A34 수익인증 조작","2분","투자 사기"],
+["리딩방 회원들이 다 벌었대요","단톡 캡처","수익 인증 계정들이 같은 시간에 가입","전원 바람잡이","반전 없음","A35 리딩방","3분","투자 사기"],
+["안 봤다는데 카톡 ‘1’이 사라졌어요","카톡 캡처 2장 시간표","‘1’ 사라진 시각이 답장 거부 시각과 겹침","읽고도 안 본 척","반전 : 알림 미리보기였을 가능성도 제시","A43 카톡 ‘1’","1분","생활"],
+["일출 사진이래요","바다 사진, 지도","태양이 서쪽 바다에 있음","일몰 사진","반전 : 사실은 전날 저녁 데이트 사진","A44 일출/일몰","1분","생활"]
+];
+
+var SOURCES=[
+["준우 채널 인기순 목록 (라이브 확인)","https://www.youtube.com/@%EC%A4%80%EC%9A%B01/videos"],
+["위치추적 영상 (라이브 확인)","https://www.youtube.com/watch?v=VEDcwVIDb5s"],
+["뉴시스 — 준우 집단지성 추리","https://www.newsis.com/view/?id=NISX20230908_0002443773&pc_view=1"],
+["나무위키 — 준우","https://namu.wiki/w/%EC%A4%80%EC%9A%B0"],
+["82쿡 — 밝기 올리기 인증샷","https://www.82cook.com/entiz/read.php?bn=15&num=3910016&page=154"],
+["댓글 요약 블로그 — 유통기한","https://sharing-economy.tistory.com/1565"],
+["vidIQ — 준우 채널","https://vidiq.com/youtube-stats/channel/@%EC%A4%80%EC%9A%B01/"],
+["제3자 분석 인덱스 — 준우 최근 영상","https://creatorafterwork.com/channel/UCGrfaHcg6r4JWAZyo_cvKZQ/videos/"],
+["블라인드 — 준우 연출 의혹 댓글","https://www.teamblind.com/kr/post/%EC%9C%A0%ED%8A%9C%EB%B2%80-%EC%A4%80%EC%9A%B0-%EC%95%84%EB%8A%94%EC%82%AC%EB%9E%8C-sOkOFGZy"],
+["파이낸셜뉴스 — 반사·라이브포토 사례","https://www.fnnews.com/ampNews/202107271152183741"],
+["네이트 뉴스 — 약봉투 나이","https://news.nate.com/view/20240110n28770"],
+["마이데일리 — 미국 본가 사진","https://www.mydaily.co.kr/page/view/2022062810004405617"],
+["인벤 — 대학생 사칭 논쟁","https://www.inven.co.kr/board/webzine/2097/2323045"],
+["중앙일보 — 투자 리딩방 사기","https://www.joongang.co.kr/article/25485425"],
+["법률 가이드 — 외도 증거","https://divorce.hyojaelaw.com/blog/affair-evidence-order-no-detective/"],
+["법률 가이드 — CCTV 보관","https://tll-divorce.co.kr/spouse-affair-evidence"],
+["가이드 — 카톡 읽음 표시","https://koreaharu.com/kakaotalk-read-receipts/"],
+["가이드 — 인스타 위치태그","https://aboutnv.com/7346/"]
+];
+
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function evTag(ev){
+  var cls="warn";
+  if(/확인/.test(ev)&&!/미확인/.test(ev)) cls="ok";
+  if(/미확인/.test(ev)) cls="unknown";
+  if(/가이드|요약|주장|근거/.test(ev)) cls="warn";
+  if(/라이브 확인|기사 확인|설명 확인/.test(ev)) cls="ok";
+  return '<span class="tag '+cls+'">'+esc(ev)+'</span>';
+}
+
+/* junwoo */
+document.getElementById("junwooRows").innerHTML=JUNWOO.map(function(r){
+  return '<div class="row'+(r[0]<=3?" top3":"")+'"><div class="rank">'+r[0]+'</div>'
+    +'<div class="title">'+esc(r[1])+'</div>'
+    +'<div class="views"><span class="v">'+esc(r[2])+'</span><div class="y">'+esc(r[3])+'</div></div>'
+    +'<div class="clue">'+esc(r[4])+'</div>'
+    +'<div class="tags">'+evTag(r[5])+'</div></div>';
+}).join("");
+
+/* similar */
+document.getElementById("similarGrid").innerHTML=SIMILAR.map(function(s){
+  return '<div class="card"><h3>'+esc(s[0])+'</h3><p><strong>'+esc(s[1])+'</strong></p><p>'+esc(s[2])+'</p>'
+    +'<div class="foot"><a class="src" href="'+s[3]+'" target="_blank" rel="noopener">출처 ↗</a></div></div>';
+}).join("");
+
+/* clues filter */
+var clueCats=["전체","사진 배경","반사·확대","시간·날짜","소리","계정·기록","신분·스펙","돈·사기","생활 기능"];
+var clueCat="전체";
+var cf=document.getElementById("clueFilters");
+cf.innerHTML=clueCats.map(function(c){
+  var n=c==="전체"?CLUES.length:CLUES.filter(function(x){return x[1]===c;}).length;
+  return '<button type="button" class="chip" data-cat="'+c+'" aria-pressed="'+(c==="전체")+'">'+c+' '+n+'</button>';
+}).join("");
+cf.addEventListener("click",function(e){
+  var b=e.target.closest(".chip"); if(!b) return;
+  clueCat=b.getAttribute("data-cat");
+  cf.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+  renderClues();
+});
+document.getElementById("clueSearch").addEventListener("input",renderClues);
+function renderClues(){
+  var q=document.getElementById("clueSearch").value.trim();
+  var list=CLUES.filter(function(x){
+    if(clueCat!=="전체"&&x[1]!==clueCat) return false;
+    if(q && (x[2]+x[3]+x[4]+x[1]).indexOf(q)===-1) return false;
+    return true;
+  });
+  document.getElementById("clueCount").textContent=list.length+"개 표시 중 / 전체 "+CLUES.length+"개";
+  document.getElementById("clueEmpty").style.display=list.length?"none":"block";
+  document.getElementById("clueGrid").innerHTML=list.map(function(x){
+    return '<div class="card"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag plain">#'+x[0]+' · '+esc(x[1])+'</span>'+evTag(x[7])+'</div>'
+      +'<h3>'+esc(x[2])+'</h3><p><strong>예시 :</strong> '+esc(x[3])+'</p><p><strong>들통 원리 :</strong> '+esc(x[4])+'</p>'
+      +'<div class="foot"><a class="src" href="'+x[5]+'" target="_blank" rel="noopener">출처 링크 ↗</a><span class="srctype">'+esc(x[6])+'</span></div></div>';
+  }).join("");
+}
+renderClues();
+
+/* top10 */
+document.getElementById("top10Rows").innerHTML=TOP10.map(function(r){
+  var pct=Math.round(r[2]/770*100);
+  return '<div class="bar-row'+(r[0]<=3?" top3":"")+'"><div class="rank">'+r[0]+'</div>'
+    +'<div class="head"><span class="name">'+esc(r[1])+'</span><span class="num">'+esc(r[3])+'</span></div>'
+    +'<div class="bar" role="img" aria-label="조회수 '+esc(r[3])+'"><i style="width:'+pct+'%"></i></div>'
+    +'<div class="why">왜 소름 돋았나 : '+esc(r[4])+'</div></div>';
+}).join("");
+
+/* insider */
+document.getElementById("insiderCols").innerHTML=INSIDER.map(function(col){
+  return '<div class="col"><h3>'+esc(col[0])+'</h3><ul>'+col[1].map(function(it){
+    return '<li><strong>'+esc(it[0])+'</strong> — '+esc(it[1])
+      +(it[2]?' <a href="'+it[2]+'" target="_blank" rel="noopener">출처 ↗</a>':' <span class="tag plain">출처 없음</span>')+'</li>';
+  }).join("")+'</ul></div>';
+}).join("");
+
+/* episodes */
+var epTopics=["전체","연애","학벌","나이","직업","중고거래","투자 사기","생활","반전 있음"];
+var epTopic="전체", allRevealed=false;
+var ef=document.getElementById("epFilters");
+ef.innerHTML=epTopics.map(function(c){
+  var n=c==="전체"?EPISODES.length:(c==="반전 있음"?EPISODES.filter(function(x){return x[4]!=="반전 없음";}).length:EPISODES.filter(function(x){return x[7]===c;}).length);
+  return '<button type="button" class="chip" data-topic="'+c+'" aria-pressed="'+(c==="전체")+'">'+c+' '+n+'</button>';
+}).join("");
+ef.addEventListener("click",function(e){
+  var b=e.target.closest(".chip"); if(!b) return;
+  epTopic=b.getAttribute("data-topic");
+  ef.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+  renderEpisodes();
+});
+function renderEpisodes(){
+  var list=EPISODES.map(function(x,i){return {x:x,i:i};}).filter(function(o){
+    if(epTopic==="전체") return true;
+    if(epTopic==="반전 있음") return o.x[4]!=="반전 없음";
+    return o.x[7]===epTopic;
+  });
+  document.getElementById("epCount").textContent=list.length+"개 에피소드 · 단서는 카드마다 열어 볼 수 있어요";
+  document.getElementById("epEmpty").style.display=list.length?"none":"block";
+  document.getElementById("epGrid").innerHTML=list.map(function(o){
+    var x=o.x;
+    return '<div class="card ep'+(allRevealed?" revealed":"")+'" data-idx="'+o.i+'">'
+      +'<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag accent">EP '+(o.i+1)+'</span><span class="tag plain">'+esc(x[7])+' · '+esc(x[6])+'</span><span class="tag plain">'+esc(x[5])+'</span></div>'
+      +'<div class="req">“'+esc(x[0])+'”</div>'
+      +'<div class="field"><b>받은 자료</b>'+esc(x[1])+'</div>'
+      +'<div class="clue-box"><b>숨은 단서 1개</b>'+esc(x[2])+'<br /><b style="margin-top:8px">들통 포인트</b>'+esc(x[3])+'<br /><b style="margin-top:8px">반전</b>'+esc(x[4])+'</div>'
+      +'<div class="btns"><button type="button" class="btn primary reveal">'+(allRevealed?"단서 접기":"단서 열기")+'</button>'
+      +'<button type="button" class="btn copy">아이디어 복사</button></div></div>';
+  }).join("");
+}
+renderEpisodes();
+document.getElementById("epGrid").addEventListener("click",function(e){
+  var card=e.target.closest(".ep"); if(!card) return;
+  var idx=+card.getAttribute("data-idx"), x=EPISODES[idx];
+  if(e.target.closest(".reveal")){
+    card.classList.toggle("revealed");
+    e.target.textContent=card.classList.contains("revealed")?"단서 접기":"단서 열기";
+  }
+  if(e.target.closest(".copy")){
+    var btn=e.target;
+    var text="[의뢰] "+x[0]+"\n[받은 자료] "+x[1]+"\n[숨은 단서] "+x[2]+"\n[들통 포인트] "+x[3]+"\n[반전] "+x[4]+"\n[연결] "+x[5]+" · "+x[6];
+    function done(ok){ btn.textContent=ok?"복사됐어요":"복사 실패"; setTimeout(function(){btn.textContent="아이디어 복사";},1600); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(false);});
+    }else{ done(false); }
+  }
+});
+document.getElementById("toggleAllClues").addEventListener("click",function(){
+  allRevealed=!allRevealed;
+  this.textContent=allRevealed?"단서 전부 접기":"단서 전부 열기";
+  renderEpisodes();
+});
+
+/* sources */
+document.getElementById("srcList").innerHTML=SOURCES.map(function(s){
+  return '<li>'+esc(s[0])+' — <a href="'+s[1]+'" target="_blank" rel="noopener">'+esc(s[1])+'</a></li>';
+}).join("");
+</script>
+</body>
+</html>
