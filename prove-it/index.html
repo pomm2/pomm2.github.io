@@ -126,7 +126,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
 .capdoc .can{width:34px;height:58px;border-radius:7px}
 #modal{position:absolute;inset:0;background:rgba(0,0,0,.86);z-index:40;display:none;flex-direction:column;justify-content:center;padding:20px;gap:10px}
 #modal.on{display:flex}
-#modal .sheet{background:#fff;border-radius:16px;padding:16px;max-height:62vh;overflow:auto}
+#modal .sheet{background:#fff;color:var(--ink);border-radius:16px;padding:16px;max-height:62vh;overflow:auto}
+.res.post{text-align:left;background:#fff;color:var(--ink);font:inherit;width:100%}
+.res .pv{font-size:14px;color:#55534E}
+.cms{margin-top:14px;border-top:1px solid #E2E2DE;padding-top:10px;font-size:14px;color:#55534E;display:flex;flex-direction:column;gap:6px}
 #modal small{color:var(--soft);font-size:12px}
 
 /* talk (추궁) */
@@ -251,7 +254,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
   <button data-go="search">찾기</button>
   <button data-go="verdict">추궁</button>
 </nav>
-<div id="modal" role="dialog" aria-label="캡처 크게 보기"><small id="mSrc"></small><div class="sheet" id="mBody"></div><button class="btn" id="mSave">증거로 모으기</button><button class="btn ghost" id="mClose">닫기</button></div>
+<div id="modal" role="dialog" aria-label="게시글"><small id="mSrc"></small><div class="sheet" id="mBody"></div><button class="btn" id="mSave">증거로 모으기</button><button class="btn ghost" id="mClose">닫기</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
@@ -314,26 +317,27 @@ const EPS = [
      fact:'편성표: 〈주말엔 떠나볼까〉 금 19:00–20:00 생방송. 재방송(일 10:00)엔 LIVE 표시 없음'},
     {id:'rerun', keys:['주말엔떠나볼까','주말엔','떠나볼까','한빛tv','한빛','재방송','다시보기'],
      src:'한빛TV 다시보기', title:'주말엔 떠나볼까 — 다시보기',
-     body:'놓치셨나요? 매주 일요일 오전 10시 재방송, 다시보기도 가능!',
+     body:'놓치셨나요? 〈주말엔 떠나볼까〉는 매주 일요일 오전 10시에 재방송합니다. 홈페이지 다시보기로도 언제든 볼 수 있어요!', cm:['일요일 아침에 재방송 보는 게 루틴 ㅎㅎ','이번 주 강릉 편 풍경 미쳤어요'],
      fact:'다시보기 안내: 매주 일요일 10:00 재방송'},
     {id:'official', keys:['주말엔떠나볼까','주말엔','떠나볼까','강릉','강릉바다열차'],
-     src:'주말엔 떠나볼까 공식 페이지', title:'이번 주: 강릉 바다 열차 여행', body:'금요일 저녁, 생방송으로 떠나는 1시간 여행'}
+     src:'주말엔 떠나볼까 공식 페이지', title:'이번 주: 강릉 바다 열차 여행', body:'이번 주는 강릉 바다 열차를 타고 정동진까지 갑니다. 창밖으로 펼쳐지는 겨울 바다와 역 앞 시장 먹거리까지! 시청자 사연도 계속 받고 있어요.', cm:['정동진 가 보고 싶다','사연 보냈어요~']}
   ],
   talkTime:'00:23',
+  /* 추궁: 방금 한 변명을 깨는 증거만 통한다. next 값 = [다음 단계, 그 상황의 탐정 대사] */
   talk:{
-    start:{next:{clock:'clock', tv:'tv'}},
-    clock:{line:'아 그 시계 고장 났어 ㅋㅋ 배터리 없나 봐', next:{tv:'tv'}},
-    tv:{line:'TV? 그냥 틀어 둔 거야. 재방송이겠지', next:{sched:'C'}},
+    start:{next:{clock:['clock','선반 위 시계가 7시 28분인데?'], tv:['tv','TV에 〈주말엔 떠나볼까〉가 LIVE로 나오던데?']}},
+    clock:{line:'아 그 시계 고장 났어 ㅋㅋ 배터리 없나 봐', next:{tv:['tv','시계가 고장이면, TV는? 〈주말엔 떠나볼까〉 LIVE 떠 있던데']}},
+    tv:{line:'TV? 그냥 틀어 둔 거야. 재방송이겠지', next:{sched:['C','재방송엔 LIVE 안 뜬대. 그 방송 금요일 7시 생방송이야']}},
     C:{line:'……'}
   },
   present:{clock:'선반 위 시계가 19:28인데?', tv:'TV에 〈주말엔 떠나볼까〉가 LIVE로 나오던데?', sched:'그 프로 금요일 7시 생방송이래. 재방송엔 LIVE 표시도 없고.', rerun:'그 프로 일요일 10시에 재방송 한대'},
-  counter:{rerun:'봐 재방송 있다잖아 ㅋㅋ'},
-  deflect:['그게 왜?','그래서 뭐 ㅋㅋ','아 몰라 그게 뭔데'],
-  talkHints:{start:'사진 속에서 시간이 드러나는 걸 들이밀어 보세요.', clock:'시계는 고장 났다네요. 시간을 알려 주는 다른 물건은 없나요?', tv:'재방송이라고 우기네요. 그게 본방송이라는 기록을 찾아서 들이미세요.'},
+  counter:{rerun:{at:'tv', line:'봐 재방송 있다잖아 ㅋㅋ'}},
+  deflect:['그게 지금 무슨 상관인데?','그래서 뭐 ㅋㅋ','아 몰라 그게 뭔데'],
+  talkHints:{start:'사진 속에서 시간이 드러나는 걸 들이밀어 보세요.', clock:'시계는 고장 났다네요. 시간을 알려 주는 다른 물건은 없나요?', tv:'재방송이라고 우기네요. 그게 본방송이라는 기록을 들이미세요.'},
   hints:{
     photo:['시간을 알려 주는 물건을 찾아보세요.','선반 위와 TV 화면을 확대해 보세요.','TV를 2배 이상 확대한 뒤 길게 눌러 기록하세요.'],
-    search:['사진 속 TV 프로그램을 \'찾기\'에서 검색하세요.','검색 결과 중에 캡처는 크게 봐야 내용이 보여요.','편성표 캡처를 크게 보고 증거로 모으세요.'],
-    verdict:['\'추궁\'에서 증거를 하나씩 들이미세요.','변명이 나오면 그 변명을 깨는 증거를 내세요.','TV를 내밀고, 재방송 핑계엔 편성표를 내미세요.']
+    search:['사진 속 TV 프로그램을 \'찾기\'에서 검색하세요.','검색 결과를 눌러 글을 열어야 증거로 모을 수 있어요.','편성표 캡처를 열어 보고 증거로 모으세요.'],
+    verdict:['방금 한 변명을 깨는 증거를 내세요. 상관없는 증거는 통하지 않아요.','TV 화면으로 시간을 짚고, 재방송 핑계를 깨세요.','TV → 편성표 순서로 내미세요.']
   },
   say:{
     right:'이 사진은 저녁 7~8시에 찍은 거예요. 23시 44분에 집에서 찍은 사진이 아니에요.',
@@ -407,36 +411,35 @@ const EPS = [
      cap:'<div class="capdoc"><b>@flipsoda_official</b><div style="display:flex;gap:14px;align-items:center;margin:12px 0"><div class="can" style="background:#2F6BD8"></div><span style="font-size:22px">→</span><div class="can" style="background:#F4F4F4;border:1px solid #ccc"></div></div>파란 캔은 <b>2026년 5월</b>을 끝으로 생산을 마쳤습니다. 6월부터는 새 <b>흰색 캔</b>으로 만나요!<br><span style="font-size:12px;color:#6A6B66">2026.05.28 게시</span></div>',
      fact:'플립 소다 공지: 파란 캔은 2026년 5월 생산 종료, 6월부터 흰색 캔'},
     {id:'fan', keys:['플립소다','플립','flip','소다'],
-     src:'플립 소다 팬카페', title:'파란 캔 아직 파는 데 있나요?ㅠ', body:'흰 캔은 맛이 달라요… 동네에 파란 캔 남은 곳 아시는 분',
+     src:'플립 소다 팬카페', title:'파란 캔 아직 파는 데 있나요?ㅠ', body:'흰 캔은 맛이 좀 달라요… 혹시 동네에 파란 캔 남은 곳 아시는 분 계세요? 사진 찍어 두신 분이라도ㅠ', cm:['저희 동네도 다 흰 캔으로 바뀜','파란 캔이 확실히 더 맛있었는데'],
      fact:'팬카페 글: \'파란 캔 아직 파는 데 있나요?\''},
     {id:'expgen', keys:['유통기한'],
-     src:'생활 정보', title:'유통기한 지난 음료, 매장에 남아 있을까?', body:'편의점은 유통기한이 지난 제품을 <mark>바로 진열대에서 뺀다</mark>. 계산대에서도 결제가 막힌다.',
+     src:'생활 정보', title:'유통기한 지난 음료, 매장에 남아 있을까?', body:'유통기한과 소비기한, 헷갈리시죠? 우유·음료는 날짜가 가까워지면 할인 스티커가 붙기도 합니다. 그리고 편의점은 유통기한이 지난 제품을 바로 진열대에서 뺍니다. 바코드를 찍어도 계산대에서 결제가 막혀서, 손님이 살 수도 없어요.', cm:['할인 스티커 붙은 거 노려요 ㅋㅋ'],
      fact:'생활 정보: 편의점은 유통기한 지난 제품을 바로 빼고, 결제도 막힌다'},
     {id:'promo', keys:['수박에이드','수박','여름한정','에이드'],
-     src:'데일리마트 행사 안내', title:'여름 한정 수박 에이드 1+1', body:'매년 7~8월에만 진행하는 여름 행사입니다.',
+     src:'데일리마트 행사 안내', title:'여름 한정 수박 에이드 1+1', body:'시원한 수박 에이드를 하나 사면 하나 더! 매년 7~8월에만 진행하는 여름 행사입니다. 행사 기간이 끝나면 매장 포스터도 바뀌어요.',
      fact:'데일리마트 행사: 여름 한정 수박 에이드 1+1은 매년 7~8월에만'},
     {id:'store', keys:['데일리마트','데일리마트24','dailymart'],
-     src:'데일리마트', title:'이번 주 행사', body:'겨울 호빵 2+1 · 핫팩 1+1 (12월)',
+     src:'데일리마트', title:'이번 주 행사', body:'이번 주 데일리마트는 겨울 준비! 12월 한정 호빵 2+1, 핫팩 1+1. 따뜻한 음료 코너도 새로 열었어요.',
      fact:'데일리마트 12월 행사: 호빵 2+1 · 핫팩 1+1'}
   ],
   talkTime:'22:18',
   talk:{
-    start:{next:{arm:'arm', poster:'poster', exp:'old', can:'blue'}},
-    arm:{line:'편의점 안이 더워서 잠깐 겉옷 벗었어', next:{exp:'old', can:'blue'}},
-    poster:{line:'포스터 안 뗀 거겠지 ㅋㅋ 그게 왜', next:{exp:'old', can:'blue'}},
-    old:{line:'유통기한? 안 보고 집었어. 오래된 거 팔 수도 있지', next:{expgen:'C', renew:'C'}},
-    blue:{line:'파란 캔이 뭐 어때서', next:{renew:'stock'}},
-    stock:{line:'아직 안 팔린 재고겠지', next:{exp:'C', expgen:'C'}},
+    start:{next:{exp:['old','그 캔 유통기한 3월 14일이던데?'], can:['sell','그 파란 캔, 요즘 안 보이던데?']}},
+    old:{line:'유통기한? 안 보고 집었어. 오래된 거 팔 수도 있지', next:{expgen:['C','편의점은 기한 지나면 바로 빼고, 결제도 막힌대']}},
+    sell:{line:'파니까 샀지', next:{renew:['stock','그거 5월에 단종됐대. 지금은 흰 캔이야'], exp:['old','파는 거라기엔 유통기한이 3월 14일이던데?']}},
+    stock:{line:'아직 안 팔린 재고겠지', next:{exp:['C','재고라기엔 유통기한이 3월 14일이던데? 9달이나 지났어']}},
     C:{line:'…아니 그게'}
   },
+  side:{arm:'편의점 안이 더워서 잠깐 겉옷 벗었어', poster:'포스터 안 뗀 거겠지 ㅋㅋ 그게 왜'},
   present:{arm:'오늘 영하 5도인데 반팔이야?', poster:'유리문에 여름 한정 포스터 붙어 있던데?', exp:'캔에 유통기한 2026.03.14라고 써 있던데?', can:'그 파란 캔 말이야.', renew:'파란 캔은 5월에 생산 끝났대. 지금은 흰 캔이야.', expgen:'유통기한 지난 건 편의점에서 바로 빼고 결제도 안 된대.', promo:'수박 에이드 행사는 7~8월에만 한대.', fan:'팬카페에 파란 캔 아직 파는 데 있냐는 글 있던데', store:'데일리마트 지금 호빵 행사 하던데'},
-  counter:{fan:'거봐 아직 파는 데 있다잖아 ㅋㅋ'},
-  deflect:['그게 왜?','그래서 뭐 ㅋㅋ','추운데 뭔 소리야'],
-  talkHints:{start:'사진 속에서 계절이나 날짜가 어긋나는 걸 들이미세요.', arm:'옷 핑계를 대네요. 손에 든 캔을 파고들어 보세요.', poster:'포스터는 안 뗀 거래요. 손에 든 캔을 파고들어 보세요.', old:'오래된 걸 팔 수도 있다네요. 유통기한 지난 제품이 정말 매장에 남는지 찾아서 들이미세요.', blue:'파란 캔이 왜 이상한지 \'찾기\'에서 확인해서 들이미세요.', stock:'재고라고 우기네요. 그 캔에 적힌 날짜를 들이미세요.'},
+  counter:{fan:{at:'stock', line:'거봐 아직 파는 데 있다잖아 ㅋㅋ'}},
+  deflect:['그게 지금 무슨 상관인데?','그래서 뭐 ㅋㅋ','추운데 뭔 소리야'],
+  talkHints:{start:'손에 든 캔을 파고들어 보세요. 옷이나 포스터로는 둘러대기 쉬워요.', old:'오래된 걸 팔 수도 있다네요. 기한 지난 제품이 정말 매장에 남는지 찾은 기록을 들이미세요.', sell:'판다고 우기네요. 그 캔이 아직 나오는 제품인지 찾은 기록을 들이미세요.', stock:'재고라고 우기네요. 그 캔에 적힌 날짜를 들이미세요.'},
   hints:{
     photo:['손에 든 캔과 옷차림을 보세요.','캔 윗부분에 아주 작은 글씨가 있어요.','캔 윗부분을 3배 이상 확대해 길게 누르세요.'],
-    search:['캔 음료 이름이나 날짜로 검색해 보세요.','검색 결과 중에 캡처는 크게 봐야 내용이 보여요.','플립 소다 공식 SNS 캡처를 크게 보고 증거로 모으세요.'],
-    verdict:['\'추궁\'에서 증거를 하나씩 들이미세요.','변명이 나오면 그 변명을 깨는 증거를 내세요.','유통기한을 내밀고, \'오래된 거 팔 수도\' 핑계엔 생활 정보나 단종 공지를 내미세요.']
+    search:['캔 음료 이름이나 날짜로 검색해 보세요.','검색 결과를 눌러 글을 열어야 증거로 모을 수 있어요.','플립 소다 공식 SNS 캡처를 열어 보고 증거로 모으세요.'],
+    verdict:['방금 한 변명을 깨는 증거를 내세요. 상관없는 증거는 통하지 않아요.','유통기한이나 파란 캔으로 시작해 보세요.','유통기한 → 생활 정보, 또는 파란 캔 → 단종 공지 → 유통기한.']
   },
   say:{
     right:'이 사진은 올해 봄 이전에 찍은 옛날 사진이에요. 지금 편의점 앞이라는 증거가 아니에요.',
@@ -629,11 +632,19 @@ function renderSearch(){
   const kws=[...new Set(es().facts.flatMap(id=>EP.obs.find(o=>o.id===id)?.kw||[]))];
   $('chips').innerHTML = kws.length ? kws.map(k=>`<button data-k="${k}">🔍 ${k}</button>`).join('') : '<span style="font-size:13px;color:#6A6B66">아직 없음. 사진에서 글자가 보이는 단서를 찾아 오세요.</span>';
 }
+const plain = h => h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
 function resHtml(d){
-  const saved=has(d.id);
-  const act = d.cap ? `<button class="cap" data-cap="${d.id}" aria-label="캡처 크게 보기"><div class="mini">${d.cap}</div><span class="tapz">${saved?'✓ 모음':'크게 보기'}</span></button>`
-    : d.fact ? `<button data-save="${d.id}" ${saved?'disabled':''}>${saved?'✓ 모음':'증거로 모으기'}</button>` : '';
-  return `<div class="res"><small>${d.src}</small><b>${d.title}</b>${d.body?`<div style="font-size:14px">${d.body}</div>`:''}${act}</div>`;
+  const prev = d.cap ? '캡처 이미지' : plain(d.body||'').slice(0,26)+'…';
+  return `<button class="res post" data-open="${d.id}"><small>${d.src}${has(d.id)?' · <b style="color:var(--lime-d,#5E7A00)">✓ 모음</b>':''}</small><b>${d.title}</b><span class="pv">${prev}</span></button>`;
+}
+function openPost(d){
+  $('mSrc').textContent=d.src;
+  $('mBody').innerHTML=`<b style="font-size:17px">${d.title}</b>`+(d.cap?`<div style="margin-top:10px">${d.cap}</div>`:'')+(d.body?`<p style="font-size:15px;line-height:1.6;margin:10px 0 0">${d.body}</p>`:'')+
+    (d.cm?`<div class="cms">${d.cm.map(c=>`<div>💬 ${c}</div>`).join('')}</div>`:'');
+  $('modal').dataset.id=d.id;
+  $('mSave').style.display=d.fact?'':'none';
+  $('mSave').disabled=has(d.id); $('mSave').textContent=has(d.id)?'✓ 이미 모음':'증거로 모으기';
+  $('modal').classList.add('on');
 }
 let lastQ='';
 function search(q){
@@ -649,9 +660,8 @@ function collect(id){
 }
 $('chips').onclick=e=>{ const b=e.target.closest('[data-k]'); if(b) search(b.dataset.k); };
 $('results').onclick=e=>{
-  const c=e.target.closest('[data-cap]');
-  if(c){ const d=EP.docs.find(x=>x.id===c.dataset.cap); $('mSrc').textContent=d.src; $('mBody').innerHTML=d.cap; $('modal').dataset.id=d.id; $('mSave').disabled=has(d.id); $('mSave').textContent=has(d.id)?'✓ 이미 모음':'증거로 모으기'; $('modal').classList.add('on'); return; }
-  const b=e.target.closest('[data-save]'); if(b) collect(b.dataset.save);
+  const c=e.target.closest('[data-open]');
+  if(c) openPost(EP.docs.find(x=>x.id===c.dataset.open));
 };
 $('mSave').onclick=()=>{ collect($('modal').dataset.id); $('modal').classList.remove('on'); };
 $('mClose').onclick=()=>$('modal').classList.remove('on');
@@ -687,17 +697,22 @@ $('tpanel').onclick=ev=>{
   const s=ev.target.closest('[data-say]');
   if(s){ const e=es(); e.result=s.dataset.say; e.t1=Date.now(); save(); go('end'); return; }
   const b=ev.target.closest('[data-e]'); if(!b||busy) return;
-  const e=es(), id=b.dataset.e, nxt=EP.talk[e.node].next[id];
+  const e=es(), id=b.dataset.e, step=EP.talk[e.node].next[id], trap=EP.counter?.[id];
   busy=true; if(!e.used.includes(id)) e.used.push(id);
-  pushT({ev:1, src:SRC[srcOf(id)], t:EP.talkTime, txt:EP.present[id]||factText(id)});
+  pushT({ev:1, src:SRC[srcOf(id)], t:EP.talkTime, txt:step?step[1]:(EP.present[id]||factText(id))});
   renderPanel();
-  if(nxt){
-    e.node=nxt; save();
+  if(step){                                   // 방금 변명을 깸 → 다음 변명 또는 무너짐
+    const nxt=step[0]; e.node=nxt; save();
     himSay(EP.talk[nxt].line, ()=>{ if(nxt==='C') pushT({sys:`${eun(EP.target)} 말이 막혔다`}); busy=false; renderPanel(); });
     return;
   }
+  if(!(trap && trap.at===e.node)){            // 상관없는 증거 → 안 통함, 벌점 없음
+    e.shrug=(e.shrug||0)+1; save();
+    himSay(EP.side?.[id] || EP.deflect[(e.shrug-1)%EP.deflect.length], ()=>{ busy=false; renderPanel(); });
+    return;
+  }
   e.strikes++; e.miss++; save();
-  himSay(EP.counter?.[id] || EP.deflect[(e.strikes-1)%EP.deflect.length], ()=>{
+  himSay(trap.line, ()=>{
     if(e.strikes<3){ busy=false; renderPanel(); return; }
     pushT({sys:`${eun(EP.target)} 대화를 끊었다. 증거를 더 모아서 다시 오자.`});
     setTimeout(()=>{ e.node='start'; e.strikes=0; e.log=[]; e.used=[]; save(); busy=false; if(S.scr==='verdict') renderVerdict(); }, 2600);
