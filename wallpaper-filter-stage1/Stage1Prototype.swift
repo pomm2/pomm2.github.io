@@ -163,8 +163,9 @@ final class OverlayView: NSView {
         dropletCell.spin = 0.0
         dropletCell.spinRange = 0.4
         dropletCell.alphaSpeed = -0.055
-        dropletCell.magnificationFilter = .trilinear
-        dropletCell.minificationFilter = .trilinear
+        // CAEmitterCell의 필터 속성은 CALayerContentsFilter가 아니라 String이라 rawValue로 넣는다.
+        dropletCell.magnificationFilter = CALayerContentsFilter.trilinear.rawValue
+        dropletCell.minificationFilter = CALayerContentsFilter.trilinear.rawValue
 
         // ── 빛 입자: 화면 위를 아주 천천히 떠도는 작은 빛알 ──
         if let moteImage = OverlayView.makeMoteImage(diameter: 32) {
@@ -183,8 +184,8 @@ final class OverlayView: NSView {
         moteCell.scaleRange = 0.16
         moteCell.scaleSpeed = -0.012
         moteCell.alphaSpeed = -0.05
-        moteCell.magnificationFilter = .trilinear
-        moteCell.minificationFilter = .trilinear
+        moteCell.magnificationFilter = CALayerContentsFilter.trilinear.rawValue
+        moteCell.minificationFilter = CALayerContentsFilter.trilinear.rawValue
 
         emitterLayer.emitterCells = [dropletCell, moteCell]
         emitterLayer.beginTime = CACurrentMediaTime()
@@ -652,11 +653,15 @@ final class Stage1AppDelegate: NSObject, NSApplicationDelegate {
 
 // MARK: - 진입점 (단일 파일 top-level 코드)
 
-let application = NSApplication.shared
-let appDelegate = Stage1AppDelegate()
-application.delegate = appDelegate
-_ = application.setActivationPolicy(.accessory)
+// 단일 파일 top-level 코드는 synchronous nonisolated 컨텍스트로 취급되므로,
+// 메인 스레드에서 실행된다는 점을 이용해 MainActor 격리 안에서 앱을 띄운다.
+MainActor.assumeIsolated {
+    let application = NSApplication.shared
+    let appDelegate = Stage1AppDelegate()
+    application.delegate = appDelegate
+    _ = application.setActivationPolicy(.accessory)
 
-withExtendedLifetime(appDelegate) {
-    application.run()
+    withExtendedLifetime(appDelegate) {
+        application.run()
+    }
 }
