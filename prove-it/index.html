@@ -105,6 +105,23 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
 .card{background:var(--panel);border:1px solid #2C2F32;border-radius:12px;padding:10px 12px;font-size:14px;color:#F4F6EF}
 .card small{display:block;font-size:11px;color:var(--soft)}
 
+
+/* 의뢰 03 : 그램(가상 SNS) · 스토리 겹쳐 보기 */
+.sns .sh,.sto .sth{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:14px}
+.sns .sh span,.sto .sth span{margin-left:auto;font-size:12px;color:#6A6B66}
+.av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#FF8A5B,#C13584);display:inline-block}
+.sns .sp{border-radius:12px;overflow:hidden;width:70%;margin:0 auto;background:#000}
+.sns .sp svg{display:block;width:100%;height:auto}
+.sns .sl{font-size:14px;margin:8px 0 4px}
+.sns .lkline{font-size:14px;color:#222}
+.sns .sh2{font-size:12px;color:#6A6B66;margin-top:6px}
+.lk{border:0;background:#EEF4D2;border-radius:8px;padding:6px 10px;min-height:36px;font-weight:700;color:#334400;font-size:14px}
+.stw{position:relative;width:62%;aspect-ratio:832/1248;margin:0 auto;border-radius:14px;overflow:hidden;background:#000;touch-action:none}
+.stw svg{display:block;width:100%;height:100%}
+.lyBase{position:absolute;inset:0;display:none}
+.lyTop{position:absolute;inset:0;touch-action:none}
+#ovMsg{font-size:13px;color:#55534E;margin-top:10px;line-height:1.5;text-align:center}
+
 /* search */
 #search{background:#fff}
 #chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px}
@@ -264,6 +281,31 @@ const $ = i => document.getElementById(i);
 const W = 400, H = 520;
 const GRAIN = `<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .22 0"/></filter><radialGradient id="vig" cx="50%" cy="45%" r="70%"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".55"/></radialGradient>`;
 const FINISH = `<rect width="400" height="520" filter="url(#grain)"/><rect width="400" height="520" fill="url(#vig)"/>`;
+
+/* ---------- 의뢰 03 그림(픽토그램). 같은 방을 두 장면으로: 도윤 사진 / 유나 스토리 ---------- */
+function art03(story, id){
+  const g=id, neon = story
+    ? `<path d="M540 290 q30 -50 60 0 t60 0 t60 0 t60 0" fill="none" stroke="#FF3FA4" stroke-width="22" stroke-linecap="round" opacity=".45" filter="url(#${g}glow)"/><path d="M540 290 q30 -50 60 0 t60 0 t60 0 t60 0" fill="none" stroke="#FFD2EC" stroke-width="9" stroke-linecap="round"/>`
+    : `<path d="M540 290 q30 -50 60 0 t60 0 t60 0 t60 0" fill="none" stroke="#C9B3BC" stroke-width="8" stroke-linecap="round" opacity=".7"/>`;
+  const table = story
+    ? `<rect x="300" y="902" width="170" height="28" rx="4" fill="#E7C48C"/><path d="M300 916 H470" stroke="#C99F5E" stroke-width="3"/><rect x="200" y="884" width="34" height="46" rx="6" fill="#E4572E"/><ellipse cx="217" cy="885" rx="17" ry="5" fill="#C9C9CF"/>`
+    : `<rect x="190" y="880" width="34" height="50" rx="6" fill="#E4572E"/><ellipse cx="207" cy="881" rx="17" ry="5" fill="#C9C9CF"/><rect x="250" y="886" width="34" height="44" rx="6" fill="#3B7DDD"/><ellipse cx="267" cy="887" rx="17" ry="5" fill="#C9C9CF"/>`;
+  const screen = story ? '#14161B' : `url(#${g}tv)`;
+  const pause = story ? '' : '<rect x="275" y="560" width="14" height="60" rx="3" fill="#fff" opacity=".92"/><rect x="301" y="560" width="14" height="60" rx="3" fill="#fff" opacity=".92"/><rect x="130" y="660" width="180" height="8" rx="4" fill="#fff" opacity=".55"/><rect x="130" y="680" width="320" height="5" rx="2.5" fill="#fff" opacity=".25"/><rect x="130" y="680" width="150" height="5" rx="2.5" fill="#E8453C"/>';
+  return `<defs><linearGradient id="${g}tv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3C7CB0"/><stop offset="1" stop-color="#0E2540"/></linearGradient><radialGradient id="${g}gl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#6AA8FF" stop-opacity="${story?0:.28}"/><stop offset="1" stop-color="#6AA8FF" stop-opacity="0"/></radialGradient><filter id="${g}glow"><feGaussianBlur stdDeviation="9"/></filter></defs>
+<rect width="832" height="1248" fill="#D8CCBE"/><rect y="860" width="832" height="388" fill="#9B8672"/><rect y="856" width="832" height="8" fill="#B8A894"/>
+<circle cx="290" cy="595" r="380" fill="url(#${g}gl)"/>
+${neon}
+<rect x="270" y="720" width="40" height="42" fill="#2A2B30"/><rect x="70" y="760" width="450" height="30" rx="5" fill="#6B5443"/><rect x="90" y="790" width="14" height="90" fill="#5A4636"/><rect x="486" y="790" width="14" height="90" fill="#5A4636"/>
+<rect x="90" y="470" width="400" height="250" rx="10" fill="#15161A"/><rect x="100" y="480" width="380" height="230" rx="4" fill="${screen}"/>${pause}
+<rect x="570" y="640" width="180" height="190" rx="12" fill="#5B4636"/><path d="M600 660V820M660 660V820M720 660V820" stroke="#4A382B" stroke-width="8"/><rect x="550" y="830" width="220" height="36" rx="8" fill="#6B5443"/><rect x="560" y="866" width="16" height="100" fill="#4A382B"/><rect x="744" y="866" width="16" height="100" fill="#4A382B"/>
+<path d="M637 692 q0 -55 28 -55 t28 55" fill="none" stroke="#B6F23A" stroke-width="9" stroke-linecap="round"/><rect x="610" y="690" width="110" height="150" rx="14" fill="#B6F23A"/><rect x="610" y="742" width="110" height="10" fill="#fff" opacity=".85"/><rect x="610" y="764" width="110" height="10" fill="#fff" opacity=".85"/>
+<rect x="130" y="930" width="400" height="26" rx="7" fill="#7B5E47"/><rect x="150" y="956" width="14" height="60" fill="#6A4F3B"/><rect x="496" y="956" width="14" height="60" fill="#6A4F3B"/>
+${table}
+<path d="M-20 1080 Q0 1030 80 1030 H752 Q832 1030 852 1080 V1260 H-20Z" fill="#AEB9CC"/><ellipse cx="640" cy="1075" rx="150" ry="42" fill="#E6EAF2"/>`;
+}
+const SVG03 = id => `<svg viewBox="0 0 832 1248" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="어두운 방 사진">${art03(false,id)}</svg>`;
+const SVG03S = id => `<svg viewBox="0 0 832 1248" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="유나의 스토리 사진">${art03(true,id)}</svg>`;
 
 /* =========================================================
    EPISODES — 정답에 쓰이는 시각·숫자·글자는 모두 여기 데이터/코드로 넣는다.
@@ -463,6 +505,83 @@ const EPS = [
     ], text:'말한 건 사실이었다. 하지만 사진이 증명한 건 \'옛날 사진\'까지였다. PC방이라는 증거는 없었고, 태오는 잡아뗄 수 있었다.'}
   }
 }
+,
+/* ---------- 의뢰 03 : 어두운 방 + 공개 스토리 겹쳐 보기 ---------- */
+{
+  id:'e3', no:'03', title:'혼자 넷플 보다 잘게', client:'서연', target:'도윤',
+  lock:{time:'23:50', day:'12월 19일 토요일', msg:'남친이 혼자 쉰다고 사진을 보냈는데… 너무 어두워서 모르겠어요'},
+  meta:'토요일 밤', photoLabel:'23:41 받은 사진', file:'IMG_3304.JPG · 1.2MB',
+  chat:[
+    {who:'him', t:'23:30', txt:'오늘 피곤해서 혼자 넷플 보다 잘게', claim:1},
+    {who:'me', t:'23:31', txt:'오 푹 쉬어~'},
+    {who:'him', t:'23:41', photo:1},
+    {sys:'서연: 사진이 너무 어두워요. 그냥 TV만 보이는데… 밝게 하면 뭔가 보일까요?'}
+  ],
+  w:832, h:1248, real:1,
+  bri:{min:4, max:220, val:7},
+  dimHint:'너무 어두워서 안 보인다. 밝기를 올려 보자.',
+  reveals:[{br:22, msg:'어둠 속에서 윤곽이 하나둘 보이기 시작한다…'},{br:38, msg:'의자 위에 뭔가 걸려 있다. 형광색이다.'}],
+  svg:SVG03('p'),
+  obs:[
+    {id:'bag', b:[600,630,130,215], min:1.5, br:38, txt:'의자 등받이에 걸린 형광 연두색 에코백(흰 줄무늬)', kw:['에코백']},
+    {id:'neon', b:[530,230,260,110], min:1.2, br:38, txt:'벽에 꺼진 물결 모양 네온사인', kw:['네온사인']},
+    {id:'cans', b:[180,870,120,65], min:1.3, br:38, txt:'테이블 위 캔 음료 두 개', kw:[]},
+    {id:'tv', b:[90,470,400,250], min:1, txt:'TV 영상이 일시 정지돼 있다', kw:[]}
+  ],
+  react:{bag:'서연: …잠깐, 저 가방 어디서 본 것 같은데?', neon:'서연: 이 방에 네온사인이 있었네요.', cans:'서연: 캔이 두 개예요. 혼자 마신 걸까요?', story:'서연: …유나? 내 친구 유나요?', match:'서연: 같은 방이에요. 같은 에코백이고요.'},
+  docs:[
+    {id:'feed', keys:['에코백','네온사인','도윤'],
+     src:'도윤 계정 · 그램', title:'도윤이 오늘 올린 사진',
+     cap:`<div class="sns"><div class="sh"><i class="av"></i><b>doyun_0</b><span>23:41</span></div><div class="sp" style="filter:brightness(.3)">${SVG03('f')}</div><div class="sl">혼자 넷플 중 🌙</div><div class="lkline">♥ <button class="lk" data-doc="story">yuna.__</button> 외 11명이 좋아합니다</div><div class="sh2">좋아요 누른 계정을 눌러 볼 수 있어요</div></div>`,
+     fact:'도윤 계정: 같은 사진이 올라와 있고, 좋아요 목록에 yuna.__ 가 있다'},
+    {id:'story', keys:[], src:'yuna.__ 공개 스토리 · 그램', title:'yuna.__ 의 스토리',
+     cap:`<div class="sto"><div class="sth"><i class="av"></i><b>yuna.__</b><span>23:38 · 12분 전</span></div><div class="stw" id="stw"><div class="lyBase" id="lyBase">${SVG03('b')}</div><div class="lyTop" id="lyTop">${SVG03S('s')}</div></div><div id="ovMsg">공개 스토리예요. 도윤의 사진과 방이 같은지 겹쳐 볼 수 있어요.</div><button class="btn" id="ovBtn" style="margin-top:8px;background:var(--night);color:var(--lime)">도윤 사진과 겹쳐 보기</button></div>`,
+     fact:'유나 스토리(23:38): 형광 연두 에코백이 놓인 방, 피자와 캔'},
+    {id:'match', keys:[], hidden:1, src:'겹쳐 보기 결과', title:'도윤 사진 × 유나 스토리', body:'', fact:'겹쳐 보기: 도윤 사진과 유나 스토리(23:38)는 같은 방. 네온사인·에코백 위치가 일치'},
+    {id:'bagshop', keys:['에코백'], src:'쇼핑 후기', title:'형광 에코백, 올해 제일 많이 팔렸어요', body:'봄부터 SNS에서 유행한 형광 연두 에코백. 후기만 3천 개가 넘어요. 친구들끼리 맞춘 사람도 많대요.', cm:['저도 샀어요 ㅋㅋ','우리 과에도 세 명 들고 다님']},
+    {id:'neonshop', keys:['네온사인'], src:'인테리어 소품', title:'물결 네온사인 인기 순위', body:'원룸 꾸미기 소품 1위. 물결 네온사인은 같은 제품을 쓰는 집이 많아요.', cm:['저도 같은 거 달았는데 ㅋㅋ']}
+  ],
+  talkTime:'23:52',
+  talk:{
+    start:{next:{bag:['A','저 의자 위에 연두색 에코백은 뭐야?']}},
+    A:{line:'에코백? 내 거야. 뭐 어때서', next:{story:['B','그 에코백 유나 스토리에도 있던데? 유나 거 아냐?']}},
+    B:{line:'…아 유나가 아까 잠깐 놀러 왔다 갔어. 가방 놓고 갔나 봐', next:{match:['C','유나 스토리 올라온 게 23시 38분이야. 방금까지 네 방에 있었잖아']}},
+    C:{line:'…아니 그게'}
+  },
+  side:{neon:'인테리어야 ㅋㅋ 그게 왜', cans:'하나는 아까 마신 거야', tv:'잠깐 일시정지한 거야', feed:'친구니까 좋아요 누르지 ㅋㅋ'},
+  present:{bag:'의자 위에 연두색 에코백 있던데?', neon:'벽에 네온사인 있던데?', cans:'테이블에 캔이 두 개던데?', tv:'TV 멈춰 있던데?', feed:'네 계정에 이 사진 올렸네? 좋아요는 유나가 눌렀던데', story:'유나 스토리에 이 방이 나오던데?', match:'유나 스토리랑 네 사진이 같은 방이던데?'},
+  counter:{},
+  deflect:['그게 지금 무슨 상관인데?','그래서 뭐 ㅋㅋ','피곤하니까 그만 물어봐'],
+  talkHints:{start:'사진 속 의자 위 물건을 파고들어 보세요.', A:'에코백이 자기 거라고 우기네요. 그 물건이 다른 곳에도 나오는지 찾은 기록을 들이미세요.', B:'잠깐 왔다 갔다고 하네요. 스토리가 언제 올라왔는지 확인해 보세요.'},
+  hints:{
+    photo:['사진이 너무 어두워요. 밝기를 올려 보세요.','밝기를 올리면 의자 위에 뭔가 보여요.','밝기를 올리고 의자 위 연두색 물건을 확대해 길게 누르세요.'],
+    search:['사진 속 물건 이름으로 검색해 보세요.','도윤 계정 게시물을 열고 좋아요 누른 계정을 눌러 보세요.','스토리를 열어 도윤 사진 위로 끌어 겹쳐 보세요. 네온사인이 맞으면 같은 방이에요.'],
+    verdict:['방금 한 변명을 깨는 증거를 내세요.','에코백 → 유나 스토리 → 겹쳐 본 결과 순서예요.','에코백 → 스토리 → 겹쳐 보기.']
+  },
+  say:{
+    right:'유나 씨가 오늘 밤 도윤 씨 방에 있었어요. 혼자가 아니었어요.',
+    weak:'방에 누가 놓고 간 물건이 있네요. 누가 왔었는지 물어보세요.',
+    over:'도윤 씨와 유나 씨는 사귀는 사이예요.'
+  },
+  end:{
+    right:{msgs:[
+      {who:'me', t:'23:54', txt:'유나 스토리 봤어. 23시 38분에 네 방이던데'},
+      {who:'him', t:'23:57', txt:'…미안. 유나가 고민 있다고 갑자기 와서 같이 있었어'},
+      {who:'him', t:'23:58', txt:'말하면 오해할까 봐 혼자라고 했어. 별일 없었어'}
+    ], text:'도윤은 \'혼자\'라고 했지만 사진 속 에코백과 유나의 스토리가 같은 방, 같은 시각을 가리켰다. 둘이 어떤 사이인지는 아직 모른다. 하지만 거짓말은 분명했다.'},
+    weak:{msgs:[
+      {who:'me', t:'23:54', txt:'방에 에코백 뭐야?'},
+      {who:'him', t:'23:55', txt:'내 거야 ㅋㅋ 요즘 이런 거 많이 들고 다녀'},
+      {who:'him', t:'23:55', txt:'피곤해. 자자'}
+    ], text:'형광 에코백은 흔해서 \'내 거\'라는 말을 깨기 어려웠다. 다른 출처(스토리)와 겹쳐서 같은 방이라는 걸 보여 줬어야 했다.'},
+    over:{msgs:[
+      {who:'me', t:'23:54', txt:'너 유나랑 사귀지?'},
+      {who:'him', t:'23:55', txt:'??? 무슨 소리야'},
+      {who:'him', t:'23:56', txt:'그냥 친구야. 증거 있어?'},
+      {sys:'도윤은 더 답하지 않았다'}
+    ], text:'말한 게 사실일 수도 있다. 하지만 사진과 스토리가 증명한 건 \'유나가 그 방에 있었다\'까지였다. 사귄다는 증거는 없었고, 도윤은 잡아뗄 수 있었다.'}
+  }
+}
 ];
 
 function photoize(svg){
@@ -526,7 +645,8 @@ function openEp(i, keep){
 function setupEp(){
   photo.innerHTML=EP.svg; sc=1; tx=0; ty=0; markMode=false;
   $('markMode').classList.remove('on'); $('markMode').textContent='마킹 모드';
-  $('bri').value=100; photo.style.filter=''; $('briVal').textContent='100%'; $('bright').classList.remove('on');
+  const bz=EP.bri||{min:60,max:200,val:100};
+  $('bri').min=bz.min; $('bri').max=bz.max; $('bri').value=bz.val; photo.style.filter=EP.bri?`brightness(${bz.val}%)`:''; $('briVal').textContent=bz.val+'%'; $('bright').classList.toggle('on',!!EP.bri);
   $('labHelp').style.display='';
   $('labTitle').textContent=EP.target+' · '+EP.photoLabel; $('exif').textContent=EP.file;
   $('results').innerHTML='<p style="color:#6A6B66;font-size:14px">위의 단서를 눌러 검색해 보세요.</p>'; $('modal').classList.remove('on');
@@ -537,7 +657,7 @@ function renderLock(){ $('lkTime').textContent=EP.lock.time; $('lkDay').textCont
 $('notiBtn').onclick=()=>{ if(!es().t0) es().t0=Date.now(); go('chat'); };
 function bubble(m){
   if(m.sys) return `<div class="sys">${m.sys}</div>`;
-  const inner = m.photo ? `<button class="thumb" data-photo aria-label="${m.t} 사진 열기">${EP.svg}</button>` : `<div class="bub${m.claim?' claim':''}">${m.txt}</div>`;
+  const inner = m.photo ? `<button class="thumb" data-photo aria-label="${m.t} 사진 열기"${EP.bri?` style="filter:brightness(${EP.bri.val}%)"`:''}>${EP.svg}</button>` : `<div class="bub${m.claim?' claim':''}">${m.txt}</div>`;
   return m.who==='me' ? `<div class="m me"><span>${m.t||''}</span>${inner}</div>` : `<div class="m">${inner}<span>${m.t||''}</span></div>`;
 }
 function renderChat(){
@@ -603,7 +723,11 @@ $('zIn').onclick=()=>zoomAt(1.5, view.clientWidth/2, view.clientHeight/2);
 $('zOut').onclick=()=>zoomAt(1/1.5, view.clientWidth/2, view.clientHeight/2);
 $('markMode').onclick=()=>{ markMode=!markMode; $('markMode').classList.toggle('on',markMode); $('markMode').textContent=markMode?'마킹 ON':'마킹 모드'; };
 $('brightBtn').onclick=()=>$('bright').classList.toggle('on');
-$('bri').oninput=e=>{ photo.style.filter=`brightness(${e.target.value}%)`; $('briVal').textContent=e.target.value+'%'; };
+$('bri').oninput=e=>{
+  photo.style.filter=`brightness(${e.target.value}%)`; $('briVal').textContent=e.target.value+'%';
+  const st=es(); st.rev=st.rev||{};
+  (EP.reveals||[]).forEach(r=>{ if(+e.target.value>=r.br && !st.rev[r.br]){ st.rev[r.br]=1; save(); navigator.vibrate?.(30); toast(r.msg); } });
+};
 
 function mark(x,y){
   const ring=document.createElement('div'); ring.className='ring'; ring.style.left=x+'px'; ring.style.top=y+'px';
@@ -645,6 +769,26 @@ function openPost(d){
   $('mSave').style.display=d.fact?'':'none';
   $('mSave').disabled=has(d.id); $('mSave').textContent=has(d.id)?'✓ 이미 모음':'증거로 모으기';
   $('modal').classList.add('on');
+  if(d.id==='story') initOverlay();
+}
+$('mBody').addEventListener('click',e=>{ const b=e.target.closest('[data-doc]'); if(b) openPost(EP.docs.find(x=>x.id===b.dataset.doc)); });
+/* 스토리를 끌어 도윤 사진 위에 맞춘다. 네온사인이 겹치면 '같은 방' 확정 */
+function initOverlay(){
+  const w=$('stw'), top=$('lyTop'), base=$('lyBase'), btn=$('ovBtn'), msg=$('ovMsg'); if(!w) return;
+  let on=false, dx=0, dy=0, drag=null;
+  const apply=()=>{ top.style.transform=`translate(${dx}px,${dy}px)`; };
+  const matched=()=>{ base.style.display='block'; top.style.opacity='.6'; dx=dy=0; apply(); btn.style.display='none'; msg.innerHTML='<b style="color:#4E6B00">딱 맞았다. 같은 방이다.</b><br>네온사인과 에코백이 겹친다. 스토리는 23:38.'; };
+  if(has('match')) matched();
+  btn.onclick=()=>{
+    on=true; base.style.display='block'; top.style.opacity='.6'; const s=w.clientWidth; dx=s*.34; dy=-s*.22; apply();
+    btn.style.display='none'; msg.textContent='스토리를 손가락으로 끌어서 도윤 사진 위에 맞춰 보세요. 네온사인이 겹치면 같은 방이에요.';
+  };
+  top.onpointerdown=e=>{ if(!on) return; top.setPointerCapture(e.pointerId); drag={x:e.clientX-dx,y:e.clientY-dy}; };
+  top.onpointermove=e=>{ if(!drag) return; dx=e.clientX-drag.x; dy=e.clientY-drag.y; apply(); };
+  const end=()=>{ if(!drag) return; drag=null;
+    if(Math.hypot(dx,dy)<w.clientWidth*.06){ matched(); navigator.vibrate?.(40); collect('match'); }
+    else msg.textContent='아직 안 맞아요. 네온사인을 겹쳐 보세요.'; };
+  top.onpointerup=end; top.onpointercancel=end;
 }
 let lastQ='';
 function search(q){
@@ -656,6 +800,7 @@ function collect(id){
   if(has(id)) return;
   es().facts.push(id); save(); renderNav();
   toast(`<small style="color:var(--lime);font-size:12px;font-weight:700">증거 획득 · 찾기</small><br>${factText(id)}`);
+  const r=EP.react?.[id]; if(r){ const ep=EP; setTimeout(()=>{ if(EP===ep) toast(r,true); }, 2600); }
   if(lastQ) search(lastQ);
 }
 $('chips').onclick=e=>{ const b=e.target.closest('[data-k]'); if(b) search(b.dataset.k); };
