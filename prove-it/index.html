@@ -86,8 +86,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
 /* lab */
 #lab .top b{font-size:15px}
 #view{position:relative;flex:1;overflow:hidden;background:#000;touch-action:none;user-select:none;-webkit-user-select:none}
-#photo{position:absolute;left:0;top:0;width:100%;transform-origin:0 0}
-#photo svg{display:block;width:100%;height:auto}
+#photo{position:absolute;left:0;top:0;width:100%;height:100%}
+#photo svg{display:block;width:100%;height:100%}
 .ring{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border:2px solid var(--lime);border-radius:50%;pointer-events:none;animation:ring .6s forwards}
 .ring.no{border-color:#fff}
 @keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(1.2);opacity:0}}
@@ -560,7 +560,9 @@ function clamp(){
   const pw=vw*sc, ph=vw*(EP.h||H)/(EP.w||W)*sc;
   tx = pw<=vw ? (vw-pw)/2 : Math.min(0, Math.max(vw-pw, tx));
   ty = ph<=vh ? (vh-ph)/2 : Math.min(0, Math.max(vh-ph, ty));
-  photo.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;
+  /* 확대: CSS 로 늘리지 않고 보이는 영역만 viewBox 로 다시 그린다 → 글씨가 항상 선명 */
+  const u=(EP.w||W)/vw, sv=photo.firstElementChild;
+  if(sv){ sv.setAttribute('preserveAspectRatio','none'); sv.setAttribute('viewBox',`${-tx/sc*u} ${-ty/sc*u} ${vw/sc*u} ${vh/sc*u}`); }
   $('zoomTag').textContent='×'+sc.toFixed(1);
 }
 function zoomAt(f, cx, cy){ const ns=Math.min(6, Math.max(1, sc*f)), k=ns/sc; tx=cx-(cx-tx)*k; ty=cy-(cy-ty)*k; sc=ns; clamp(); }
