@@ -286,16 +286,16 @@ const EPS = [
   w:832, h:1248, real:1,
   /* 실사 사진 + 정답 글자는 코드로 얹는다. TV 글자는 화면 모서리에 맞춘 matrix 로 기울임 */
   svg:`<svg viewBox="0 0 832 1248" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="침대에서 찍은 저녁 방 사진">
-<defs>${GRAIN}<filter id="soft"><feGaussianBlur stdDeviation=".45"/></filter></defs>
+<defs>${GRAIN}<filter id="soft"><feGaussianBlur stdDeviation=".3"/></filter></defs>
 <image href="assets/case01-room.jpg" width="832" height="1248"/>
-<g transform="matrix(1.052 0.0165 0.0225 1.054 7.2 576)" filter="url(#soft)" opacity=".9">
-<rect x="6" y="6" width="20" height="9" rx="1.5" fill="#D23A3A"/>
-<text x="8.2" y="13.2" font-size="7" font-weight="700" fill="#fff" font-family="monospace">LIVE</text>
-<text x="246" y="13" font-size="6.5" text-anchor="end" fill="#fff" opacity=".85" font-family="monospace">한빛TV</text>
-<rect x="0" y="117" width="252" height="15" fill="#000" opacity=".5"/>
-<text x="7" y="128" font-size="8.5" fill="#fff" font-family="Noto Sans KR, sans-serif">주말엔 떠나볼까 · 강릉 바다 열차</text>
+<g transform="matrix(1.052 0.0165 0.0225 1.054 7.2 576)" filter="url(#soft)" opacity="1">
+<rect x="6" y="6" width="29" height="14" rx="2" fill="#D23A3A"/>
+<text x="9" y="16.8" font-size="10.5" font-weight="700" fill="#fff" font-family="monospace">LIVE</text>
+<text x="246" y="17" font-size="10" text-anchor="end" fill="#fff" font-family="Noto Sans KR, sans-serif" font-weight="700">한빛TV</text>
+<rect x="0" y="112" width="252" height="22" fill="#000" opacity=".62"/>
+<text x="7" y="128" font-size="11.5" font-weight="700" fill="#fff" font-family="Noto Sans KR, sans-serif">주말엔 떠나볼까 · 강릉 바다 열차</text>
 </g>
-<text x="521" y="441" font-size="12" text-anchor="middle" fill="#FF4A3E" opacity=".75" font-family="monospace" font-weight="700" filter="url(#soft)">19:28</text>
+<text x="521" y="441" font-size="17" text-anchor="middle" fill="#FF5448" opacity=".95" font-family="monospace" font-weight="700" filter="url(#soft)">19:28</text>
 </svg>`,
   obs:[
     {id:'clock', b:[492,417,60,36], min:2.4, txt:'선반 위 디지털 시계: 19:28', kw:['19:28']},
@@ -382,14 +382,14 @@ const EPS = [
 <text x="300" y="-2" font-size="24" font-weight="700" fill="#fff" opacity=".85" font-family="sans-serif">24H</text>
 </g>
 <g filter="url(#soft2)">
-<text x="187" y="702" font-size="10.5" font-weight="900" fill="#D23A4E" text-anchor="middle" font-family="Noto Sans KR, sans-serif">여름 한정</text>
-<text x="187" y="715" font-size="8.5" font-weight="700" fill="#D23A4E" text-anchor="middle" font-family="Noto Sans KR, sans-serif">수박 에이드 1+1</text>
-<text x="187" y="726" font-size="6" fill="#B04050" text-anchor="middle" font-family="Noto Sans KR, sans-serif">7·8월 행사</text>
+<text x="187" y="702" font-size="12" font-weight="900" fill="#C42A40" text-anchor="middle" font-family="Noto Sans KR, sans-serif">여름 한정</text>
+<text x="187" y="717" font-size="10" font-weight="900" fill="#C42A40" text-anchor="middle" font-family="Noto Sans KR, sans-serif">수박 에이드 1+1</text>
+<text x="187" y="730" font-size="8.5" font-weight="700" fill="#A8283C" text-anchor="middle" font-family="Noto Sans KR, sans-serif">7·8월 행사</text>
 </g>
 <g filter="url(#soft2)">
 <text x="410" y="646" font-size="28" font-weight="900" fill="#fff" opacity=".92" text-anchor="middle" font-family="sans-serif">FLIP</text>
 <text x="410" y="664" font-size="12" font-weight="700" fill="#DDE8FF" opacity=".92" text-anchor="middle" font-family="Noto Sans KR, sans-serif">플립 소다</text>
-<text x="413" y="548" font-size="5.5" fill="#fff" opacity=".8" text-anchor="middle" font-family="Noto Sans KR, sans-serif">유통기한 2026.03.14</text>
+<text x="413" y="549" font-size="8" font-weight="700" fill="#fff" opacity="1" text-anchor="middle" font-family="Noto Sans KR, sans-serif">유통기한 2026.03.14</text>
 </g>
 </svg>`,
   obs:[
